@@ -32,9 +32,14 @@ export default function Suggestions({ selected, activities }: Props) {
       {error && <p role="alert" className="text-red-800">Không lấy được gợi ý.</p>}
       {items?.length === 0 && <p>Chưa có gợi ý: không hoạt động nào còn mở thêm được điểm.</p>}
       {items && items.length > 0 && (
+        <p className="text-sm text-gray-600">
+          Mức công sức và lý do do AI (Gemini) ước lượng, chỉ để tham khảo. Điểm và tiêu chí do thuật toán tính, không dùng AI.
+        </p>
+      )}
+      {items && items.length > 0 && (
         <table className="w-full table-fixed text-left text-sm tabular-nums">
           <thead>
-            <tr className="border-b"><th>Hoạt động</th><th className="w-14 text-right">+Điểm</th><th className="w-28 text-right">Công sức</th></tr>
+            <tr className="border-b"><th>Hoạt động</th><th className="w-14 text-right">+Điểm</th><th className="w-28 text-right">Công sức (AI)</th></tr>
           </thead>
           <tbody>
             {items.map((s) => (
