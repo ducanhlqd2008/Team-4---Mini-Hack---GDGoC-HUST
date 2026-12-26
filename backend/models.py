@@ -122,3 +122,80 @@ class Suggestion(BaseModel):
     criterionId: str | None = None  # where the optimizer would count it
     effort: int | None = None
     reason: str | None = None
+
+
+class ActivityMove(BaseModel):
+    """A completed activity the planner moves to another criterion to make room for a new one."""
+    activityId: str
+    fromCriterionId: str
+    toCriterionId: str | None = None  # None: no longer counted
+
+
+class PriorityWeights(BaseModel):
+    """Weights of the four ranking signals for new activities (points > deadline > online > duration)."""
+    points: float = 0.45
+    deadline: float = 0.25
+    online: float = 0.15
+    duration: float = 0.15
+
+
+class PriorityBreakdown(BaseModel):
+    """Each ranking signal on a 0..1 scale, to explain the priority score."""
+    pointsScore: float
+    deadlineScore: float
+    onlineScore: float
+    durationScore: float
+
+
+ActivityMode = Literal["online", "hybrid", "offline"]
+UpcomingStatus = Literal["available", "partial", "duplicate", "expired", "unknown"]
+
+
+class UpcomingCheck(BaseModel):
+    """One not-yet-done activity: does it add points, and how urgent is it."""
+    activityId: str
+    status: UpcomingStatus  # unknown: no eligible criteria, the student must pick one
+    isDuplicate: bool  # adds nothing on top of the completed activities
+    isExpired: bool = False
+    gain: float
+    maxOptionPoints: float  # best points among its eligible criteria, before caps
+    assignedCriterionId: str | None = None
+    moves: list[ActivityMove] = []
+    mode: ActivityMode = "offline"
+    durationHours: float = 2.0
+    hoursUntilDeadline: float | None = None
+    priorityScore: float = 0.0  # 0..100, higher = do it first
+    priorityBreakdown: PriorityBreakdown | None = None
+    reason: str
+
+
+class PriorityCriterion(BaseModel):
+    """A criterion not yet achieved, with the points it would still add under the caps."""
+    criterionId: str
+    groupId: str
+    categoryId: str
+    name: str
+    points: float
+    potentialGain: float
+    groupRemaining: float
+
+
+class ScenarioRequest(BaseModel):
+    completedActivityIds: list[str]
+    upcomingActivityIds: list[str] | None = None  # None: every activity with eligible criteria
+    maxNew: int | None = None
+    weights: PriorityWeights | None = None
+    includeExpired: bool = False
+    pinned: list[Pin] = []  # applies to completed activities
+    manualCriteria: list[str] = []
+
+
+class ScenarioPlan(BaseModel):
+    currentTotal: float
+    bestTotal: float
+    totalGain: float
+    recommendedUpcoming: list[Assignment]  # in the order to do them
+    skippedUpcoming: list[str]
+    upcomingChecks: list[UpcomingCheck]
+    priorityCriteria: list[PriorityCriterion]
+    scenarioResult: OptimizeResult
