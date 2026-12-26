@@ -100,8 +100,7 @@ Một trang duy nhất, ưu tiên thiết bị di động, tổng điểm là th
 | Tệp | Trách nhiệm |
 |---|---|
 | `app/page.tsx` | Trang chính theo Figma "Final": 3 bước (Hoạt động → Tổng điểm → Tương lai), thanh đầu trang có điểm tạm tính và xếp loại, tab TC1–TC5; tính lại điểm ngay sau mỗi thay đổi. |
-| `components/ActivityList.tsx` | Danh sách hoạt động iCTSV: tìm kiếm không phân biệt dấu, lọc theo mục và trạng thái chọn, phân trang 10 mục, chọn tiêu chí cho từng hoạt động. |
-| `components/ManualCriteria.tsx` | "Điểm cộng đặc biệt": tiêu chí tự đánh dấu (GPA, chứng chỉ, khen thưởng); chọn một mức thay thế thì bỏ các mức khác. |
+| `components/CriteriaBoard.tsx` | Màn 1 dạng thẻ: tab "Tất cả" có một thẻ cho mỗi mục (01–05) và thẻ "Điểm cộng đặc biệt" (tiêu chí tự đánh dấu như GPA, chứng chỉ); tab TC có một thẻ cho mỗi nhóm (1.1, 1.2…). Mỗi dòng gồm ô tích, tên và điểm; hoạt động sắp tới hiện thêm hạn và địa điểm. Tìm kiếm không phân biệt dấu; hoạt động chưa rõ tiêu chí thì tự chọn tiêu chí. |
 | `components/ResultPanel.tsx` | Màn 2: thanh tiến độ từng mục và nhóm, cảnh báo chạm trần, so sánh trước và sau tối ưu, bảng phân bổ, hoạt động không được tính. |
 | `components/Suggestions.tsx` | Màn 3: gợi ý hoạt động kèm mục sẽ được tính và mức công sức (AI); danh sách "Dự kiến" và điểm dự kiến, số điểm cần để lên hạng. |
 | `lib/api.ts` | Điểm duy nhất gọi backend. |

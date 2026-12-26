@@ -130,7 +130,7 @@ backend/
   key.json         NEVER commit
 frontend/
   app/page.tsx     the only page
-  components/      ActivityList, ManualCriteria, ResultPanel, Suggestions
+  components/      CriteriaBoard, ResultPanel, Suggestions
   lib/api.ts       every backend call goes here
   lib/types.ts     mirrors backend/models.py; update both together
   lib/search.ts    diacritic-insensitive search
@@ -202,6 +202,8 @@ Points and max values live only in `criteria-<semester>.json`.
 - **Source of truth: Figma file "Synapse-7", page "Final"** (https://www.figma.com/design/0IUe0S79MpksrpUCXtOCSZ/Synapse-7?node-id=45-839). Three screens: 01 Hoạt động, 02 Tổng điểm, 03 Tương lai.
 - Theme "NOEL-DRL": light winter-sky background with snow, red header and bottom bar, green headings and progress, red when a cap is full; thick dark borders with hard offset shadows; Inter font; tabular numbers.
 - Header: brand, the three steps, and the live total with its grade ("73/100 • Khá"). Bottom bar: "Đã chọn N mục • Tạm tính T/100đ" and the next-step button.
+- Pixel style: square corners, 3 px dark borders, hard offset shadows, VT323 pixel font for brand, tabs, badges and numbers (Inter for body text), string lights under the header, candy-cane stripe on the bottom bar.
+- Screen 1 is a board of cards: "Tất cả" shows one card per category (01–05) plus "Điểm cộng đặc biệt"; a TC tab shows one card per group (1.1, 1.2…). Each row is a checkbox, the name and the points. Only upcoming activities show their deadline and place.
 - Screen 1: category tabs TC1–TC5 (rubric categories I–V in order) with earned/max; show "Trần: đã đủ X/Yđ — tích thêm sẽ không cộng dồn" when a category is full.
 - Mobile first (check at 390 px). The total score is the largest number on screen 2.
 - No emoji icons or marketing hero section.
