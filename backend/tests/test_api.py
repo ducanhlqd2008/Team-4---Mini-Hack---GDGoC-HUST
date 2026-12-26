@@ -15,4 +15,4 @@ def test_routes_in_demo_mode():
     crit = client.get("/criteria").json()
     assert len(crit["sections"]) == 5 and len(crit["criteria"]) == 10
     res = client.post("/optimize", json={"activityIds": ["16125", "x"]}).json()
-    assert res["total"] <= 100 and res["unused"] == ["x"]
+    assert res["total"] == 0 and "x" in res["unused"]

@@ -4,6 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 import db
+import optimizer
 from models import Activity, CriteriaResponse, OptimizeRequest, OptimizeResult
 
 app = FastAPI()
@@ -32,16 +33,5 @@ def criteria():
 
 @app.post("/optimize", response_model=OptimizeResult)
 def optimize(req: OptimizeRequest):
-    # shortcut: hard-coded Phase 1 result; replaced by optimizer.py in Phase 2.
-    return {
-        "total": 13,
-        "assignments": [
-            {"activityId": "16125", "criterionId": "C1", "points": 5},
-            {"activityId": "16071", "criterionId": "C7", "points": 8},
-        ],
-        "sections": [
-            {"id": "S1", "name": "Mục mẫu 1 - Ý thức học tập", "earned": 5, "cap": 20},
-            {"id": "S4", "name": "Mục mẫu 4 - Quan hệ cộng đồng", "earned": 8, "cap": 25},
-        ],
-        "unused": [i for i in req.activityIds if i not in ("16125", "16071")],
-    }
+    c = db.get_criteria()
+    return optimizer.optimize(req.activityIds, list(db.get_activities()), c.criteria, c.sections)
