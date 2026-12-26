@@ -1,5 +1,5 @@
 {
-  "_note": "DEMO_MODE shows only these iCTSV activities so the demo fits one page. DEMO_FULL_CATALOG=true shows all.",
+  "_note": "DEMO_MODE shows only these iCTSV activities so the demo fits one page. DEMO_FULL_CATALOG=true shows all. names: short display names for the demo only.",
   "activityIds": [
     "15931",
     "15877",
@@ -11,5 +11,11 @@
     "15880",
     "16044",
     "16078"
-  ]
+  ],
+  "names": {
+    "16063": "Bài thi tìm hiểu Pháp luật",
+    "15958": "Hội thảo kỹ năng nghề nghiệp",
+    "15931": "Cuộc thi Rung chuông vàng",
+    "15877": "Tham gia SHCD"
+  }
 }

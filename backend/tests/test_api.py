@@ -50,6 +50,9 @@ def test_demo_catalog_fits_one_page():
     assert len(acts) == 10 and all(a["criteriaIds"] for a in acts)
     assert set(client.get("/student").json()["completedActivityIds"]) <= {a["id"] for a in acts}
     assert len(client.get("/criteria").json()["manual"]) == 14
+    # Short demo names, no two alike
+    names = [a["name"] for a in acts]
+    assert "Tham gia SHCD" in names and len(set(names)) == len(names)
 
 
 def test_plan_endpoint():

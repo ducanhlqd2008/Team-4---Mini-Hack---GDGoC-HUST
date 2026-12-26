@@ -144,7 +144,7 @@ firebase.json      Hosting config and /api rewrite to Cloud Run
 Backend:
 - `FIREBASE_KEY`: service account JSON as a string. If unset, `backend/key.json` is read; if that is missing too (Cloud Run), the service's own service account is used.
 - `DEMO_MODE`: `true` reads `backend/data/*.json` and never contacts Firestore. It shows only the 10 activities in `data/demo.json` (one page; the mock student did 6, 4 are open for suggestions).
-- `DEMO_FULL_CATALOG`: `true` shows the whole catalog in demo mode.
+- `DEMO_FULL_CATALOG`: `true` shows the whole catalog in demo mode. Short demo-only display names are in `data/demo.json` (`names`); `activities.json` keeps the iCTSV names.
 - `GEMINI_API_KEY`: optional, free from https://aistudio.google.com/apikey. Without it effort shows "Chưa đánh giá".
 - `GEMINI_MODEL`: optional, defaults to `gemini-flash-lite-latest`.
 - `CORS_ORIGINS`: comma-separated; defaults to `*`.
