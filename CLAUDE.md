@@ -35,6 +35,7 @@ Settled with the team. Do not change them without asking.
 
 **Open blockers (need the team, not code):**
 1. Verify group V.1 max on iCTSV (6 in our data and in the team checklist sheet, one source says 10). Confirm the exclusive sets, and whether a student who is cán bộ in two places may count two V.1 levels.
+5. Verify the grade thresholds in `criteria-2026-1.json` (`grades`, from Thông tư 16/2015: Xuất sắc ≥90, Tốt ≥80, Khá ≥65, Trung bình ≥50, Yếu ≥35). One source says Thông tư 40/2026 replaced it with other thresholds; check HUST's current guide.
 2. Activities outside the 2026.1 mapping are `unknown`: the student picks the criterion. Live iCTSV `CriteriaLst` is used when a record has it.
 3. A Firestore record to finish the field mapping in `db.py`.
 4. The evidence deadline (hạn nộp minh chứng) for each activity, from the same iCTSV description.
@@ -128,7 +129,7 @@ backend/
   key.json         NEVER commit
 frontend/
   app/page.tsx     the only page
-  components/      ActivityList, ResultPanel, Suggestions
+  components/      ActivityList, ManualCriteria, ResultPanel, Suggestions
   lib/api.ts       every backend call goes here
   lib/types.ts     mirrors backend/models.py; update both together
   lib/search.ts    diacritic-insensitive search
@@ -153,7 +154,7 @@ Frontend:
 ```
 Activity    { id, name, start, end, location, registerDeadline, criteriaIds, eligibility: ictsv|mapping|unknown, unmappedCIds }
 Option      { criterionId, points }
-Rubric      { semester, totalMax, categories: Category[], exclusive: string[][] }   exclusive = alternative levels, at most one counts
+Rubric      { semester, totalMax, categories: Category[], exclusive: string[][], grades: { min, name }[] }   exclusive = alternative levels, at most one counts
 Category    { id, name, max, groups: Group[] }
 Group       { id, name, max, criteria: Criterion[] }
 Criterion   { id, cId, name, points }       id = our code ("III.1.b"), cId = iCTSV CId
@@ -161,8 +162,8 @@ Student     { id, name, completedActivityIds, ownAssignments, ownTotal }   mock 
 
 OptimizeRequest  { activityIds, pinned: { activityId, criterionId }[], manualCriteria: string[] }
 Assignment       { activityId (null = marked by hand), criterionId, points }
-OptimizeResult   { total, assignments, categories: { id, name, earned, max, groups: {...}[] }[], unused }
-Suggestion       { activityId, gain, effort: 1-5 | null, reason | null }
+OptimizeResult   { total, grade (xếp loại, from rubric.grades), assignments, categories: { id, name, earned, max, groups: {...}[] }[], unused }
+Suggestion       { activityId, gain, criterionId (where it would count), effort: 1-5 | null, reason | null }
 ```
 
 Hosted data may use other field names. Map them in `db.py` only. Never rename or write to hosted data.
@@ -196,9 +197,12 @@ Points and max values live only in `criteria-<semester>.json`.
 ## Design
 
 - Interface text in Vietnamese. Code, comments and commits in English.
-- Mobile first (check at 390 px). The total score is the largest thing on the page.
-- A HUST student's score sheet: white paper, thin table rules, one deep red accent, tabular numbers.
-- No gradients, glass effects, emoji icons or marketing hero section.
+- **Source of truth: Figma file "Synapse-7", page "Final"** (https://www.figma.com/design/0IUe0S79MpksrpUCXtOCSZ/Synapse-7?node-id=45-839). Three screens: 01 Hoạt động, 02 Tổng điểm, 03 Tương lai.
+- Theme "NOEL-DRL": light winter-sky background with snow, red header and bottom bar, green headings and progress, red when a cap is full; thick dark borders with hard offset shadows; Inter font; tabular numbers.
+- Header: brand, the three steps, and the live total with its grade ("73/100 • Khá"). Bottom bar: "Đã chọn N mục • Tạm tính T/100đ" and the next-step button.
+- Screen 1: category tabs TC1–TC5 (rubric categories I–V in order) with earned/max; show "Trần: đã đủ X/Yđ — tích thêm sẽ không cộng dồn" when a category is full.
+- Mobile first (check at 390 px). The total score is the largest number on screen 2.
+- No emoji icons or marketing hero section.
 - No HUST or iCTSV logo; never look like an official school site.
 - Footer: "Công cụ của sinh viên, không phải hệ thống chính thức của nhà trường."
 

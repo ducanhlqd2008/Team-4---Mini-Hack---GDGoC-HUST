@@ -99,10 +99,11 @@ Một trang duy nhất, ưu tiên thiết bị di động, tổng điểm là th
 
 | Tệp | Trách nhiệm |
 |---|---|
-| `app/page.tsx` | Trang chính: tải dữ liệu, quản lý lựa chọn, xử lý trạng thái đang tải, rỗng và lỗi. |
-| `components/ActivityList.tsx` | Danh sách hoạt động, tìm kiếm không phân biệt dấu, chọn nhiều mục. |
-| `components/ResultPanel.tsx` | Tổng điểm, so sánh trước và sau tối ưu, bảng phân bổ, tình trạng từng mục. |
-| `components/Suggestions.tsx` | Các hoạt động được gợi ý kèm mức công sức. |
+| `app/page.tsx` | Trang chính theo Figma "Final": 3 bước (Hoạt động → Tổng điểm → Tương lai), thanh đầu trang có điểm tạm tính và xếp loại, tab TC1–TC5; tính lại điểm ngay sau mỗi thay đổi. |
+| `components/ActivityList.tsx` | Danh sách hoạt động iCTSV: tìm kiếm không phân biệt dấu, lọc theo mục và trạng thái chọn, phân trang 10 mục, chọn tiêu chí cho từng hoạt động. |
+| `components/ManualCriteria.tsx` | "Điểm cộng đặc biệt": tiêu chí tự đánh dấu (GPA, chứng chỉ, khen thưởng); chọn một mức thay thế thì bỏ các mức khác. |
+| `components/ResultPanel.tsx` | Màn 2: thanh tiến độ từng mục và nhóm, cảnh báo chạm trần, so sánh trước và sau tối ưu, bảng phân bổ, hoạt động không được tính. |
+| `components/Suggestions.tsx` | Màn 3: gợi ý hoạt động kèm mục sẽ được tính và mức công sức (AI); danh sách "Dự kiến" và điểm dự kiến, số điểm cần để lên hạng. |
 | `lib/api.ts` | Điểm duy nhất gọi backend. |
 | `lib/types.ts` | Kiểu TypeScript, phản ánh chính xác `models.py`. |
 | `lib/search.ts` | Chuẩn hoá chuỗi để tìm kiếm không phân biệt dấu và chữ hoa, chữ thường. |
