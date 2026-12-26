@@ -1,6 +1,10 @@
-from typing import Iterator, Literal
+from typing import Annotated, Iterator, Literal
 
-from pydantic import BaseModel, model_validator
+from pydantic import BaseModel, Field, model_validator
+
+# Request size caps: the catalog has ~600 activities and the rubric 58 criteria; anything bigger is abuse.
+Ids = Annotated[list[str], Field(max_length=1000)]
+Few = Annotated[list[str], Field(max_length=100)]
 
 # Where an activity's eligible criteria came from (see db.resolve_criteria).
 Eligibility = Literal["ictsv", "mapping", "unknown"]
@@ -74,9 +78,9 @@ class Pin(BaseModel):
 
 
 class OptimizeRequest(BaseModel):
-    activityIds: list[str]
-    pinned: list[Pin] = []  # user-chosen criterion per activity; always respected
-    manualCriteria: list[str] = []  # criteria achieved without an activity (GPA, certificates, awards)
+    activityIds: Ids
+    pinned: Annotated[list[Pin], Field(max_length=1000)] = []  # user-chosen criterion per activity; always respected
+    manualCriteria: Few = []  # criteria achieved without an activity (GPA, certificates, awards)
 
 
 class Assignment(BaseModel):
@@ -181,13 +185,13 @@ class PriorityCriterion(BaseModel):
 
 
 class ScenarioRequest(BaseModel):
-    completedActivityIds: list[str]
-    upcomingActivityIds: list[str] | None = None  # None: every activity with eligible criteria
+    completedActivityIds: Ids
+    upcomingActivityIds: Ids | None = None  # None: every activity with eligible criteria
     maxNew: int | None = None
     weights: PriorityWeights | None = None
     includeExpired: bool = False
-    pinned: list[Pin] = []  # applies to completed activities
-    manualCriteria: list[str] = []
+    pinned: Annotated[list[Pin], Field(max_length=1000)] = []  # applies to completed activities
+    manualCriteria: Few = []
 
 
 class ScenarioPlan(BaseModel):

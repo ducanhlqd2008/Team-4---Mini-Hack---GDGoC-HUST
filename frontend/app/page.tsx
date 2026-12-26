@@ -5,6 +5,7 @@ import CriteriaBoard from "@/components/CriteriaBoard";
 import ResultPanel from "@/components/ResultPanel";
 import Suggestions from "@/components/Suggestions";
 import { getActivities, getCriteria, getStudent, optimize } from "@/lib/api";
+import ThemeToggle from "@/components/ThemeToggle";
 import { allCriteria, buildRequest, tabLabel, toggleManual } from "@/lib/rubric";
 import type { Activity, OptimizeResult, Rubric, Student } from "@/lib/types";
 
@@ -107,7 +108,10 @@ export default function Home() {
               );
             })}
           </nav>
-          <div className="font-pixel order-2 border-2 border-gray-900 bg-white px-3 py-0.5 text-xl leading-7 text-[#b91f29] shadow-[3px_3px_0_#1f2937] sm:order-3 sm:text-xl">{badge}</div>
+          <div className="order-2 flex items-center gap-2 sm:order-3">
+            <ThemeToggle />
+            <div className="font-pixel border-2 border-gray-900 bg-white px-3 py-0.5 text-xl leading-7 text-[#b91f29] shadow-[3px_3px_0_#1f2937] sm:text-xl">{badge}</div>
+          </div>
         </div>
         <div className="px-lights" aria-hidden="true" />
       </header>

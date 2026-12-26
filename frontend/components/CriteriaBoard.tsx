@@ -100,7 +100,7 @@ export default function CriteriaBoard({ rubric, activities, result, category, se
         aria-label="Tìm hoạt động"
         className="px-box w-full max-w-md bg-white px-3 py-2 text-sm outline-none"
       />
-      <div className="grid items-start gap-6 md:grid-cols-2">
+      <div className="grid gap-6 md:grid-cols-2">
         {cards.map((card) => {
           const rows = activities.filter((a) => a.criteriaIds.some((id) => card.ids.has(id)) && shown(a));
           const full = card.max > 0 && card.earned >= card.max;

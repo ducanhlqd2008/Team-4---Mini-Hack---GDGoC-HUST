@@ -1,0 +1,52 @@
+# Self-hosted backend, reachable from anywhere through a Cloudflare Tunnel (no router ports to open).
+# Works from a bare stack folder (e.g. Dockge): only this file and a .env beside it are needed;
+# the backend is built straight from the public GitHub repo.
+#
+#   .env beside this file (see .env.example): GEMINI_API_KEY, CORS_ORIGINS, TUNNEL_TOKEN
+#   docker compose --profile named up -d --build     # stable https://api.<your-domain>
+#   docker compose --profile quick up -d --build     # no domain: random *.trycloudflare.com URL
+#   docker compose logs quick-tunnel | grep trycloudflare.com
+#
+# Each container gets only its own variables: the tunnel never sees the Gemini key.
+services:
+  backend:
+    # From a clone, set BACKEND_CONTEXT=./backend in .env to build your local code instead.
+    build: ${BACKEND_CONTEXT:-https://github.com/ducanhlqd2008/Team-4---Mini-Hack---GDGoC-HUST.git#main:backend}
+    environment:
+      PORT: "8000"
+      DEMO_MODE: ${DEMO_MODE:-true}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-}
+      CORS_ORIGINS: ${CORS_ORIGINS:-*}
+    # Loopback only: the outside world reaches the backend through the tunnel, never directly.
+    # The rate limit trusts CF-Connecting-IP because of this; do not publish it on 0.0.0.0.
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # Named tunnel: in Cloudflare Zero Trust > Networks > Tunnels, set the public hostname's service to http://backend:8000.
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    profiles: ["named"]
+
+  # Quick tunnel: no account or domain needed, prints a random https://*.trycloudflare.com URL (changes on restart).
+  quick-tunnel:
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate --url http://backend:8000
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    profiles: ["quick"]

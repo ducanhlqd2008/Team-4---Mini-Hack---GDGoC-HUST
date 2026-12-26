@@ -57,3 +57,21 @@ def test_plan_endpoint():
     assert body["currentTotal"] == 3 and body["bestTotal"] == body["currentTotal"] + body["totalGain"]
     assert {c["activityId"] for c in body["upcomingChecks"]} == {"15958"}
     assert client.post("/plan", json={"completedActivityIds": [], "manualCriteria": ["nope"]}).status_code == 400
+
+
+def test_rate_limit_per_visitor(monkeypatch):
+    import main
+    monkeypatch.setitem(main.RATE_LIMITS, "/optimize", 2)
+    main._hits.clear()
+    a = {"cf-connecting-ip": "203.0.113.1"}
+    codes = [client.post("/optimize", json={"activityIds": []}, headers=a).status_code for _ in range(3)]
+    assert codes == [200, 200, 429]
+    # Another visitor, and the /api prefix from Hosting, are counted on their own and on the stripped path.
+    assert client.post("/optimize", json={"activityIds": []}, headers={"cf-connecting-ip": "203.0.113.2"}).status_code == 200
+    assert client.post("/api/optimize", json={"activityIds": []}, headers=a).status_code == 429
+    main._hits.clear()
+
+
+def test_oversized_request_rejected():
+    assert client.post("/optimize", json={"activityIds": ["x"] * 1001}).status_code == 422
+    assert client.post("/plan", json={"completedActivityIds": [], "manualCriteria": ["x"] * 101}).status_code == 422
