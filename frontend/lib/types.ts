@@ -37,3 +37,51 @@ export type Student = {
   ownTotal: number;
 };
 export type Suggestion = { activityId: string; gain: number; criterionId?: string | null; effort: number | null; reason: string | null };
+// POST /plan: activities not done yet
+export type ActivityMove = { activityId: string; fromCriterionId: string; toCriterionId: string | null };
+export type PriorityWeights = { points: number; deadline: number; online: number; duration: number };
+export type PriorityBreakdown = { pointsScore: number; deadlineScore: number; onlineScore: number; durationScore: number };
+export type UpcomingCheck = {
+  activityId: string;
+  status: "available" | "partial" | "duplicate" | "expired" | "unknown";
+  isDuplicate: boolean;
+  isExpired: boolean;
+  gain: number;
+  maxOptionPoints: number;
+  assignedCriterionId: string | null;
+  moves: ActivityMove[];
+  mode: "online" | "hybrid" | "offline";
+  durationHours: number;
+  hoursUntilDeadline: number | null;
+  priorityScore: number; // 0..100
+  priorityBreakdown: PriorityBreakdown | null;
+  reason: string;
+};
+export type PriorityCriterion = {
+  criterionId: string;
+  groupId: string;
+  categoryId: string;
+  name: string;
+  points: number;
+  potentialGain: number;
+  groupRemaining: number;
+};
+export type ScenarioRequest = {
+  completedActivityIds: string[];
+  upcomingActivityIds?: string[] | null; // null: every activity with eligible criteria
+  maxNew?: number | null;
+  weights?: PriorityWeights | null;
+  includeExpired?: boolean;
+  pinned?: Pin[];
+  manualCriteria?: string[];
+};
+export type ScenarioPlan = {
+  currentTotal: number;
+  bestTotal: number;
+  totalGain: number;
+  recommendedUpcoming: Assignment[];
+  skippedUpcoming: string[];
+  upcomingChecks: UpcomingCheck[];
+  priorityCriteria: PriorityCriterion[];
+  scenarioResult: OptimizeResult;
+};
