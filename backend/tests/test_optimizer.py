@@ -156,3 +156,15 @@ def test_matches_brute_force(rubric):
         r = run(acts, rubric, manual=manual)
         assert r.total == brute(acts, rubric, manual), (acts, manual)
         assert abs(sum(a.points for a in r.assignments) - r.total) < 1e-6
+
+
+@pytest.mark.parametrize("total,name", [(100, "Xuất sắc"), (90, "Xuất sắc"), (89.5, "Tốt"), (73, "Khá"), (65, "Khá"), (50, "Trung bình"), (35, "Yếu"), (0, "Kém")])
+def test_grade_thresholds(total, name):
+    from optimizer import grade
+
+    assert grade(total, RUBRIC) == name
+
+
+def test_result_has_grade():
+    assert optimize([], [], RUBRIC).grade == "Kém"
+    assert optimize([], [], SMALL).grade is None  # rubric without grades

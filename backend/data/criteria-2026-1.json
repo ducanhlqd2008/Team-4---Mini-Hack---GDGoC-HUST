@@ -491,5 +491,31 @@
       "V.3.g",
       "V.3.h"
     ]
+  ],
+  "grades": [
+    {
+      "min": 90,
+      "name": "Xuất sắc"
+    },
+    {
+      "min": 80,
+      "name": "Tốt"
+    },
+    {
+      "min": 65,
+      "name": "Khá"
+    },
+    {
+      "min": 50,
+      "name": "Trung bình"
+    },
+    {
+      "min": 35,
+      "name": "Yếu"
+    },
+    {
+      "min": 0,
+      "name": "Kém"
+    }
   ]
 }

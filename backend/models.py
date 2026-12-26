@@ -39,12 +39,18 @@ class Category(BaseModel):
     groups: list[Group]
 
 
+class Grade(BaseModel):
+    min: float  # lowest total for this grade
+    name: str  # e.g. "Khá"
+
+
 class Rubric(BaseModel):
     semester: str
     totalMax: float
     categories: list[Category]
     # Alternative levels of one task (e.g. "xuất sắc" / "tốt" / "hoàn thành"): at most one per set counts.
     exclusive: list[list[str]] = []
+    grades: list[Grade] = []  # xếp loại rèn luyện, any order; empty = no grade shown
 
     @model_validator(mode="after")
     def _known_exclusive(self):
@@ -94,6 +100,7 @@ class CategoryResult(BaseModel):
 
 class OptimizeResult(BaseModel):
     total: float
+    grade: str | None = None  # xếp loại for the total, from rubric.grades
     assignments: list[Assignment]
     categories: list[CategoryResult]
     unused: list[str]
@@ -110,5 +117,6 @@ class Student(BaseModel):
 class Suggestion(BaseModel):
     activityId: str
     gain: float
+    criterionId: str | None = None  # where the optimizer would count it
     effort: int | None = None
     reason: str | None = None

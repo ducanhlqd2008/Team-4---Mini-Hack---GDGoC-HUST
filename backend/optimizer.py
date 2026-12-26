@@ -26,6 +26,12 @@ def counted(achieved: Iterable[str], rubric: Rubric) -> set[str]:
     return achieved
 
 
+def grade(total: float, rubric: Rubric) -> str | None:
+    """Xếp loại for a total: the grade with the highest min not above it."""
+    fits = [g for g in rubric.grades if total + EPS >= g.min]
+    return max(fits, key=lambda g: g.min).name if fits else None
+
+
 def score(achieved: Iterable[str], rubric: Rubric) -> tuple[float, dict[str, float], dict[str, float]]:
     """Total, per-group and per-category scores for a set of achieved criterion ids."""
     achieved = counted(achieved, rubric)
@@ -153,6 +159,7 @@ def optimize(
     used = {aid for aid, _ in chosen}
     return OptimizeResult(
         total=round(total, 6),
+        grade=grade(total, rubric),
         assignments=assignments,
         categories=[
             CategoryResult(

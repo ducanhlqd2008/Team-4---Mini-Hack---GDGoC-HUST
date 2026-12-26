@@ -47,6 +47,7 @@ def test_gain_counts_only_points_under_caps():
     out = effort.suggest(["have"], acts, RUBRIC, estimate=lambda a: None, now=NOW)
     # C1 is already achieved ("dup" adds 0). C2 adds 4 but the group max is 5: +2. "closed" is past its deadline.
     assert [(s.activityId, s.gain) for s in out] == [("other", 2)]
+    assert out[0].criterionId == "C2"  # where the optimizer would count it
 
 
 def test_unrated_ranked_after_rated():
