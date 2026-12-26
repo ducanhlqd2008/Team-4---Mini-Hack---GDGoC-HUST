@@ -10,7 +10,16 @@ MiniHack 2026, team "Edu đưa đi". Guiding rule: "Don't build everything. Buil
 
 **Core feature:** pick completed activities → press "Xếp điểm" → see the best total, the criterion chosen for each activity, and which sections are full.
 
-Architecture document (Vietnamese): `docs/kien-truc-he-thong.pdf`.
+Architecture document (Vietnamese): `docs/kien-truc-he-thong.md` is the source; `docs/kien-truc-he-thong.pdf` is generated from it. Update both together.
+
+## Team decisions
+
+Settled with the team. Do not change them without asking.
+
+1. **A criterion holds at most one activity.** If activities A and B both go to criterion 1.1, only one counts; the other is a duplicate and earns nothing. This duplicate is the main pain point the app solves.
+2. **An activity counts for at most one criterion**, chosen from its own `options` (an activity often fits 3–4 criteria).
+3. **Criteria in one section add up**, up to the section cap (e.g. 1.1 + 1.2 + 1.3 ≤ cap of section 1). Total ≤ 100.
+4. **Only iCTSV activities.** Students pick from the iCTSV catalog; there is no way to add a custom activity. Unknown ids are ignored and returned in `unused`.
 
 ## Status
 
@@ -72,11 +81,36 @@ Before calling a change done: `pytest`, `npm run test` and `npm run build` pass,
 | Frontend | Next.js (App Router), TypeScript, Tailwind |
 | Backend | FastAPI, Python 3.12 |
 | Database | Firestore on Firebase, read-only |
-| Optimizer | `scipy.optimize.milp` |
+| Google tech | Firebase / Cloud Firestore (activity catalog). No other Google service is used yet. |
+| Optimizer | `scipy.optimize.milp` (HiGHS) |
 | AI | Qwen through an OpenAI-compatible API, effort estimates only |
+| Tests | pytest (backend), Vitest (frontend) |
 | Deploy | Vercel, two projects: `frontend/` and `backend/` |
 
-No Docker, no Postgres, no Supabase, no Firebase emulator, no login system.
+No Docker, no Postgres, no Supabase, no Firebase emulator, no login system. (The proposal named PostgreSQL/Supabase; the team replaced it with Firestore.)
+
+## Where data lives
+
+| Data | Stored in | Written by |
+|---|---|---|
+| iCTSV activities (name, time, place, deadline, criterion options) | Firestore collection `activities`; copy in `backend/data/activities.json` for `DEMO_MODE` | Team, outside the app. The app only reads. |
+| ĐRL framework (sections, criteria, caps) | `backend/data/criteria.json` only, never Firestore | Team, by hand |
+| Mock student | `backend/data/student.json` | Team, by hand |
+| A student's picks | Browser state only (frontend), sent with each request | Student |
+| Backend cache | Process memory (`functools.cache` in `db.py`) | Backend |
+
+No student data is stored on any server.
+
+## Where AI is called
+
+Only one step calls AI: `POST /suggestions`, in `backend/effort.py`.
+
+1. The optimizer (no AI) computes the gain of every open activity.
+2. The top 10 by gain go to Qwen, one call each, 10 s timeout, results cached in process.
+3. Qwen returns `{effort: 1-5, reason}`, checked by Pydantic.
+4. Suggestions are ranked by gain / effort. If Qwen is not configured, times out or returns bad JSON, effort is `null` and the UI shows "Chưa đánh giá".
+
+`/optimize`, `/activities`, `/criteria` and `/student` never call AI. AI never calculates points and never picks a criterion.
 
 ## Structure
 
@@ -141,9 +175,10 @@ Hosted data may use other field names. Map them in `db.py` only. Never rename or
 ## Optimizer rules
 
 - Each activity counts for **at most one** criterion, chosen from its own `options`.
-- Criterion points ≤ criterion `cap`; section points ≤ section `cap`; total ≤ 100.
+- Each criterion holds **at most one** activity (no stacking inside a criterion). Its points = that activity's option points, ≤ criterion `cap`.
+- Criteria in a section add up: section points ≤ section `cap`; total ≤ 100.
 - Ties: fewer activities wins. Same input, same output.
-- Method: binary variable per (activity, option), continuous variable per criterion. Stage 1 maximizes the capped total; stage 2 keeps that total and minimizes activities used.
+- Method: binary variable per (activity, option), continuous variable per criterion. Constraints: Σ per activity ≤ 1, Σ per criterion ≤ 1. Stage 1 maximizes the capped total; stage 2 keeps that total and minimizes activities used.
 - Any change must keep the brute-force comparison test passing.
 - AI never calculates points and never picks a criterion.
 
@@ -172,3 +207,9 @@ Caps live only in `criteria.json`. While `"isPlaceholder": true`, the UI shows "
 3. Inspect one Firestore record and finish `db.py`.
 4. Deploy both projects through the Vercel dashboard; check that scipy fits the Python bundle limit.
 5. Nice-to-have: filter activities by criteria that still need points.
+6. Discussed, needs team approval before building (screens 3–4 of "Luồng chính"):
+   - Tell the student *why* an activity is in `unused` (duplicate of which activity, or section full).
+   - In `/suggestions`, list the old activities that must move to another criterion to make room (`moves`).
+   - A "Dự kiến" (planned) list: optimize done + planned activities and suggest what to do next.
+
+Still open: are section targets (e.g. TC5 target 15 of 20) set by the student or fixed?
