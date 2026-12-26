@@ -1,0 +1,3674 @@
+[
+  {
+    "id": "16125",
+    "name": "Chương trình tham quan công ty TNHH LG ELECTRONICS Việt Nam Hải Phòng 2026",
+    "start": "2026-12-25T07:00:00+07:00",
+    "end": "2026-12-25T15:00:00+07:00",
+    "location": "Sảnh C1 – Hướng mặt đường Đại Cồ Việt",
+    "registerDeadline": "2026-12-25T15:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "16071",
+    "name": "Chương trình tham quan thực tế Công ty TNHH Hyosung Financial System Vina",
+    "start": "2026-12-22T07:00:00+07:00",
+    "end": "2026-12-22T15:00:00+07:00",
+    "location": "Cổng A, Số 1 Đường Đại Cồ Việt, Hà Nội",
+    "registerDeadline": "2026-12-22T15:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "16079",
+    "name": "Tọa đàm giao lưu và tìm hiểu ngành bán dẫn cùng Lam Research",
+    "start": "2026-12-21T09:30:00+07:00",
+    "end": "2026-12-21T11:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2026-12-21T11:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "16063",
+    "name": "Bài thi tìm hiểu Pháp luật và Quy chế bổ sung kỳ 2026.1",
+    "start": "2026-12-07T00:00:00+07:00",
+    "end": "2026-12-31T00:00:00+07:00",
+    "location": "MSForm",
+    "registerDeadline": "2026-12-31T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "16089",
+    "name": "[12.26] CUỘC THI TRỰC TUYẾN TÌM HIỂU NGHỊ QUYẾT ĐẠI HỘI XIV VÀ NGHỊ QUYẾT HỘI NGHỊ TRUNG ƯƠNG LẦN THỨ 2, 3, 4 KHÓA XIV CỦA ĐẢNG",
+    "start": "2026-12-07T00:00:00+07:00",
+    "end": "2026-12-20T00:00:00+07:00",
+    "location": "",
+    "registerDeadline": "2026-12-20T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "16040",
+    "name": "Ngày hội hướng nghiệp Career Day 2026",
+    "start": "2026-12-06T07:30:00+07:00",
+    "end": "2026-12-06T17:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2026-12-06T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "16051",
+    "name": "Chuỗi tọa đàm khoa học cùng các học giả hàng đầu thế giới tại ĐHBK Hà Nội (12.2026)",
+    "start": "2026-12-03T09:00:00+07:00",
+    "end": "2026-12-07T11:00:00+07:00",
+    "location": "Phòng hội thảo tầng 2 C2, Đại học BKHN",
+    "registerDeadline": "2026-12-07T11:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "16052",
+    "name": "Sinh viên tham gia cổ động cho đội thi tại vòng chung kết Cuộc thi Tìm hiểu pháp luật về sử dụng năng lượng tiết kiệm và hiệu quả của Bộ Công thương",
+    "start": "2026-12-01T13:00:00+07:00",
+    "end": "2026-12-01T17:15:00+07:00",
+    "location": "Trung tâm nghệ thuật Âu Cơ, số 08 Huỳnh Thúc Kháng, phường Thành Công, Hà Nội",
+    "registerDeadline": "2026-12-01T17:15:00+07:00",
+    "options": []
+  },
+  {
+    "id": "16013",
+    "name": "Chương trình tham quan thực tế công ty TNHH HYUNDAI KEFICO Việt Nam 2026",
+    "start": "2026-11-27T06:30:00+07:00",
+    "end": "2026-11-27T12:00:00+07:00",
+    "location": "Cổng A, Số 1 Đường Đại Cồ Việt, Hà Nội",
+    "registerDeadline": "2026-11-27T12:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "16042",
+    "name": "Trang bị kiến thức, kỹ năng tự vệ cho nữ sinh đại học Bách khoa Hà Nội",
+    "start": "2026-11-25T07:30:00+07:00",
+    "end": "2026-11-25T11:30:00+07:00",
+    "location": "Hội trường C2 -tầng 1",
+    "registerDeadline": "2026-11-25T11:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "16019",
+    "name": "Bài thi Tìm hiểu pháp luật kỳ 2026.1 (Bổ sung)",
+    "start": "2026-11-13T08:00:00+07:00",
+    "end": "2026-11-20T16:00:00+07:00",
+    "location": "Trực tiếp + Trực tuyến",
+    "registerDeadline": "2026-11-20T16:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "16014",
+    "name": "Chương trình Hướng dẫn lái xe an toàn kết hợp với Yamaha Campus Tour 2026",
+    "start": "2026-11-13T08:00:00+07:00",
+    "end": "2026-11-14T16:00:00+07:00",
+    "location": "Quảng trường Ngã 5 và Sân C9",
+    "registerDeadline": "2026-11-14T16:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15997",
+    "name": "Chuỗi sự kiện “Tuyên truyền, giáo dục pháp luật về trật tự, an toàn giao thông cho sinh viên” năm 2026.",
+    "start": "2026-11-06T13:15:00+07:00",
+    "end": "2026-11-13T17:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2026-11-13T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15999",
+    "name": "Cam kết kết quả học tập và rèn luyện kỳ 2026.1",
+    "start": "2026-11-03T00:00:00+07:00",
+    "end": "2026-11-30T00:00:00+07:00",
+    "location": "MS Form",
+    "registerDeadline": "2026-11-30T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15969",
+    "name": "SEKISHO JOB FAIR 2026",
+    "start": "2026-10-31T08:00:00+07:00",
+    "end": "2026-11-01T16:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2026-11-01T16:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15958",
+    "name": "[SHCD 2026.1] Hội thảo kĩ năng: sốc văn hóa Việt - Nhật và bí quyết hiểu, làm việc với người Nhật",
+    "start": "2026-10-26T08:30:00+07:00",
+    "end": "2026-10-26T11:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2026-10-26T11:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15963",
+    "name": "Kiểm tra quy chế K71 và kỳ 2026.1",
+    "start": "2026-10-23T00:00:00+07:00",
+    "end": "2026-11-20T23:59:00+07:00",
+    "location": "MS Form",
+    "registerDeadline": "2026-11-20T23:59:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15931",
+    "name": "Cuộc thi tìm hiểu pháp luật kỳ 2026.1",
+    "start": "2026-10-05T08:00:00+07:00",
+    "end": "2026-10-14T17:00:00+07:00",
+    "location": "Online",
+    "registerDeadline": "2026-10-14T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15921",
+    "name": "[2026.1] Chủ động xây dựng Lộ trình học tập và Portfolio cá nhân",
+    "start": "2026-09-28T00:00:00+07:00",
+    "end": "2026-11-30T00:00:00+07:00",
+    "location": "Sổ tay CTSV online",
+    "registerDeadline": "2026-11-30T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15896",
+    "name": "CUỘC THI “TÌM HIỂU PHÁP LUẬT VỀ PHÒNG, CHỐNG MA TÚY” NĂM 2026",
+    "start": "2026-09-16T08:00:00+07:00",
+    "end": "2026-09-30T17:00:00+07:00",
+    "location": "Trực tuyến",
+    "registerDeadline": "2026-09-30T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15891",
+    "name": "Khảo sát trực tuyến điều tra DLXH về tư tưởng, tâm trạng của xã hội",
+    "start": "2026-09-13T12:00:00+07:00",
+    "end": "2026-09-15T23:59:00+07:00",
+    "location": "Trực tuyến",
+    "registerDeadline": "2026-09-15T23:59:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15882",
+    "name": "[2026.1] Sinh viên tích cực sử dụng phương tiện giao thông công cộng",
+    "start": "2026-09-09T00:00:00+07:00",
+    "end": "2026-11-30T00:00:00+07:00",
+    "location": "",
+    "registerDeadline": "2026-11-30T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15881",
+    "name": "Cuộc thi AI THỰC CHIẾN 2026  - VTC & NDC & NDA & TCB",
+    "start": "2026-09-08T00:00:00+07:00",
+    "end": "2026-10-30T00:00:00+07:00",
+    "location": "thucchien.ai",
+    "registerDeadline": "2026-10-30T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15880",
+    "name": "Giải chạy “10000 bước chân vì sức khoẻ mỗi ngày” lần thứ 12",
+    "start": "2026-09-08T00:00:00+07:00",
+    "end": "2026-12-27T23:59:00+07:00",
+    "location": "App iCTSV",
+    "registerDeadline": "2026-12-27T23:59:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15877",
+    "name": "Tuần định hướng đầu khóa dành cho K71",
+    "start": "2026-09-07T08:00:00+07:00",
+    "end": "2026-09-25T00:00:00+07:00",
+    "location": "Hội trường + MS Teams",
+    "registerDeadline": "2026-09-25T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15876",
+    "name": "Lễ Khai giảng năm học 2026-2027",
+    "start": "2026-09-05T06:20:00+07:00",
+    "end": "2026-09-05T08:30:00+07:00",
+    "location": "Quảng trường C1",
+    "registerDeadline": "2026-09-05T08:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15873",
+    "name": "Tham gia đội tình nguyện hỗ trợ hoạt động nhập học K71",
+    "start": "2026-08-25T07:00:00+07:00",
+    "end": "2026-08-28T17:00:00+07:00",
+    "location": "Thư viện TQB",
+    "registerDeadline": "2026-08-28T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15822",
+    "name": "Chương trình Tọa đàm chuyên đề \"Từ giảng đường đến doanh nghiệp\"",
+    "start": "2026-06-26T14:00:00+07:00",
+    "end": "2026-06-26T17:00:00+07:00",
+    "location": "Hội trường tầng 10 Thư viện Tạ Quang Bửu",
+    "registerDeadline": "2026-06-26T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15703",
+    "name": "Chương trình SHCD Tọa đàm: \"Tệ nạn xã hội - Nguy cơ, ảnh hưởng và cách phòng tránh”",
+    "start": "2026-06-23T14:00:00+07:00",
+    "end": "2026-06-23T17:00:00+07:00",
+    "location": "Online Ms Teams",
+    "registerDeadline": "2026-06-23T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15574",
+    "name": "Chương trình tham quan thực tế Công ty cổ phần phòng thử nghiệm Phúc Gia",
+    "start": "2026-06-23T08:00:00+07:00",
+    "end": "2026-06-23T12:00:00+07:00",
+    "location": "Sân C9 (Sát cổng Parabol)",
+    "registerDeadline": "2026-06-23T12:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15499",
+    "name": "ĐĂNG KÝ KỲ THI THỬ ĐÁNH GIÁ TRÌNH ĐỘ TIẾNG ANH QUỐC TẾ TỪ ĐẠI HỌC CAMBRIDGE",
+    "start": "2026-06-20T06:00:00+07:00",
+    "end": "2026-06-20T20:00:00+07:00",
+    "location": "Tòa nhà C3B",
+    "registerDeadline": "2026-06-20T20:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15485",
+    "name": "Chương trình tham quan Công ty Cấu trúc phần cứng ASSA ABLOY Việt Nam",
+    "start": "2026-06-10T10:00:00+07:00",
+    "end": "2026-06-10T19:00:00+07:00",
+    "location": "Nhà máy tại Khu Công nghiệp và Dịch vụ Hàng hải (DEEP C 2B), Phường Đông Hải 2, Quận Hải An, Thành phố Hải Phòng",
+    "registerDeadline": "2026-06-10T19:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15446",
+    "name": "Chương trình tham quan công ty Gentherm Việt Nam",
+    "start": "2026-06-05T07:00:00+07:00",
+    "end": "2026-06-05T13:30:00+07:00",
+    "location": "Sân C9 (Sát cổng Parabol)",
+    "registerDeadline": "2026-06-05T13:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15528",
+    "name": "PHÁT ĐỘNG HOẠT ĐỘNG HƯỞNG ỨNG NGÀY MÔI TRƯỜNG THẾ GIỚI 05/06",
+    "start": "2026-06-05T00:00:00+07:00",
+    "end": "2026-06-12T00:00:00+07:00",
+    "location": "Facebook, 102-D35",
+    "registerDeadline": "2026-06-12T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15483",
+    "name": "Tham gia Khảo sát về Nghị định quy định về tổ chức, quản lý và sử dụng Quỹ Học bổng Quốc gia",
+    "start": "2026-06-02T14:00:00+07:00",
+    "end": "2026-06-02T17:00:00+07:00",
+    "location": "P102-D35",
+    "registerDeadline": "2026-06-02T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15386",
+    "name": "CHƯƠNG TRÌNH THAM QUAN PHỎNG VẤN TUYỂN DỤNG TẠI  CÔNG TY LG ELECTRONICS VIỆT NAM HẢI PHÒNG (LGEVH)",
+    "start": "2026-05-27T08:30:00+07:00",
+    "end": "2026-05-27T15:00:00+07:00",
+    "location": "Sân C9 – Sát cổng Parabol",
+    "registerDeadline": "2026-05-27T15:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15440",
+    "name": "[2025.2] Sinh viên tham gia thử nghiệm Chatbot HUSTVA v2",
+    "start": "2026-05-27T00:00:00+07:00",
+    "end": "2026-06-19T00:00:00+07:00",
+    "location": "Online",
+    "registerDeadline": "2026-06-19T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15432",
+    "name": "WORKSHOP CHIẾN LƯỢC DU HỌC ĐỨC ICW 2026",
+    "start": "2026-05-26T10:00:00+07:00",
+    "end": "2026-05-28T12:00:00+07:00",
+    "location": "Phòng 205, Tầng 2, Tòa D2C, Trung tâm Việt - Đức",
+    "registerDeadline": "2026-05-28T12:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15396",
+    "name": "THAM GIA WORKSHOP: ĐỒNG KIẾN TẠO NGUỒN NHÂN LỰC TƯƠNG LAI",
+    "start": "2026-05-23T13:00:00+07:00",
+    "end": "2026-05-23T17:00:00+07:00",
+    "location": "",
+    "registerDeadline": "2026-05-23T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15398",
+    "name": "Tọa đàm: \"Định hướng tương lai: Hết mông lung, tìm đúng lối\"",
+    "start": "2026-05-22T09:00:00+07:00",
+    "end": "2026-05-22T11:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2026-05-22T11:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15280",
+    "name": "Kiểm tra quy chế kỳ 2025.2",
+    "start": "2026-05-22T00:00:00+07:00",
+    "end": "2026-06-15T00:00:00+07:00",
+    "location": "MS FORM",
+    "registerDeadline": "2026-06-15T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15385",
+    "name": "Chương trình biểu diễn giao lưu cùng Dàn nhạc Giao hưởng Mặt trời – Sun Symphony Orchestra (SSO)",
+    "start": "2026-05-20T09:30:00+07:00",
+    "end": "2026-05-20T11:30:00+07:00",
+    "location": "Hội trường Tầng 10, Thư viện Tạ Quang Bửu, ĐH Bách khoa Hà Nội",
+    "registerDeadline": "2026-05-20T11:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15346",
+    "name": "Chương trình “2026 Taiwan Semiconductor Career Day” tại Đại học Bách khoa Hà Nội",
+    "start": "2026-05-15T13:00:00+07:00",
+    "end": "2026-05-15T17:00:00+07:00",
+    "location": "Hội trường Tầng 10, Thư viện Tạ Quang Bửu",
+    "registerDeadline": "2026-05-15T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15358",
+    "name": "Chương trình tham quan tuyển dụng của công ty Goertek Vina tại Bắc Ninh",
+    "start": "2026-05-15T07:00:00+07:00",
+    "end": "2026-05-15T17:00:00+07:00",
+    "location": "Nhà máy Goertek Vina tại Bắc Ninh",
+    "registerDeadline": "2026-05-15T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15359",
+    "name": "Đội tư vấn viên đồng đẳng học kỳ 2025.2",
+    "start": "2026-05-12T08:00:00+07:00",
+    "end": "2026-06-05T17:00:00+07:00",
+    "location": "Điểm tư vấn các Trường",
+    "registerDeadline": "2026-06-05T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15348",
+    "name": "[2025-2] Khóa học kỹ năng mềm tin học văn phòng",
+    "start": "2026-05-11T17:00:00+07:00",
+    "end": "2026-06-12T21:00:00+07:00",
+    "location": "Đại học Bách khoa Hà Nội",
+    "registerDeadline": "2026-06-12T21:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15287",
+    "name": "Job Fair 2026 - Ngày hội hướng nghiệp và việc làm tại Đại học Bách khoa Hà Nội",
+    "start": "2026-04-19T07:00:00+07:00",
+    "end": "2026-04-19T17:00:00+07:00",
+    "location": "Hội trường C2, Đại học Bách khoa Hà Nội",
+    "registerDeadline": "2026-04-19T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15302",
+    "name": "CHƯƠNG TRÌNH THAM QUAN THỰC TẾ CÔNG TY DAMEN SÔNG CẤM",
+    "start": "2026-04-14T12:45:00+07:00",
+    "end": "2026-04-14T17:45:00+07:00",
+    "location": "Sân C9 – Sát cổng Parabol",
+    "registerDeadline": "2026-04-14T17:45:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15292",
+    "name": "Chương trình tham quan công ty TNHH ETS Vina",
+    "start": "2026-04-09T09:00:00+07:00",
+    "end": "2026-04-09T16:00:00+07:00",
+    "location": "Sân C9 – Sát cổng Parabol",
+    "registerDeadline": "2026-04-09T16:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15314",
+    "name": "[2025.2] Tham gia các hoạt động khảo sát lấy ý kiến của sinh viên",
+    "start": "2026-04-09T00:00:00+07:00",
+    "end": "2026-05-30T00:00:00+07:00",
+    "location": "MS Form",
+    "registerDeadline": "2026-05-30T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15306",
+    "name": "Cuộc thi Tìm hiểu về Pháp luật học kỳ 2025.2",
+    "start": "2026-04-06T00:00:00+07:00",
+    "end": "2027-06-15T00:00:00+07:00",
+    "location": "MS Form",
+    "registerDeadline": "2027-06-15T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15303",
+    "name": "Xây dựng kế hoạch học tập phù hợp kỳ 2025.2",
+    "start": "2026-04-05T00:00:00+07:00",
+    "end": "2026-05-05T00:00:00+07:00",
+    "location": "O365",
+    "registerDeadline": "2026-05-05T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15242",
+    "name": "CHƯƠNG TRÌNH THAM QUAN THỰC TẾ CÔNG TY TNHH UNIVERSAL SCIENTIFIC INDUSTRIAL VIỆT NAM",
+    "start": "2026-04-01T09:00:00+07:00",
+    "end": "2026-04-01T16:00:00+07:00",
+    "location": "Sân C9 – Sát cổng Parabol",
+    "registerDeadline": "2026-04-01T16:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15279",
+    "name": "Khai báo nơi tạm trú/thường trú và giới thiệu thông tin nhà trọ kỳ 2025.2",
+    "start": "2026-03-25T00:00:00+07:00",
+    "end": "2026-05-30T00:00:00+07:00",
+    "location": "App iCTSV",
+    "registerDeadline": "2026-05-30T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15224",
+    "name": "THAM GIA GTC 2026 WATCH PARTY - HỘI NGHỊ CÔNG NGHỆ TOÀN CẦU VỀ AI",
+    "start": "2026-03-20T13:00:00+07:00",
+    "end": "2026-03-20T17:00:00+07:00",
+    "location": "ĐHBK Hà Nội",
+    "registerDeadline": "2026-03-20T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15209",
+    "name": "[2026] Tham gia vòng loại MOSWC cấp Đại học Bách khoa Hà Nội",
+    "start": "2026-03-14T06:30:00+07:00",
+    "end": "2026-03-14T15:45:00+07:00",
+    "location": "Đại học Bách khoa Hà Nội",
+    "registerDeadline": "2026-03-14T15:45:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15222",
+    "name": "Hành trình khám phá Product Management cùng Viettel Future Changemakers 2026",
+    "start": "2026-03-12T08:00:00+07:00",
+    "end": "2026-03-12T11:30:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2026-03-12T11:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15225",
+    "name": "[2025.2] Sinh viên tích cực sử dụng phương tiện giao thông công cộng",
+    "start": "2026-03-10T00:00:00+07:00",
+    "end": "2026-04-10T00:00:00+07:00",
+    "location": "Phương tiện công cộng",
+    "registerDeadline": "2026-04-10T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15182",
+    "name": "MIE JOB FAIR 2026 – CƠ HỘI VIỆC LÀM TẠI TỈNH MIE, NHẬT BẢN",
+    "start": "2026-03-07T08:00:00+07:00",
+    "end": "2026-03-08T17:00:00+07:00",
+    "location": "Hội trường C2, ĐH Bách khoa Hà Nội",
+    "registerDeadline": "2026-03-08T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15208",
+    "name": "CHƯƠNG TRÌNH TỌA ĐÀM “VẺ ĐẸP CỦA SỰ ĐA DẠNG”",
+    "start": "2026-03-04T08:00:00+07:00",
+    "end": "2026-03-04T10:30:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2026-03-04T10:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "15214",
+    "name": "Giải chạy “10000 bước chân vì sức khoẻ mỗi ngày” lần thứ 11",
+    "start": "2026-02-24T00:00:00+07:00",
+    "end": "2026-06-29T00:00:00+07:00",
+    "location": "App iCTSV",
+    "registerDeadline": "2026-06-29T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "14874",
+    "name": "Gala Ánh sáng trí thức - Tự hào hai tiếng Việt Nam",
+    "start": "2025-12-27T20:00:00+07:00",
+    "end": "2025-12-27T21:30:00+07:00",
+    "location": "Đài truyền hình, 43 Nguyễn Chí Thanh, Hà Nội",
+    "registerDeadline": "2025-12-27T21:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "14773",
+    "name": "[2025.1] Tham gia các hoạt động khảo sát lấy ý kiến của sinh viên",
+    "start": "2025-12-12T00:00:00+07:00",
+    "end": "2025-12-30T00:00:00+07:00",
+    "location": "MS FORM",
+    "registerDeadline": "2025-12-30T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "14761",
+    "name": "Diễn đàn tiếng nói thanh niên & Đối thoại đa bên vì bình đẳng giới và phòng, chống bạo lực giới 2025",
+    "start": "2025-12-11T09:00:00+07:00",
+    "end": "2025-12-11T11:15:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2025-12-11T11:15:00+07:00",
+    "options": []
+  },
+  {
+    "id": "14665",
+    "name": "NGÀY HỘI HƯỚNG NGHIỆP - CAREER DAY 2025",
+    "start": "2025-12-07T07:30:00+07:00",
+    "end": "2025-12-07T16:30:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2025-12-07T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "14749",
+    "name": "THAM GIA HỘI THẢO “ĐỔI MỚI SÁNG TẠO VÀ CHẤT BÁN DẪN HỮU CƠ”",
+    "start": "2025-12-04T08:00:00+07:00",
+    "end": "2025-12-04T11:30:00+07:00",
+    "location": "Hội trường C2, Đại học Bách khoa Hà Nội",
+    "registerDeadline": "2025-12-04T11:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "14668",
+    "name": "Chương trình tham quan tuyển dụng và học bổng của công ty LG Electronics VN Hải Phòng 2025",
+    "start": "2025-11-18T07:00:00+07:00",
+    "end": "2025-11-18T15:00:00+07:00",
+    "location": "Sinh viên tập trung tại sân C9 sát cổng Parabol.",
+    "registerDeadline": "2025-11-18T15:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "14686",
+    "name": "Triển lãm máy công cụ chuyên nghiệp Việt Nam năm 2025",
+    "start": "2025-11-12T00:00:00+07:00",
+    "end": "2025-11-15T15:00:00+07:00",
+    "location": "Trung tâm Triển lãm Việt Nam",
+    "registerDeadline": "2025-11-15T15:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "14647",
+    "name": "ĐĂNG KÝ THAM GIA SEKISHO JOBFAIR NĂM 2025",
+    "start": "2025-11-01T07:00:00+07:00",
+    "end": "2025-11-02T17:00:00+07:00",
+    "location": "Sảnh Thư viện Tạ Quang Bửu",
+    "registerDeadline": "2025-11-02T17:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "14587",
+    "name": "Tìm hiểu về Pháp luật kỳ 2025.1",
+    "start": "2025-10-25T08:00:00+07:00",
+    "end": "2025-12-31T23:59:00+07:00",
+    "location": "MS FORM",
+    "registerDeadline": "2025-12-31T23:59:00+07:00",
+    "options": []
+  },
+  {
+    "id": "14601",
+    "name": "KNM: Khóa học kỹ năng mềm quản lý tài chính cá nhân kỳ 2025.1",
+    "start": "2025-10-22T20:00:00+07:00",
+    "end": "2025-11-06T21:30:00+07:00",
+    "location": "MS TEAMS",
+    "registerDeadline": "2025-11-06T21:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "14596",
+    "name": "SHCD Chuyên đề : \"Những điều lưu ý khi làm việc tại các doanh nghiệp Nhật Bản\" dành cho sinh viên cuối khóa",
+    "start": "2025-10-22T13:30:00+07:00",
+    "end": "2025-10-22T17:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2025-10-22T17:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "14571",
+    "name": "Chương trình tham quan Công ty TNHH CAO SU INOUE Việt Nam",
+    "start": "2025-10-22T07:00:00+07:00",
+    "end": "2025-10-22T15:00:00+07:00",
+    "location": "Sinh viên tập trung tại sân C9 sát cổng Parabol.",
+    "registerDeadline": "2025-10-22T15:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "14599",
+    "name": "[2025-1] Khóa học kỹ năng mềm tin học văn phòng",
+    "start": "2025-10-21T08:00:00+07:00",
+    "end": "2025-12-19T20:30:00+07:00",
+    "location": "Đại học Bách khoa Hà Nội",
+    "registerDeadline": "2025-12-19T20:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "14578",
+    "name": "[KNM] Xây dựng Portfolio - Chia sẻ của diễn giả đến từ NashTech",
+    "start": "2025-10-16T14:00:00+07:00",
+    "end": "2025-10-16T16:00:00+07:00",
+    "location": "MS TEAMS",
+    "registerDeadline": "2025-10-16T16:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "14553",
+    "name": "Chương trình tham quan thực tế Công ty TNHH CN Brother Việt Nam (BIVN)",
+    "start": "2025-10-10T07:00:00+07:00",
+    "end": "2025-10-10T15:00:00+07:00",
+    "location": "Sinh viên tập trung tại sân C9 sát cổng Parabol.",
+    "registerDeadline": "2025-10-10T15:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "14566",
+    "name": "Xây dựng kế hoạch học tập và chi tiêu cho học kỳ 2025.1",
+    "start": "2025-10-06T00:00:00+07:00",
+    "end": "2025-12-15T00:00:00+07:00",
+    "location": "O365",
+    "registerDeadline": "2025-12-15T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "14545",
+    "name": "Chương trình tham quan thực tế Công ty TNHH Điện tử BYD Việt Nam",
+    "start": "2025-10-03T07:00:00+07:00",
+    "end": "2025-10-03T15:00:00+07:00",
+    "location": "Sinh viên tập trung tại sân C9 sát cổng Parabol.",
+    "registerDeadline": "2025-10-03T15:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "14540",
+    "name": "Khai báo nơi tạm trú/thường trú và giới thiệu thông tin nhà trọ kỳ 2025.1",
+    "start": "2025-09-26T00:00:00+07:00",
+    "end": "2025-12-31T00:00:00+07:00",
+    "location": "Online",
+    "registerDeadline": "2025-12-31T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "14524",
+    "name": "CHƯƠNG TRÌNH THAM QUAN THỰC TẾ CÔNG TY TNHH MEKTEC MANUFACTURING (VIỆT NAM)",
+    "start": "2025-09-25T08:00:00+07:00",
+    "end": "2025-09-25T15:00:00+07:00",
+    "location": "Sinh viên tập trung tại sân C9 sát cổng Parabol.",
+    "registerDeadline": "2025-09-25T15:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "14523",
+    "name": "Chương trình tham quan Tập Đoàn - Viễn Thông Quân Đội VIETTEL",
+    "start": "2025-09-23T08:30:00+07:00",
+    "end": "2025-09-23T14:00:00+07:00",
+    "location": "Sinh viên tập trung tại sân C9 sát cổng Parabol.",
+    "registerDeadline": "2025-09-23T14:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "14536",
+    "name": "Kiểm tra quy chế K70",
+    "start": "2025-09-22T07:00:00+07:00",
+    "end": "2025-09-28T23:00:00+07:00",
+    "location": "MS Form",
+    "registerDeadline": "2025-09-28T23:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "14518",
+    "name": "Khóa học The Global Consumer Intelligence (GCI)",
+    "start": "2025-09-17T00:00:00+07:00",
+    "end": "2025-12-17T00:00:00+07:00",
+    "location": "Online",
+    "registerDeadline": "2025-12-17T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "14515",
+    "name": "Tuần định hướng của sinh viên K70",
+    "start": "2025-09-08T07:30:00+07:00",
+    "end": "2025-09-12T17:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2025-09-12T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "14505",
+    "name": "Lễ khai giảng năm học 2025 - 2026",
+    "start": "2025-09-05T06:30:00+07:00",
+    "end": "2025-09-05T11:00:00+07:00",
+    "location": "Quảng trường C1",
+    "registerDeadline": "2025-09-05T11:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "14488",
+    "name": "Tham gia đội tình nguyện hỗ trợ hoạt động nhập học K70",
+    "start": "2025-09-03T00:00:00+07:00",
+    "end": "2025-09-13T00:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2025-09-13T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "14490",
+    "name": "Sự kiện ra mắt Chương trình “Học viện AI Việt Nam”",
+    "start": "2025-08-19T00:00:00+07:00",
+    "end": "2025-08-19T00:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2025-08-19T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "14480",
+    "name": "Lấy ý kiến SV để điều chỉnh một số nội dung và phương thức đào tạo các học phần xây dựng kỹ năng cốt lõi",
+    "start": "2025-08-02T00:00:00+07:00",
+    "end": "2025-08-09T00:00:00+07:00",
+    "location": "Online",
+    "registerDeadline": "2025-08-09T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "14475",
+    "name": "[2024.2] Khóa học KNM: Hướng dẫn viết CV & Hồ sơ ứng tuyển",
+    "start": "2025-07-18T18:00:00+07:00",
+    "end": "2025-08-11T17:00:00+07:00",
+    "location": "Online & offline",
+    "registerDeadline": "2025-08-11T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "14428",
+    "name": "Chương trình tuyển dụng và học bổng dành cho sinh viên tại Công ty Đóng tàu Damen Sông Cấm",
+    "start": "2025-07-04T07:00:00+07:00",
+    "end": "2025-07-04T15:30:00+07:00",
+    "location": "Tại cổng Parabol - Đường Giải Phóng & Trụ sở Công ty",
+    "registerDeadline": "2025-07-04T15:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "14297",
+    "name": "Khóa học Kỹ năng mềm kỳ 2024.2: Kỹ năng giao tiếp hiệu quả",
+    "start": "2025-06-19T08:00:00+07:00",
+    "end": "2025-07-30T17:00:00+07:00",
+    "location": "Online & offline",
+    "registerDeadline": "2025-07-30T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "14209",
+    "name": "Chương trình Tham quan thực tế Công ty TNHH VINA NEWFLEX",
+    "start": "2025-06-14T08:00:00+07:00",
+    "end": "2025-06-14T15:00:00+07:00",
+    "location": "Cổng Parabol",
+    "registerDeadline": "2025-06-14T15:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "14151",
+    "name": "Chương trình tham quan công ty Honda Việt Nam 2025",
+    "start": "2025-06-10T12:00:00+07:00",
+    "end": "2025-06-10T16:00:00+07:00",
+    "location": "Cổng Parabol – Đường Giải Phóng",
+    "registerDeadline": "2025-06-10T16:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "14167",
+    "name": "KHƠI DẬY ĐAM MÊ - CHINH PHỤC HÀNH TRÌNH HỌC TẬP",
+    "start": "2025-06-04T08:45:00+07:00",
+    "end": "2025-06-04T11:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2025-06-04T11:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "14071",
+    "name": "Khóa học KNM: Quản lý tài chính cá nhân dành cho sinh viên",
+    "start": "2025-05-20T00:00:00+07:00",
+    "end": "2025-06-30T00:00:00+07:00",
+    "location": "Online-Offline",
+    "registerDeadline": "2025-06-30T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "14067",
+    "name": "Khóa học KNM sử dụng AI cho công việc và học tập",
+    "start": "2025-05-17T08:15:00+07:00",
+    "end": "2025-05-17T16:00:00+07:00",
+    "location": "Hội thảo C2",
+    "registerDeadline": "2025-05-17T16:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "13962",
+    "name": "[2024.2] Tham gia các hoạt động khảo sát lấy ý kiến của sinh viên",
+    "start": "2025-04-30T00:00:00+07:00",
+    "end": "2025-05-31T00:00:00+07:00",
+    "location": "MS FORM",
+    "registerDeadline": "2025-05-31T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "13844",
+    "name": "Khai báo nơi tạm trú/thường trú và giới thiệu thông tin nhà trọ kỳ 2024.2",
+    "start": "2025-04-29T00:00:00+07:00",
+    "end": "2025-06-01T00:00:00+07:00",
+    "location": "App iCTSV",
+    "registerDeadline": "2025-06-01T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "13851",
+    "name": "Job Fair 2025 - Ngày hội hướng nghiệp và việc làm tại Đại học Bách khoa Hà Nội",
+    "start": "2025-04-20T08:00:00+07:00",
+    "end": "2025-05-30T17:00:00+07:00",
+    "location": "Hội trường C2 và Hội thảo C2",
+    "registerDeadline": "2025-05-30T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "13971",
+    "name": "[Chuỗi hoạt động Jobfair 2025] CHƯƠNG TRÌNH TUYỂN DỤNG NHÂN TÀI TINH ANH - GOERTEK VINA 2025",
+    "start": "2025-04-14T14:00:00+07:00",
+    "end": "2025-04-14T17:00:00+07:00",
+    "location": "Phòng Hội thảo C2",
+    "registerDeadline": "2025-04-14T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "13977",
+    "name": "Buổi giới thiệu Học bổng INTENSE 2025",
+    "start": "2025-04-14T14:00:00+07:00",
+    "end": "2025-04-14T16:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2025-04-14T16:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "13923",
+    "name": "UNILEVER FUTURE LEADERS’ PROGRAMME 2025",
+    "start": "2025-04-03T20:00:00+07:00",
+    "end": "2025-04-03T22:00:00+07:00",
+    "location": "Online Ms Teams",
+    "registerDeadline": "2025-04-03T22:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "13853",
+    "name": "Chương trình kỹ năng mềm về Microsoft Office 365 - Kỳ 2024.2",
+    "start": "2025-03-24T08:00:00+07:00",
+    "end": "2025-05-31T17:00:00+07:00",
+    "location": "Đại học Bách khoa Hà Nội",
+    "registerDeadline": "2025-05-31T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "13894",
+    "name": "Tìm hiểu về Pháp luật kỳ 2024.2",
+    "start": "2025-03-21T00:00:00+07:00",
+    "end": "2025-06-30T00:00:00+07:00",
+    "location": "",
+    "registerDeadline": "2025-06-30T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "13890",
+    "name": "Kiểm tra quy chế kỳ 2024.2",
+    "start": "2025-03-20T00:00:00+07:00",
+    "end": "2025-04-20T00:00:00+07:00",
+    "location": "MS TEAMS",
+    "registerDeadline": "2025-04-20T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "13835",
+    "name": "Xây dựng kế hoạch học tập và chi tiêu cho học kỳ 2024.2",
+    "start": "2025-03-08T00:00:00+07:00",
+    "end": "2025-06-30T00:00:00+07:00",
+    "location": "",
+    "registerDeadline": "2025-06-30T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "13836",
+    "name": "Chương trình tham quan thực tế công ty Cổ phần VinBigdata",
+    "start": "2025-03-07T13:30:00+07:00",
+    "end": "2025-03-07T16:00:00+07:00",
+    "location": "Văn phòng VinBigdata - Tầng 9, tòa nhà Century, Times City, 458 Minh Khai, Hà Nội",
+    "registerDeadline": "2025-03-07T16:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "13808",
+    "name": "Chương trình triển Lãm quốc tế Vietship lần thứ 10 về Công Nghệ Đóng Tàu và Công Trình Ngoài Khơi",
+    "start": "2025-03-06T13:00:00+07:00",
+    "end": "2025-03-06T16:30:00+07:00",
+    "location": "Trung tâm Hội nghị Quốc gia (NCC) (Mễ Trì – Nam Từ Liên – Hà Nội)",
+    "registerDeadline": "2025-03-06T16:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "13816",
+    "name": "Hội thảo tuyển dụng cán bộ nguồn và cán bộ kế hoạch Phượng Hoàng FIT 2025",
+    "start": "2025-03-06T08:00:00+07:00",
+    "end": "2025-03-06T11:30:00+07:00",
+    "location": "Phòng Hội thảo C2",
+    "registerDeadline": "2025-03-06T11:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "13783",
+    "name": "Tham gia vòng loại MOSWC cấp Đại học Bách khoa Hà Nội",
+    "start": "2025-03-01T06:45:00+07:00",
+    "end": "2025-03-01T17:30:00+07:00",
+    "location": "Phòng 907 - Thư viện Tạ Quang Bửu",
+    "registerDeadline": "2025-03-01T17:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "13812",
+    "name": "Giải chạy “10000 bước chân vì sức khoẻ mỗi ngày” lần thứ 9",
+    "start": "2025-02-28T20:00:00+07:00",
+    "end": "2025-06-23T20:00:00+07:00",
+    "location": "App iCTSV",
+    "registerDeadline": "2025-06-23T20:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "13805",
+    "name": "Chương trình tham quan thực tế tại công ty TNHH KHKT Goertek Vina",
+    "start": "2025-02-28T07:30:00+07:00",
+    "end": "2025-02-28T15:00:00+07:00",
+    "location": "Sảnh thư viện Tạ Quang Bửu",
+    "registerDeadline": "2025-02-28T15:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "13795",
+    "name": "Chương trình giới thiệu học bổng thực tập tại Tập đoàn Itoki Nhật Bản năm 2025",
+    "start": "2025-02-20T08:30:00+07:00",
+    "end": "2025-02-20T11:30:00+07:00",
+    "location": "Phòng Hội thảo C2",
+    "registerDeadline": "2025-02-20T11:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "13767",
+    "name": "Sinh viên khó giao tiếp với Bố Mẹ - Tâm Lý & Cách Vượt Qua",
+    "start": "2025-02-07T09:50:00+07:00",
+    "end": "2025-02-07T11:30:00+07:00",
+    "location": "MS Team mã x7ykqfe",
+    "registerDeadline": "2025-02-07T11:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "13751",
+    "name": "TRẢI NGHIỆM TẾT CỔ TRUYỀN & GIAO LƯU VĂN HÓA CÙNG SINH VIÊN QUỐC TẾ",
+    "start": "2025-01-21T14:00:00+07:00",
+    "end": "2025-01-21T17:00:00+07:00",
+    "location": "Khu vực Hội trường C2",
+    "registerDeadline": "2025-01-21T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12500",
+    "name": "Chung kết Sáng tạo trẻ 2024",
+    "start": "2024-12-28T07:00:00+07:00",
+    "end": "2024-12-28T14:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2024-12-28T14:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12504",
+    "name": "Chuỗi hoạt động tuyên truyền tham gia giao thông an toàn dành cho sinh viên",
+    "start": "2024-12-26T08:00:00+07:00",
+    "end": "2024-12-27T17:00:00+07:00",
+    "location": "Quảng trường ngã 5 và Hội trường C2",
+    "registerDeadline": "2024-12-27T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12443",
+    "name": "Chương trình tham quan thực tế tại công ty LG INNOTEK Hải Phòng T12/2024",
+    "start": "2024-12-26T07:00:00+07:00",
+    "end": "2024-12-26T13:00:00+07:00",
+    "location": "Địa điểm: Sảnh Thư viện Tạ Quang Bửu",
+    "registerDeadline": "2024-12-26T13:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12424",
+    "name": "Cuộc thi \"Tuổi trẻ học tập và làm theo tư tưởng, đạo đức, phong cách Hồ Chí Minh\" năm 2024-2025",
+    "start": "2024-12-23T09:00:00+07:00",
+    "end": "2025-01-19T23:00:00+07:00",
+    "location": "https://hocvalamtheobac.mobiedu.vn",
+    "registerDeadline": "2025-01-19T23:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12384",
+    "name": "Kỷ niệm 80 năm Ngày thành lập Quân đội nhân dân Việt Nam (22/12/1944 - 22/12/2024) và 35 năm Ngày hội Quốc phòng toàn dân (22/12/1989 - 22/12/2024)",
+    "start": "2024-12-10T13:45:00+07:00",
+    "end": "2024-12-10T16:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2024-12-10T16:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12362",
+    "name": "NGÀY HỘI HƯỚNG NGHIỆP - CAREER DAY 2024",
+    "start": "2024-12-08T07:30:00+07:00",
+    "end": "2024-12-08T16:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2024-12-08T16:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12309",
+    "name": "Chương trình Tham quan Công ty TNHH Hyundai Kefico Việt Nam",
+    "start": "2024-11-28T07:00:00+07:00",
+    "end": "2024-11-28T14:00:00+07:00",
+    "location": "Sảnh Thư viện Tạ Quang Bửu",
+    "registerDeadline": "2024-11-28T14:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12334",
+    "name": "Hội thảo: Cooler Master x Thermal Solutions x Future",
+    "start": "2024-11-27T13:00:00+07:00",
+    "end": "2024-11-27T16:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2024-11-27T16:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12319",
+    "name": "Lễ Kỷ niệm chào mừng 42 năm ngày Nhà giáo Việt Nam 20/11(20/11/1982 -20/11/2024)",
+    "start": "2024-11-20T08:15:00+07:00",
+    "end": "2024-11-20T11:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2024-11-20T11:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12320",
+    "name": "Khóa học Kỹ năng mềm tin học văn phòng dành cho sinh viên kỳ 2024-1",
+    "start": "2024-11-20T08:00:00+07:00",
+    "end": "2024-12-18T17:00:00+07:00",
+    "location": "Đại học Bách khoa Hà Nội",
+    "registerDeadline": "2024-12-18T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12328",
+    "name": "[2024.1] Tham gia các hoạt động khảo sát lấy ý kiến của sinh viên",
+    "start": "2024-11-20T00:00:00+07:00",
+    "end": "2024-12-15T00:00:00+07:00",
+    "location": "MS Form",
+    "registerDeadline": "2024-12-15T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12293",
+    "name": "Chương trình tham quan thực tế công ty Neweb Việt Nam",
+    "start": "2024-11-18T07:30:00+07:00",
+    "end": "2024-11-18T15:00:00+07:00",
+    "location": "Sảnh thư viện Tạ Quang Bửu",
+    "registerDeadline": "2024-11-18T15:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12292",
+    "name": "Cổ Vũ cùng CLB Golf Bách Khoa trong giải Swing Education 2024",
+    "start": "2024-11-14T09:00:00+07:00",
+    "end": "2024-11-15T23:59:00+07:00",
+    "location": "HERON LAKE GOLF COURSE & RESORT",
+    "registerDeadline": "2024-11-15T23:59:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12290",
+    "name": "HỘI THẢO TUYỂN DỤNG CỦA CÔNG TY TNHH LG ELECTRONICS VIỆT NAM HẢI PHÒNG",
+    "start": "2024-11-14T08:30:00+07:00",
+    "end": "2024-11-14T11:30:00+07:00",
+    "location": "Phòng Hội thảo C2",
+    "registerDeadline": "2024-11-14T11:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12254",
+    "name": "Lễ khai mạc Hội thao Công đoàn Đại học Bách khoa Hà Nội",
+    "start": "2024-11-05T07:00:00+07:00",
+    "end": "2024-11-05T10:00:00+07:00",
+    "location": "Nhà thi đấu Bách khoa",
+    "registerDeadline": "2024-11-05T10:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12274",
+    "name": "SEKISHO JOB FAIR 2024",
+    "start": "2024-11-02T07:00:00+07:00",
+    "end": "2024-11-03T17:00:00+07:00",
+    "location": "Hội trường C2 - Đại học Bách khoa Hà Nội",
+    "registerDeadline": "2024-11-03T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12257",
+    "name": "🛡️ FPT Leader Talk: WIN “U” GAME 4 - BIẾN TIỀM NĂNG THÀNH TÀI NĂNG",
+    "start": "2024-10-30T08:30:00+07:00",
+    "end": "2024-10-30T12:30:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2024-10-30T12:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12245",
+    "name": "Hội thảo tuyển dụng của Công ty TNHH LG Innotek Việt Nam Hải Phòng dành cho sinh viên năm cuối",
+    "start": "2024-10-29T08:30:00+07:00",
+    "end": "2024-10-29T11:30:00+07:00",
+    "location": "Phòng Hội thảo C2",
+    "registerDeadline": "2024-10-29T11:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12243",
+    "name": "Chương trình Helmet 4 Life - Đội mũ bảo hiểm, bảo vệ cuộc sống",
+    "start": "2024-10-28T13:45:00+07:00",
+    "end": "2024-10-28T16:30:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2024-10-28T16:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12211",
+    "name": "Chương trình tham quan Tập Đoàn - Viễn Thông Quân Đội (VIETTEL GROUP)",
+    "start": "2024-10-26T07:30:00+07:00",
+    "end": "2024-10-26T15:00:00+07:00",
+    "location": "Sảnh Thư viện Tạ Quang Bửu",
+    "registerDeadline": "2024-10-26T15:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12252",
+    "name": "Kiểm tra quy chế kỳ 2024.1",
+    "start": "2024-10-26T00:00:00+07:00",
+    "end": "2024-12-01T00:00:00+07:00",
+    "location": "MS FORM",
+    "registerDeadline": "2024-12-01T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12242",
+    "name": "Tìm hiểu về Pháp luật kỳ 2024.1",
+    "start": "2024-10-22T00:00:00+07:00",
+    "end": "2024-11-30T00:00:00+07:00",
+    "location": "MS Form",
+    "registerDeadline": "2024-11-30T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12205",
+    "name": "[SHCD] Chương trình chia sẻ kinh nghiệm viết CV và kỹ năng phỏng vấn với doanh nghiệp Nhật Bản",
+    "start": "2024-10-18T14:00:00+07:00",
+    "end": "2024-10-18T16:30:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2024-10-18T16:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12178",
+    "name": "Kiểm tra quy chế K69",
+    "start": "2024-10-18T00:00:00+07:00",
+    "end": "2024-10-21T00:00:00+07:00",
+    "location": "MS FORM",
+    "registerDeadline": "2024-10-21T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12135",
+    "name": "Chương trình kỹ năng mềm về Microsoft Office 365 dành cho Cán bộ lớp, Câu lạc bộ sinh viên",
+    "start": "2024-10-14T08:00:00+07:00",
+    "end": "2024-11-14T17:00:00+07:00",
+    "location": "Online Ms teams",
+    "registerDeadline": "2024-11-14T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12149",
+    "name": "CHƯƠNG TRÌNH THAM QUAN THỰC TẾ  CÔNG TY TNHH B. BRAUN VIỆT NAM DÀNH CHO SINH VIÊN",
+    "start": "2024-10-10T08:00:00+07:00",
+    "end": "2024-10-10T15:30:00+07:00",
+    "location": "Sảnh thư viện Tạ Quang Bửu",
+    "registerDeadline": "2024-10-10T15:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12190",
+    "name": "Podcast tư vấn kỹ năng quản lý tài chính cá nhân: Việc làm và thu nhập",
+    "start": "2024-10-09T20:00:00+07:00",
+    "end": "2024-10-09T21:30:00+07:00",
+    "location": "MS Teams",
+    "registerDeadline": "2024-10-09T21:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12160",
+    "name": "Podcast tư vấn kỹ năng quản lý tài chính cá nhân: Quản lý chi tiêu",
+    "start": "2024-10-02T20:00:00+07:00",
+    "end": "2024-10-02T21:30:00+07:00",
+    "location": "MS TEAMS",
+    "registerDeadline": "2024-10-02T21:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12168",
+    "name": "Cuộc thi bình chọn trực tuyến  “Đại sứ truyền thông cùng HUSTER đi xe buýt”",
+    "start": "2024-10-02T08:00:00+07:00",
+    "end": "2024-12-30T17:00:00+07:00",
+    "location": "Mạng xã hội",
+    "registerDeadline": "2024-12-30T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12141",
+    "name": "Podcast tư vấn kỹ năng quản lý tài chính cá nhân: Thiết lập mục tiêu",
+    "start": "2024-09-25T00:00:00+07:00",
+    "end": "2024-09-25T00:00:00+07:00",
+    "location": "MS Teams",
+    "registerDeadline": "2024-09-25T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12134",
+    "name": "Chương trình trải nghiệm về ứng dụng AI trong học tập dành cho sinh viên",
+    "start": "2024-09-19T08:00:00+07:00",
+    "end": "2024-09-19T18:30:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2024-09-19T18:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12129",
+    "name": "Xây dựng kế hoạch học tập và chi tiêu cho học kỳ 2024.1",
+    "start": "2024-09-16T00:00:00+07:00",
+    "end": "2024-10-31T00:00:00+07:00",
+    "location": "o365",
+    "registerDeadline": "2024-10-31T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12110",
+    "name": "[2024-1] Khảo sát về việc tham gia sinh hoạt Câu lạc bộ sinh viên",
+    "start": "2024-09-10T08:00:00+07:00",
+    "end": "2024-10-25T20:00:00+07:00",
+    "location": "Online",
+    "registerDeadline": "2024-10-25T20:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12120",
+    "name": "Lễ chào mừng tân sinh viên K69",
+    "start": "2024-09-06T06:00:00+07:00",
+    "end": "2024-09-06T09:00:00+07:00",
+    "location": "Quảng trường C1",
+    "registerDeadline": "2024-09-06T10:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12119",
+    "name": "Tuần định hướng của sinh viên K69",
+    "start": "2024-09-04T00:00:00+07:00",
+    "end": "2024-09-20T00:00:00+07:00",
+    "location": "C2, MS TEAMS",
+    "registerDeadline": "2024-09-20T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12121",
+    "name": "Giải chạy 10,000 bước mỗi ngày lần 8",
+    "start": "2024-09-03T00:00:00+07:00",
+    "end": "2025-01-31T00:00:00+07:00",
+    "location": "",
+    "registerDeadline": "2025-01-31T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12133",
+    "name": "[2024.1] Sinh viên tích cực sử dụng phương tiện giao thông công cộng",
+    "start": "2024-09-02T00:00:00+07:00",
+    "end": "2024-12-31T00:00:00+07:00",
+    "location": "Phương tiện công cộng",
+    "registerDeadline": "2024-12-31T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12117",
+    "name": "Tham gia đội tình nguyện hỗ trợ hoạt động nhập học K69",
+    "start": "2024-08-28T00:00:00+07:00",
+    "end": "2024-09-15T00:00:00+07:00",
+    "location": "C2, TV TQB",
+    "registerDeadline": "2024-09-15T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12111",
+    "name": "Chương trình “Giáo trình trao tay”",
+    "start": "2024-08-12T08:00:00+07:00",
+    "end": "2024-09-01T17:00:00+07:00",
+    "location": "D4 – 106",
+    "registerDeadline": "2024-09-01T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12104",
+    "name": "HỘI NGHỊ KẾT NỐI ĐẦU TƯ, PHÁT TRIỂN CÔNG NGHIỆP BÁN DẪN THÀNH PHỐ HÀ NỘI 2024",
+    "start": "2024-07-29T14:00:00+07:00",
+    "end": "2024-09-03T16:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2024-09-03T16:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "12077",
+    "name": "[2023.2] KHẢO SÁT CẢM NHẬN VÀ TRẢI NGHIỆM VỀ NĂM THỨ NHẤT HỌC ĐẠI HỌC",
+    "start": "2024-07-07T00:00:00+07:00",
+    "end": "2024-07-22T00:00:00+07:00",
+    "location": "MS FORM",
+    "registerDeadline": "2024-07-22T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "9578",
+    "name": "Rèn luyện kỹ năng tự học kỳ 2023.2",
+    "start": "2024-07-01T14:00:00+07:00",
+    "end": "2024-07-10T00:00:00+07:00",
+    "location": "Thư viện - Lab",
+    "registerDeadline": "2024-07-10T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "10909",
+    "name": "HỘI THẢO TUYỂN DỤNG THỰC TẬP SINH CỦA TẬP ĐOÀN SUMITOMO ELECTRIC",
+    "start": "2024-07-01T08:00:00+07:00",
+    "end": "2024-07-01T11:00:00+07:00",
+    "location": "Phòng Hội thảo C2",
+    "registerDeadline": "2024-07-01T11:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "10642",
+    "name": "Tìm hiểu về Pháp luật kỳ 2023.2",
+    "start": "2024-06-20T00:00:00+07:00",
+    "end": "2024-06-25T00:00:00+07:00",
+    "location": "MS Form",
+    "registerDeadline": "2024-06-25T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "10797",
+    "name": "Chương trình tham quan thực tế công ty TNHH Công nghiệp Brother Việt Nam",
+    "start": "2024-06-18T07:00:00+07:00",
+    "end": "2024-06-18T11:30:00+07:00",
+    "location": "Sảnh Thư viện Tạ Quang Bửu",
+    "registerDeadline": "2024-06-18T11:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "10837",
+    "name": "HỘI THẢO TUYỂN DỤNG CÔNG TY TNHH LG INNOTEK VIỆT NAM HẢI PHÒNG",
+    "start": "2024-06-14T08:30:00+07:00",
+    "end": "2024-06-14T11:30:00+07:00",
+    "location": "Phòng Hội thảo C2",
+    "registerDeadline": "2024-06-14T11:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "10796",
+    "name": "Chương trình tham quan thực tế Công ty Gentherm Việt Nam",
+    "start": "2024-06-12T07:00:00+07:00",
+    "end": "2024-06-12T14:00:00+07:00",
+    "location": "Sảnh Thư viện Tạ Quang Bửu",
+    "registerDeadline": "2024-06-12T14:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "10819",
+    "name": "CHƯƠNG TRÌNH PHỎNG VẤN TUYỂN DỤNG THỰC TẬP SINH CỦA CÔNG TY TNHH GENTHERM VIỆT NAM",
+    "start": "2024-06-12T07:00:00+07:00",
+    "end": "2024-06-12T14:00:00+07:00",
+    "location": "Sảnh Thư viện Tạ Quang Bửu",
+    "registerDeadline": "2024-06-12T14:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "10773",
+    "name": "HƯỞNG ỨNG NGÀY MÔI TRƯỜNG THẾ GIỚI",
+    "start": "2024-06-05T07:30:00+07:00",
+    "end": "2024-06-05T10:30:00+07:00",
+    "location": "Số 2 Hoa Lư",
+    "registerDeadline": "2024-06-05T10:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "9577",
+    "name": "Kiểm tra quy chế kỳ 2023.2",
+    "start": "2024-06-01T00:00:00+07:00",
+    "end": "2024-06-01T22:00:00+07:00",
+    "location": "MS Form",
+    "registerDeadline": "2024-06-01T22:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "10745",
+    "name": "Hội thảo tuyển dụng của Công ty LG Electronics Việt Nam Hải Phòng năm 2024",
+    "start": "2024-05-30T08:00:00+07:00",
+    "end": "2024-05-30T11:30:00+07:00",
+    "location": "Phòng Hội thảo C2",
+    "registerDeadline": "2024-05-30T11:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "10760",
+    "name": "Hội nghị sinh viên nghiên cứu khoa học lần thứ 41",
+    "start": "2024-05-25T08:00:00+07:00",
+    "end": "2024-05-26T16:00:00+07:00",
+    "location": "Tòa nhà C7",
+    "registerDeadline": "2024-05-26T16:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "10723",
+    "name": "Chương trình hướng dẫn, tư vấn trực tiếp cho sinh viên gặp khó khăn trong học tập kỳ 2023.2",
+    "start": "2024-05-22T08:15:00+07:00",
+    "end": "2024-05-22T11:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2024-05-22T11:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "10705",
+    "name": "Tìm hiểu, giao lưu và ứng tuyển Doanh nghiệp Nhật Bản 5.2024",
+    "start": "2024-05-21T13:30:00+07:00",
+    "end": "2024-05-21T16:30:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2024-05-21T16:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "10731",
+    "name": "[Khảo sát] Ứng dụng dữ liệu lớn và trí tuệ nhân tạo trong mô hình can thiệp dinh dưỡng tối ưu nhằm nâng cao thể lực cho thanh niên Việt Nam",
+    "start": "2024-05-21T08:00:00+07:00",
+    "end": "2024-05-30T17:00:00+07:00",
+    "location": "Online",
+    "registerDeadline": "2024-05-30T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "10725",
+    "name": "Tuần lễ giao lưu văn hóa quốc tế",
+    "start": "2024-05-20T08:00:00+07:00",
+    "end": "2024-05-25T14:00:00+07:00",
+    "location": "Sân C2, tòa nhà D2C (Trung tâm Việt Đức)",
+    "registerDeadline": "2024-05-25T18:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "10701",
+    "name": "Đăng ký chương trình tham quan thực tế Công ty POLARIS Việt Nam",
+    "start": "2024-05-17T07:00:00+07:00",
+    "end": "2024-05-17T15:00:00+07:00",
+    "location": "Sảnh Thư viện Tạ Quang Bửu",
+    "registerDeadline": "2024-05-17T15:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "10672",
+    "name": "Chương trình tham quan thực tế công ty TNHH New Wing Interconnect Technology (Bắc Giang)",
+    "start": "2024-05-09T07:00:00+07:00",
+    "end": "2024-05-09T12:00:00+07:00",
+    "location": "Sảnh Thư viện Tạ Quang Bửu",
+    "registerDeadline": "2024-05-09T12:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "10654",
+    "name": "Giới thiệu học bổng trao đổi đi thực tập tại Tập đoàn Itoki Nhật Bản hè 2024",
+    "start": "2024-04-25T07:30:00+07:00",
+    "end": "2024-04-25T12:00:00+07:00",
+    "location": "Hội thảo C2",
+    "registerDeadline": "2024-04-25T12:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "10627",
+    "name": "Chương trình tham quan thực tế tại Tập Đoàn Công nghiệp Viễn thông Quân Đội (Viettel Group)",
+    "start": "2024-04-24T12:00:00+07:00",
+    "end": "2024-04-24T16:30:00+07:00",
+    "location": "Sảnh Thư viện Tạ Quang Bửu",
+    "registerDeadline": "2024-04-24T16:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "10615",
+    "name": "CHƯƠNG TRÌNH NGÀY SÁCH VÀ VĂN HÓA ĐỌC VIỆT NAM 2024",
+    "start": "2024-04-16T08:00:00+07:00",
+    "end": "2024-04-16T11:00:00+07:00",
+    "location": "Sảnh Tầng 1 TV Tạ Quang Bửu",
+    "registerDeadline": "2024-04-16T11:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "9607",
+    "name": "[Chuỗi hoạt động Jobfair 2024] CÔNG TY TNHH QUỐC TẾ UNILEVER VIỆT NAM",
+    "start": "2024-04-14T13:00:00+07:00",
+    "end": "2024-04-14T16:00:00+07:00",
+    "location": "Phòng Hội thảo C2, ĐHBK Hà Nội",
+    "registerDeadline": "2024-04-14T16:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "9600",
+    "name": "[Chuỗi hoạt động Jobfair 2024] CÔNG TY TNHH LIXIL VIỆT NAM",
+    "start": "2024-04-14T08:30:00+07:00",
+    "end": "2024-04-14T11:00:00+07:00",
+    "location": "Phòng Hội thảo C2, ĐHBK Hà Nội",
+    "registerDeadline": "2024-04-14T11:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "9565",
+    "name": "Job Fair 2024 - Ngày hội hướng nghiệp và việc làm tại Đại học Bách khoa Hà Nội",
+    "start": "2024-04-14T08:00:00+07:00",
+    "end": "2024-04-20T17:00:00+07:00",
+    "location": "Hội trường C2 - Hội thảo C2 - Online",
+    "registerDeadline": "2024-04-20T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "9539",
+    "name": "Gặp mặt các đối tượng đảng và phát động Cuộc thi chính luận về bảo vệ nền tảng tư tưởng của Đảng lần thứ 4",
+    "start": "2024-03-29T18:00:00+07:00",
+    "end": "2024-03-29T20:30:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2024-03-29T20:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "9535",
+    "name": "Chương trình hưởng ứng Ngày chạy Olympic vì sức khoẻ toàn dân 2024",
+    "start": "2024-03-27T06:15:00+07:00",
+    "end": "2024-03-27T07:30:00+07:00",
+    "location": "Thư viện TQB",
+    "registerDeadline": "2024-03-27T07:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "9490",
+    "name": "Chương trình SHCD chuyên đề \" Giới trẻ với công nghệ\"",
+    "start": "2024-03-21T08:00:00+07:00",
+    "end": "2024-03-21T17:00:00+07:00",
+    "location": "Hội trường C2 và Sân Quảng Trưởng Trần Đại Nghĩa",
+    "registerDeadline": "2024-03-21T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "9452",
+    "name": "Xây dựng kế hoạch học tập và chi tiêu cho học kỳ 2023.2",
+    "start": "2024-03-05T00:00:00+07:00",
+    "end": "2024-05-31T00:00:00+07:00",
+    "location": "",
+    "registerDeadline": "2024-05-31T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "9454",
+    "name": "[2023.2] KHẢO SÁT NHU CẦU HƯỚNG NGHIỆP, ĐÀO TẠO TIẾNG ANH, KNM CHO SINH VIÊN",
+    "start": "2024-03-05T00:00:00+07:00",
+    "end": "2024-06-01T00:00:00+07:00",
+    "location": "MS FORM",
+    "registerDeadline": "2024-06-01T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "9433",
+    "name": "Giải chạy 10,000 bước mỗi ngày lần 7",
+    "start": "2024-02-27T00:00:00+07:00",
+    "end": "2024-06-17T00:00:00+07:00",
+    "location": "Nơi ở",
+    "registerDeadline": "2024-06-17T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "9188",
+    "name": "Hội thảo tuyển dụng cán bộ nguồn và cán bộ kế hoạch Phượng Hoàng công ty New Wing năm 2024",
+    "start": "2024-01-19T13:00:00+07:00",
+    "end": "2024-01-19T16:30:00+07:00",
+    "location": "Phòng Hội thảo C2",
+    "registerDeadline": "2024-01-19T16:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "9046",
+    "name": "Khảo sát về kiến thức bổ trợ và kỹ năng cần thiết với người học.",
+    "start": "2023-12-14T00:00:00+07:00",
+    "end": "2023-12-22T00:00:00+07:00",
+    "location": "MS Form",
+    "registerDeadline": "2023-12-22T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "9025",
+    "name": "Tập huấn kiến thức, kỹ năng PCCC 12.2023",
+    "start": "2023-12-13T08:00:00+07:00",
+    "end": "2023-12-13T17:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2023-12-13T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "9023",
+    "name": "[Chuỗi hoạt động Career Day 2023] Công ty TNHH Denso Việt Nam",
+    "start": "2023-12-10T10:00:00+07:00",
+    "end": "2023-12-10T11:30:00+07:00",
+    "location": "Phòng Hội thảo C2",
+    "registerDeadline": "2023-12-10T11:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "8994",
+    "name": "Tham gia thực tập tăng cường năng lực nghề nghiệp tại doanh nghiệp kỳ 2023.1",
+    "start": "2023-11-28T00:00:00+07:00",
+    "end": "2024-01-31T00:00:00+07:00",
+    "location": "Doanh nghiệp",
+    "registerDeadline": "2024-01-31T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "8975",
+    "name": "Cuộc thi tìm hiểu Pháp luật kỳ 2023.1",
+    "start": "2023-11-24T00:00:00+07:00",
+    "end": "2024-01-30T17:00:00+07:00",
+    "location": "MS Form",
+    "registerDeadline": "2024-01-30T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "8938",
+    "name": "Kiểm tra quy chế 2023.1",
+    "start": "2023-11-17T14:00:00+07:00",
+    "end": "2023-12-28T23:00:00+07:00",
+    "location": "MS Form",
+    "registerDeadline": "2023-12-28T23:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "8928",
+    "name": "Tập huấn kiến thức, kỹ năng PCCC 11.2023",
+    "start": "2023-11-16T08:00:00+07:00",
+    "end": "2023-11-16T17:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2023-11-16T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "8923",
+    "name": "Tuyển chọn sinh viên tình nguyện tham gia thử nghiệm kiểm định chất lượng đầu vào công chức của Bộ Nội vụ năm 2023",
+    "start": "2023-11-08T10:00:00+07:00",
+    "end": "2023-11-09T22:00:00+07:00",
+    "location": "Bộ Nội vụ",
+    "registerDeadline": "2023-11-09T22:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "8924",
+    "name": "Cuộc thi TikTok: “ĐẾ BÁCH KHOA KỂ BẠN NGHE VỀ NGƯỜI THẦY CỦA MÌNH”",
+    "start": "2023-11-08T08:00:00+07:00",
+    "end": "2023-11-20T12:00:00+07:00",
+    "location": "Online trên nền tảng MXH TikTok",
+    "registerDeadline": "2023-11-20T12:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "8902",
+    "name": "SEKISHO JOB FAIR 2023",
+    "start": "2023-11-04T08:00:00+07:00",
+    "end": "2023-11-05T16:30:00+07:00",
+    "location": "Hội trường C2 và sân quảng trường Trần Đại Nghĩa",
+    "registerDeadline": "2023-11-05T16:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "8867",
+    "name": "Chuyên đề \"Chiến lược và kỹ năng cần thiết để tìm việc hiệu quả\"  dành cho sinh viên",
+    "start": "2023-10-26T14:00:00+07:00",
+    "end": "2023-10-26T15:30:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2023-10-26T15:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "8813",
+    "name": "Giải chạy 10,000 bước mỗi ngày lần 6",
+    "start": "2023-10-06T00:00:00+07:00",
+    "end": "2024-01-15T00:00:00+07:00",
+    "location": "Nơi ở",
+    "registerDeadline": "2024-01-15T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "8801",
+    "name": "Buổi nói chuyện về \"Bác Hồ với giới trí thức khoa học kỹ thuật và Đại học Bách Khoa Hà Nội\"",
+    "start": "2023-10-05T07:45:00+07:00",
+    "end": "2023-10-05T12:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2023-10-05T12:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "8804",
+    "name": "Kiểm tra quy chế K68",
+    "start": "2023-10-01T07:00:00+07:00",
+    "end": "2023-10-08T22:00:00+07:00",
+    "location": "MS FORM",
+    "registerDeadline": "2023-10-08T22:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "8769",
+    "name": "Xây dựng kế hoạch học tập và chi tiêu cho học kỳ 2023.1",
+    "start": "2023-09-19T00:00:00+07:00",
+    "end": "2024-01-15T00:00:00+07:00",
+    "location": "Online",
+    "registerDeadline": "2024-01-15T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "8768",
+    "name": "Lễ khai giảng năm học 2023 - 2024",
+    "start": "2023-09-10T07:00:00+07:00",
+    "end": "2023-09-10T09:00:00+07:00",
+    "location": "HT C2 & Quảng trường C1",
+    "registerDeadline": "2023-09-10T09:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "8746",
+    "name": "GIÁO TRÌNH TRAO TAY",
+    "start": "2023-08-26T00:00:00+07:00",
+    "end": "2023-09-09T00:00:00+07:00",
+    "location": "ĐH BKHN",
+    "registerDeadline": "2023-09-09T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "8734",
+    "name": "Chương trình \"Ngày hội toàn dân bảo vệ ANTQ” năm 2023",
+    "start": "2023-08-19T08:00:00+07:00",
+    "end": "2023-09-09T11:30:00+07:00",
+    "location": "Hội trường C2, Đại học Bách khoa Hà Nội",
+    "registerDeadline": "2023-09-09T11:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "8718",
+    "name": "Cổ vũ giải giao hữu bóng đá Cán bộ ĐHBK HN với ĐTN BGD&ĐT, A03-Bộ Công An và PA03 CA TPHN",
+    "start": "2023-08-12T07:30:00+07:00",
+    "end": "2023-08-12T10:30:00+07:00",
+    "location": "Sân vận động Bách khoa Hà Nội",
+    "registerDeadline": "2023-08-12T10:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "8506",
+    "name": "Tham gia cổ vũ Cuộc thi “Sinh viên thế hệ mới 2023” tại trường quay VTV (Đài truyền hình Việt Nam)",
+    "start": "2023-08-01T18:00:00+07:00",
+    "end": "2023-08-01T21:00:00+07:00",
+    "location": "Trường quay ngoài trời Truyền hình Việt Nam, 43 Nguyễn Chí Thanh, Bà Đình, Hà Nội",
+    "registerDeadline": "2023-08-01T21:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "8429",
+    "name": "Tăng cường kỹ năng mềm kỳ 2022.2 và 2022.3",
+    "start": "2023-07-15T00:00:00+07:00",
+    "end": "2023-08-25T00:00:00+07:00",
+    "location": "Nơi đào tạo",
+    "registerDeadline": "2023-08-25T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "8416",
+    "name": "Tham gia diễn tập và tình nguyện hậu cần, sân khấu cho Cuộc thi “Sinh viên thế hệ mới 2023” (VTV3)",
+    "start": "2023-07-13T00:00:00+07:00",
+    "end": "2023-08-01T00:00:00+07:00",
+    "location": "Đại học Bách khoa Hà Nội",
+    "registerDeadline": "2023-08-01T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "8292",
+    "name": "[2022.2] Tham gia hoạt động khảo sát liên quan đến công tác hỗ trợ sinh viên",
+    "start": "2023-06-26T00:00:00+07:00",
+    "end": "2023-07-30T00:00:00+07:00",
+    "location": "MSFORM",
+    "registerDeadline": "2023-07-30T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "8282",
+    "name": "Cuộc thi tìm hiểu pháp luật kỳ 2022.2",
+    "start": "2023-06-25T00:00:00+07:00",
+    "end": "2023-07-31T00:00:00+07:00",
+    "location": "MS Form",
+    "registerDeadline": "2023-07-31T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "7242",
+    "name": "Chương trình SHCD chuyên đề \" Kỹ năng tư duy sáng tạo, phản biện''",
+    "start": "2023-06-22T08:00:00+07:00",
+    "end": "2023-06-22T11:30:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2023-06-22T11:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "7223",
+    "name": "Chương trình tham quan và phỏng vấn tại nhà máy công ty Fushan - Bắc Ninh",
+    "start": "2023-06-21T07:00:00+07:00",
+    "end": "2023-06-21T12:00:00+07:00",
+    "location": "Sảnh Thư viện Tạ Quang Bửu",
+    "registerDeadline": "2023-06-21T12:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "7233",
+    "name": "[SHCD] Kỹ năng phỏng vấn ứng tuyển và Kinh nghiệm hòa nhập môi trường làm việc chuyên nghiệp",
+    "start": "2023-06-20T08:00:00+07:00",
+    "end": "2023-06-20T11:30:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2023-06-20T11:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "7187",
+    "name": "Hội nghị Tổng kết hoạt động sinh viên nghiên cứu khoa học và sáng tạo, Khởi động Cuộc thi Sáng tạo trẻ 2023",
+    "start": "2023-06-09T07:00:00+07:00",
+    "end": "2023-06-09T12:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2023-06-09T12:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "7203",
+    "name": "Cổ vũ hưởng ứng Cuộc thi “Sinh viên thế hệ mới 2023”: Thúc đẩy tinh thần người trẻ có trách nhiệm với cộng đồng",
+    "start": "2023-06-08T14:00:00+07:00",
+    "end": "2023-06-08T15:00:00+07:00",
+    "location": "Quảng trường ngã 5 - Đại học Bách khoa Hà Nội",
+    "registerDeadline": "2023-06-08T15:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "7188",
+    "name": "Triển lãm “Ngày hội sáng tạo khoa học” 2023",
+    "start": "2023-06-08T07:00:00+07:00",
+    "end": "2023-06-08T17:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2023-06-08T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "7170",
+    "name": "Hội thảo hướng nghiệp và tuyển dụng của Công ty FUSHAN",
+    "start": "2023-06-06T08:00:00+07:00",
+    "end": "2023-06-06T11:30:00+07:00",
+    "location": "Phòng Hội thảo C2",
+    "registerDeadline": "2023-06-06T11:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "7172",
+    "name": "Kiểm tra quy chế kỳ 2022.2",
+    "start": "2023-06-01T00:00:00+07:00",
+    "end": "2023-07-28T23:59:00+07:00",
+    "location": "MS Form",
+    "registerDeadline": "2023-07-28T23:59:00+07:00",
+    "options": []
+  },
+  {
+    "id": "7136",
+    "name": "Hội thảo tuyển dụng và phỏng vấn trực tiếp của công ty LG INNOTEK Việt Nam Hải Phòng T5/2023",
+    "start": "2023-05-26T13:30:00+07:00",
+    "end": "2023-05-26T17:00:00+07:00",
+    "location": "Phòng Hội thảo C2",
+    "registerDeadline": "2023-05-26T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "7140",
+    "name": "Yêu đẹp - Yêu an toàn",
+    "start": "2023-05-25T14:00:00+07:00",
+    "end": "2023-05-25T16:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2023-05-25T16:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "7189",
+    "name": "Hội nghị Sinh viên nghiên cứu khoa học lần thứ 40",
+    "start": "2023-05-25T00:00:00+07:00",
+    "end": "2023-05-27T00:00:00+07:00",
+    "location": "Thư viện TQB",
+    "registerDeadline": "2023-05-27T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "7085",
+    "name": "Quản trị cảm xúc và hành vi - Kỹ năng",
+    "start": "2023-05-18T08:30:00+07:00",
+    "end": "2023-05-18T11:30:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2023-05-18T11:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "7104",
+    "name": "[SHCD] Chương trình tọa đàm giao lưu giữa doanh nghiệp và sinh viên",
+    "start": "2023-05-16T14:00:00+07:00",
+    "end": "2023-05-16T16:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2023-05-16T16:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "7121",
+    "name": "THAM GIA TUYÊN TRUYỀN, PHỔ BIẾN VỀ CÁC TIỆN ÍCH CỦA ỨNG DỤNG VNeID TẠI PHƯỜNG BÁCH",
+    "start": "2023-05-13T17:00:00+07:00",
+    "end": "2023-06-30T22:00:00+07:00",
+    "location": "Đại học Bách khoa Hà Nội",
+    "registerDeadline": "2023-06-30T22:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "7063",
+    "name": "Khóa học \"Kỹ năng mềm cho sinh viên\" kỳ 2022-2",
+    "start": "2023-04-23T08:00:00+07:00",
+    "end": "2023-06-30T17:00:00+07:00",
+    "location": "Đại học Bách khoa Hà Nội",
+    "registerDeadline": "2023-06-30T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "7052",
+    "name": "Sự kiện: \"SÁCH VÀ VĂN HÓA ĐỌC 2023”",
+    "start": "2023-04-19T08:30:00+07:00",
+    "end": "2023-04-19T11:00:00+07:00",
+    "location": "Sảnh Tầng 1 TV Tạ Quang Bửu",
+    "registerDeadline": "2023-04-19T11:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "7046",
+    "name": "Đăng ký học tập hợp lý và cách gỡ rối",
+    "start": "2023-04-18T08:30:00+07:00",
+    "end": "2023-04-18T12:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2023-04-18T12:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "7043",
+    "name": "[Chuỗi hoạt động Job Fair 2023] Công ty cổ phần xuất nhập khẩu hóa chất và thiết bị Kim Ngưu (VIETCHEM)",
+    "start": "2023-04-16T14:00:00+07:00",
+    "end": "2023-04-16T16:00:00+07:00",
+    "location": "Phòng Hội thảo C2",
+    "registerDeadline": "2023-04-16T16:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "7044",
+    "name": "[Chuỗi hoạt động Job Fair 2023] Công ty cổ phần Onogawa Seisakusho Nhật Bản trụ sở tại Việt Nam",
+    "start": "2023-04-16T14:00:00+07:00",
+    "end": "2023-04-16T16:00:00+07:00",
+    "location": "Phòng Hội thảo C2",
+    "registerDeadline": "2023-04-16T16:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "7030",
+    "name": "Job Fair 2023 - Ngày hội hướng nghiệp và việc làm tại Đại học Bách khoa Hà Nội",
+    "start": "2023-04-16T08:00:00+07:00",
+    "end": "2023-04-16T17:00:00+07:00",
+    "location": "Hội trường C2 - Hội thảo C2 - Online Ms Teams",
+    "registerDeadline": "2023-04-16T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "7045",
+    "name": "Khóa học \"Kỹ năng mềm ứng tuyển công việc cho sinh viên\" kỳ 2022-2",
+    "start": "2023-04-15T08:00:00+07:00",
+    "end": "2023-07-21T17:00:00+07:00",
+    "location": "Đại học Bách khoa Hà Nội",
+    "registerDeadline": "2023-07-21T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "7034",
+    "name": "Chương trình tọa đàm sinh viên với trách nhiệm nhận thức đúng đắn và bảo vệ nền tảng tư tưởng của Đảng",
+    "start": "2023-04-13T15:00:00+07:00",
+    "end": "2023-04-13T17:30:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2023-04-13T17:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "7023",
+    "name": "Hội thảo tuyển dụng công ty Newwing Interconnect Technology",
+    "start": "2023-04-10T08:00:00+07:00",
+    "end": "2023-04-10T11:30:00+07:00",
+    "location": "Phòng Hội thảo C2",
+    "registerDeadline": "2023-04-10T11:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "7013",
+    "name": "Hội thảo hướng nghiệp và tuyển dụng công ty DAIZO TEC",
+    "start": "2023-04-05T09:00:00+07:00",
+    "end": "2023-04-05T11:30:00+07:00",
+    "location": "Phòng hội thảo C2",
+    "registerDeadline": "2023-04-05T11:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "7003",
+    "name": "Hội thảo tuyển dụng của công ty TNHH Hanwha Aero Engines dành cho các bạn sinh viên",
+    "start": "2023-03-29T14:00:00+07:00",
+    "end": "2023-03-29T17:00:00+07:00",
+    "location": "Phòng Hội thảo C2",
+    "registerDeadline": "2023-03-29T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "6994",
+    "name": "Chương trình Lễ kỷ niệm ngày Thể thao Việt Nam (27/03) và Hưởng ứng ngày chạy Olympic vì sức khỏe toàn dân",
+    "start": "2023-03-27T06:00:00+07:00",
+    "end": "2023-03-27T11:00:00+07:00",
+    "location": "Quảng trường Thư viện Tạ Quang Bửu - Đại học Bách khoa Hà Nội",
+    "registerDeadline": "2023-03-27T11:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "7002",
+    "name": "Bình chọn cho đội S Cubic và Auto Antenna tại Chung kết SV STARTUP",
+    "start": "2023-03-25T09:00:00+07:00",
+    "end": "2023-03-25T19:00:00+07:00",
+    "location": "Online trên Facebook",
+    "registerDeadline": "2023-03-25T23:59:00+07:00",
+    "options": []
+  },
+  {
+    "id": "6780",
+    "name": "[Online Ms Teams] Viettel Digital Talent – Chương trình thực tập sinh tài năng dành cho các bạn sinh viên",
+    "start": "2023-03-14T09:00:00+07:00",
+    "end": "2023-03-14T11:30:00+07:00",
+    "location": "Online Ms Teams",
+    "registerDeadline": "2023-03-14T11:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "6743",
+    "name": "“SHE LEADS HERE - PHỤ NỮ LÃNH ĐẠO”",
+    "start": "2023-03-07T14:00:00+07:00",
+    "end": "2023-03-07T17:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2023-03-07T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "6719",
+    "name": "TRIỂN LÃM SÁNG TẠO TRẺ 2023",
+    "start": "2023-03-04T07:30:00+07:00",
+    "end": "2023-03-04T12:00:00+07:00",
+    "location": "HT C2",
+    "registerDeadline": "2023-03-04T12:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "6734",
+    "name": "Tham gia bình chọn cho các dự án của ĐHBKHN trong Vòng chung kết cuộc thi SV Startup 2022",
+    "start": "2023-03-01T12:00:00+07:00",
+    "end": "2023-03-20T12:00:00+07:00",
+    "location": "Online",
+    "registerDeadline": "2023-03-20T12:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "6979",
+    "name": "SHCD Chuyên đề \"Quản lý tài chính cá nhân dành cho các bạn sinh viên\"",
+    "start": "2023-03-01T08:30:00+07:00",
+    "end": "2023-03-25T16:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2023-03-25T16:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "6656",
+    "name": "Hội thảo thực tập tuyển dụng và phỏng vấn trực tiếp của công ty LG INNOTEK Việt Nam Hải Phòng T2/2023",
+    "start": "2023-02-22T13:30:00+07:00",
+    "end": "2023-02-22T17:00:00+07:00",
+    "location": "Phòng Hội thảo C2",
+    "registerDeadline": "2023-02-22T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "6671",
+    "name": "[2022.1] KHẢO SÁT CẢM NHẬN VÀ TRẢI NGHIỆM VỀ NĂM THỨ NHẤT HỌC ĐẠI HỌC",
+    "start": "2023-02-21T00:00:00+07:00",
+    "end": "2023-03-13T00:00:00+07:00",
+    "location": "MS FORM",
+    "registerDeadline": "2023-03-13T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "6645",
+    "name": "Hội thảo giao lưu văn hóa và tuyển dụng với các doanh nghiệp vừa và nhỏ tại tỉnh SHIMANE - Nhật Bản",
+    "start": "2023-02-16T09:00:00+07:00",
+    "end": "2023-02-16T11:30:00+07:00",
+    "location": "Phòng Hội thảo C2",
+    "registerDeadline": "2023-02-16T11:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "6614",
+    "name": "Hội thảo việc làm tại Nhật Bản - Shizuoka dành cho các bạn sinh viên",
+    "start": "2023-02-12T09:30:00+07:00",
+    "end": "2023-02-12T11:30:00+07:00",
+    "location": "Online Ms Teams",
+    "registerDeadline": "2023-02-12T11:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "6585",
+    "name": "23HTOT1-ĐĂNG KÝ HỖ TRỢ & ÔN THI CÁC MÔN ĐẠI CƯƠNG CHO SINH VIÊN  KỲ 20221",
+    "start": "2023-02-06T00:00:00+07:00",
+    "end": "2023-03-14T23:00:00+07:00",
+    "location": "MS TEAM",
+    "registerDeadline": "2023-03-14T23:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "6571",
+    "name": "CHUYÊN MỤC \"HỌC TỪ SỰ KIỆN\" - SỐ THÁNG 02/2023",
+    "start": "2023-02-03T00:00:00+07:00",
+    "end": "2023-02-15T23:59:00+07:00",
+    "location": "Microsoft Form",
+    "registerDeadline": "2023-02-15T23:59:00+07:00",
+    "options": []
+  },
+  {
+    "id": "6568",
+    "name": "[2.2023] Tọa đàm đăng ký học tập phù hợp",
+    "start": "2023-02-02T19:15:00+07:00",
+    "end": "2023-02-04T22:00:00+07:00",
+    "location": "Online",
+    "registerDeadline": "2023-02-04T22:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "6563",
+    "name": "[2022.1] Khảo sát về một số hoạt động liên quan đến Công tác Sinh viên và Đào tạo",
+    "start": "2023-01-30T00:00:00+07:00",
+    "end": "2023-03-15T00:00:00+07:00",
+    "location": "MS FORM",
+    "registerDeadline": "2023-03-15T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "5528",
+    "name": "Cuộc thi tìm hiểu Pháp luật kỳ 2022.1",
+    "start": "2022-12-26T08:00:00+07:00",
+    "end": "2023-03-13T00:00:00+07:00",
+    "location": "MS Form",
+    "registerDeadline": "2023-03-13T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "5520",
+    "name": "Phối hợp tổ chức tuyên truyền phòng chống tội phạm năm 2022",
+    "start": "2022-12-25T14:00:00+07:00",
+    "end": "2022-12-25T17:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2022-12-25T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "5524",
+    "name": "Tọa đàm \"Xây dựng mô hình Câu lạc bộ Sinh viên hiệu quả\" kỳ 2022-1",
+    "start": "2022-12-25T08:30:00+07:00",
+    "end": "2022-12-25T11:30:00+07:00",
+    "location": "Phòng Hội thảo C2",
+    "registerDeadline": "2022-12-25T11:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "5519",
+    "name": "Kiểm tra quy chế kỳ 20221",
+    "start": "2022-12-20T00:00:00+07:00",
+    "end": "2023-03-13T00:00:00+07:00",
+    "location": "MS Form",
+    "registerDeadline": "2023-03-13T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "5478",
+    "name": "Khóa học \"Kỹ năng mềm cho sinh viên\" kỳ 2022-1",
+    "start": "2022-12-10T08:00:00+07:00",
+    "end": "2023-02-10T17:00:00+07:00",
+    "location": "Online - Offline",
+    "registerDeadline": "2023-02-10T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "5479",
+    "name": "Khóa học \"Kỹ năng mềm ứng tuyển công việc cho sinh viên\" kỳ 2022-1",
+    "start": "2022-12-10T08:00:00+07:00",
+    "end": "2023-02-10T17:00:00+07:00",
+    "location": "Online - Offline",
+    "registerDeadline": "2023-02-10T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "3346",
+    "name": "Tham gia học tập, tìm hiểu về Cuộc đời Chủ tịch Hồ Chí Minh tại Trường Đại học Luật Hà Nội",
+    "start": "2022-11-30T00:00:00+07:00",
+    "end": "2022-10-11T00:00:00+07:00",
+    "location": "Trường Đại học Luật Hà Nội",
+    "registerDeadline": "2022-10-11T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "5416",
+    "name": "Lễ phát động và Giải chạy dành cho học sinh, sinh viên “S-Race 2022”",
+    "start": "2022-11-13T06:00:00+07:00",
+    "end": "2022-11-13T10:30:00+07:00",
+    "location": "Hồ Hoàn Kiếm - Phường Hàng Trống, quận Hoàn Kiếm, thành phố Hà Nội.",
+    "registerDeadline": "2022-11-13T10:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "5404",
+    "name": "NGÀY HỘI VIỆC LÀM TẠI CÁC DOANH NGHIỆP NHẬT BẢN SEKISHO JOB FAIR NĂM 2022",
+    "start": "2022-11-05T08:00:00+07:00",
+    "end": "2022-11-06T17:00:00+07:00",
+    "location": "Sảnh Thư viện Tạ Quang Bửu",
+    "registerDeadline": "2022-11-06T18:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "3398",
+    "name": "Tọa đàm “Xây dựng kế hoạch tham gia hoạt động ngoại khóa phù hợp” kỳ 2022.1",
+    "start": "2022-11-02T18:00:00+07:00",
+    "end": "2022-11-02T21:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2022-11-02T21:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "3385",
+    "name": "Chương trình SHCD chuyên đề \"Tọa đàm kỹ năng mềm phỏng vấn tuyển dụng với các công ty tại Nhật Bản\"",
+    "start": "2022-10-30T09:00:00+07:00",
+    "end": "2022-10-30T11:30:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2022-10-30T11:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "3391",
+    "name": "Xin ý kiến khảo sát nâng cấp phần mềm phục vụ đào tạo",
+    "start": "2022-10-25T00:00:00+07:00",
+    "end": "2022-10-25T00:00:00+07:00",
+    "location": "Online",
+    "registerDeadline": "2022-10-25T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "3364",
+    "name": "Hội thảo hướng nghiệp, giới thiệu việc làm của công ty LG Innotek T10/2022",
+    "start": "2022-10-21T13:00:00+07:00",
+    "end": "2022-10-21T17:00:00+07:00",
+    "location": "Phòng Hội thảo C2",
+    "registerDeadline": "2022-10-21T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "3368",
+    "name": "Cởi Mở Đi Unitour 2022",
+    "start": "2022-10-18T13:00:00+07:00",
+    "end": "2022-10-18T17:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2022-10-18T17:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "3367",
+    "name": "Buổi phát động giải chạy “10000 bước chân vì sức khoẻ mỗi ngày” lần thứ 4",
+    "start": "2022-10-15T08:00:00+07:00",
+    "end": "2022-10-15T09:00:00+07:00",
+    "location": "Quảng trường TV TQB",
+    "registerDeadline": "2022-10-15T10:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "3365",
+    "name": "Lễ khai giảng năm học 2022 - 2023",
+    "start": "2022-10-15T06:30:00+07:00",
+    "end": "2022-10-15T12:00:00+07:00",
+    "location": "Quảng trường TV TQB",
+    "registerDeadline": "2022-10-15T12:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "3349",
+    "name": "Chương trình Technical Talk và tìm kiếm  cơ hội tuyển dụng tại công ty LG Display",
+    "start": "2022-10-07T08:00:00+07:00",
+    "end": "2022-10-07T11:30:00+07:00",
+    "location": "Phòng Hội thảo C2",
+    "registerDeadline": "2022-10-07T11:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "3347",
+    "name": "Sinh hoạt công dân đầu khóa K67",
+    "start": "2022-09-29T08:00:00+07:00",
+    "end": "2022-10-01T16:00:00+07:00",
+    "location": "C2, MS TEAMS",
+    "registerDeadline": "2022-10-01T16:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "3335",
+    "name": "[BKTech in Life số 3] Số tháng 9.2022",
+    "start": "2022-09-08T20:00:00+07:00",
+    "end": "2022-10-08T22:00:00+07:00",
+    "location": "Online Ms Teams",
+    "registerDeadline": "2022-10-08T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "3325",
+    "name": "Tọa đàm về “Việc làm thêm – Part-time job”",
+    "start": "2022-08-25T19:30:00+07:00",
+    "end": "2022-10-08T22:00:00+07:00",
+    "location": "Online Ms Teams",
+    "registerDeadline": "2022-10-08T22:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "3321",
+    "name": "[TUẦN 4] TÌM HIỂU NGHỊ QUYẾT 15-NQ/TW HƯỚNG TỚI KỶ NIỆM 77 NĂM NGÀY QUỐC KHÁNH 2/9",
+    "start": "2022-08-22T08:00:00+07:00",
+    "end": "2022-10-30T23:00:00+07:00",
+    "location": "",
+    "registerDeadline": "2022-10-30T23:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2913",
+    "name": "Tham gia hướng ứng \"Cuộc thi Sáng tạo trẻ 2022\"",
+    "start": "2022-07-21T09:30:00+07:00",
+    "end": "2022-07-21T11:30:00+07:00",
+    "location": "Hội trường B1 và online trên MSTeams",
+    "registerDeadline": "2022-07-21T11:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2902",
+    "name": "TRIỂN LÃM ẢNH VIỆT-LÀO 2022",
+    "start": "2022-07-19T08:30:00+07:00",
+    "end": "2022-07-19T09:30:00+07:00",
+    "location": "Số 2 Hoa Lư",
+    "registerDeadline": "2022-07-19T09:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2879",
+    "name": "𝐖𝐄𝐁𝐈𝐍𝐀𝐑 -  𝑻𝑬𝑪𝑯𝑪𝑶𝑴𝑩𝑨𝑵𝑲 𝑴𝑨𝑵𝑨𝑮𝑬𝑴𝑬𝑵𝑻 𝑨𝑺𝑺𝑶𝑪𝑰𝑨𝑻𝑬",
+    "start": "2022-07-14T15:00:00+07:00",
+    "end": "2022-07-14T17:00:00+07:00",
+    "location": "Online Ms Teams",
+    "registerDeadline": "2022-07-14T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2892",
+    "name": "Hoạt động tình nguyện và cổ vũ giao lưu kết nối Cựu sinh viên Bách khoa",
+    "start": "2022-07-14T08:00:00+07:00",
+    "end": "2022-07-14T19:30:00+07:00",
+    "location": "Sân Golf Skylake",
+    "registerDeadline": "2022-07-14T19:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2873",
+    "name": "Kiểm tra quy chế kỳ 20212",
+    "start": "2022-07-05T00:00:00+07:00",
+    "end": "2022-08-11T00:00:00+07:00",
+    "location": "MS Teams",
+    "registerDeadline": "2022-08-11T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2871",
+    "name": "Chương trình Phát triển nhân tài số của Trung tâm Đổi mới sáng tạo Quốc gia (NIC) – Bộ Kế hoạch và Đầu tư",
+    "start": "2022-07-04T08:00:00+07:00",
+    "end": "2022-07-15T17:00:00+07:00",
+    "location": "Online",
+    "registerDeadline": "2022-07-15T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2867",
+    "name": "Tọa đàm về “Nâng cao cơ hội học bổng\" dành cho sinh viên",
+    "start": "2022-07-01T20:00:00+07:00",
+    "end": "2022-07-01T22:00:00+07:00",
+    "location": "Online Ms Teams",
+    "registerDeadline": "2022-07-01T22:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2858",
+    "name": "TRIỂN LÃM - HỘI CHỢ NGÀY HỘI GIA ĐÌNH VIỆT NAM NĂM 2022",
+    "start": "2022-06-27T18:00:00+07:00",
+    "end": "2022-06-27T20:30:00+07:00",
+    "location": "Số 2 Hoa Lư",
+    "registerDeadline": "2022-06-27T20:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2855",
+    "name": "Triển lãm sinh viên nghiên cứu khoa học và sáng tạo năm 2022",
+    "start": "2022-06-23T10:00:00+07:00",
+    "end": "2022-06-24T10:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2022-06-24T10:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2818",
+    "name": "Tọa đàm kỹ năng mềm phỏng vấn tuyển dụng với các công ty tại Nhật Bản",
+    "start": "2022-06-09T14:00:00+07:00",
+    "end": "2022-06-09T17:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2022-06-09T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2816",
+    "name": "Chương trình trải nghiệm Fville Tour học kỳ 2021.2",
+    "start": "2022-06-08T12:30:00+07:00",
+    "end": "2022-06-08T17:00:00+07:00",
+    "location": "Fville - Tập Đoàn FPT",
+    "registerDeadline": "2022-06-08T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2828",
+    "name": "Tìm hiểu Pháp luật học kỳ 20212",
+    "start": "2022-06-08T00:00:00+07:00",
+    "end": "2022-07-15T00:00:00+07:00",
+    "location": "MS FORM",
+    "registerDeadline": "2022-07-15T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2815",
+    "name": "Khảo sát về một số hoạt động liên quan đến Công tác Sinh viên và Đào tạo",
+    "start": "2022-05-31T00:00:00+07:00",
+    "end": "2022-06-30T00:00:00+07:00",
+    "location": "Online",
+    "registerDeadline": "2022-06-30T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2803",
+    "name": "Khai báo nơi thường trú/tạm trú và giới thiệu thông tin nhà trọ",
+    "start": "2022-05-24T00:00:00+07:00",
+    "end": "2022-07-24T00:00:00+07:00",
+    "location": "Online",
+    "registerDeadline": "2022-07-24T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2795",
+    "name": "Chương trình \"Đào tạo kỹ năng mềm - Kỹ năng hòa nhập môi trường làm việc mới\"",
+    "start": "2022-05-21T08:00:00+07:00",
+    "end": "2022-05-21T11:00:00+07:00",
+    "location": "Hội trường B1 - Đại học Bách khoa Hà Nội",
+    "registerDeadline": "2022-05-21T11:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2789",
+    "name": "SHCD:  Đẩy mạnh học tập và làm theo tư tưởng, đạo đức, phong cách Hồ Chí Minh",
+    "start": "2022-05-19T09:00:00+07:00",
+    "end": "2022-05-19T11:30:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2022-05-19T12:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2785",
+    "name": "Hội thảo hướng nghiệp, giới thiệu việc làm của công ty LG Innotek",
+    "start": "2022-05-16T14:00:00+07:00",
+    "end": "2022-05-17T12:00:00+07:00",
+    "location": "Ms Teams & phỏng vấn trực tiếp tại trường",
+    "registerDeadline": "2022-05-17T12:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2775",
+    "name": "Tọa đàm \"BK Club Talk\" kỳ 20212",
+    "start": "2022-05-14T17:30:00+07:00",
+    "end": "2022-05-15T00:00:00+07:00",
+    "location": "",
+    "registerDeadline": "2022-05-15T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2771",
+    "name": "Khóa học \"Kỹ năng mềm cho sinh viên tham gia hoạt động xã hội\" kỳ 2021-2",
+    "start": "2022-05-14T14:00:00+07:00",
+    "end": "2022-06-30T17:00:00+07:00",
+    "location": "Online Ms Teams",
+    "registerDeadline": "2022-06-30T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2777",
+    "name": "[BKTech in Life số 2] Số tháng 5.2022",
+    "start": "2022-05-12T20:00:00+07:00",
+    "end": "2022-05-12T21:30:00+07:00",
+    "location": "Online Ms Teams",
+    "registerDeadline": "2022-05-12T21:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2776",
+    "name": "Hội thảo hướng nghiệp, giới thiệu việc làm của công ty Canon Việt Nam",
+    "start": "2022-05-12T14:00:00+07:00",
+    "end": "2022-05-12T17:00:00+07:00",
+    "location": "Hội thảo C2",
+    "registerDeadline": "2022-05-12T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2723",
+    "name": "Giải chạy \"10,000 bước chân mỗi ngày\" lần thứ 3",
+    "start": "2022-05-01T07:00:00+07:00",
+    "end": "2022-05-23T00:00:00+07:00",
+    "location": "Nơi ở",
+    "registerDeadline": "2022-05-23T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2751",
+    "name": "22QC1 - Phổ biến những điểm mới của Quy chế Đào tạo 2021",
+    "start": "2022-04-28T20:00:00+07:00",
+    "end": "2022-04-28T21:00:00+07:00",
+    "location": "MS TEAMS",
+    "registerDeadline": "2022-04-28T21:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2756",
+    "name": "[Chuỗi hoạt động gian hàng online Jobfair 2022] Công ty TNHH Giải Pháp Công Nghệ và Dịch Vụ TSS",
+    "start": "2022-04-28T00:00:00+07:00",
+    "end": "2022-04-28T20:30:00+07:00",
+    "location": "Online Ms Teams",
+    "registerDeadline": "2022-04-28T20:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2748",
+    "name": "Job Fair 2022 - Ngày hội hướng nghiệp và việc làm tại Trường ĐH Bách khoa Hà Nội",
+    "start": "2022-04-23T08:00:00+07:00",
+    "end": "2022-04-23T17:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2022-04-23T17:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2747",
+    "name": "Sự kiện: \"SÁCH VÀ VĂN HÓA ĐỌC 2022”",
+    "start": "2022-04-18T00:00:00+07:00",
+    "end": "2022-04-20T08:45:00+07:00",
+    "location": "Phòng 411 - Thư viện Tạ Quang Bửu",
+    "registerDeadline": "2022-04-20T08:45:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2742",
+    "name": "Tham gia \"Khóa học kỹ năng mềm cho sinh viên\" kỳ 2021-2",
+    "start": "2022-04-16T14:00:00+07:00",
+    "end": "2022-04-16T16:30:00+07:00",
+    "location": "Online Ms Teams",
+    "registerDeadline": "2022-04-16T16:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2731",
+    "name": "Hội thảo hướng nghiệp, giới thiệu việc làm trực tuyến của công ty LG Display Việt Nam Hải Phòng T4/2022",
+    "start": "2022-04-11T14:00:00+07:00",
+    "end": "2022-04-11T17:00:00+07:00",
+    "location": "Ms Teams & phỏng vấn trực tiếp tại Trường",
+    "registerDeadline": "2022-04-11T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2728",
+    "name": "Hội thảo tuyển dụng thực tập sinh tiềm năng của công ty Keyence Việt Nam",
+    "start": "2022-04-08T12:30:00+07:00",
+    "end": "2022-04-08T17:00:00+07:00",
+    "location": "Công ty Keyence Tầng 19, Tháp 1, Tòa nhà Capital Place, số 29 Đường Liễu Giai, Phường Ngọc Khánh, Quận Ba Đình, Hà Nội",
+    "registerDeadline": "2022-04-08T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2727",
+    "name": "Hội thảo hướng nghiệp, giới thiệu việc làm trực tuyến của công ty Seojin Việt Nam",
+    "start": "2022-04-05T08:00:00+07:00",
+    "end": "2022-04-05T11:00:00+07:00",
+    "location": "Phòng Hội thảo C2",
+    "registerDeadline": "2022-04-05T11:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2721",
+    "name": "Hội thảo hướng nghiệp, giới thiệu việc làm trực tuyến của công ty LG INNOTEK",
+    "start": "2022-03-29T08:00:00+07:00",
+    "end": "2022-03-29T11:30:00+07:00",
+    "location": "Online Ms Teams",
+    "registerDeadline": "2022-03-29T11:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2720",
+    "name": "Buổi Khởi động giải chạy 10,000 bước chân mỗi ngày lần 3",
+    "start": "2022-03-27T07:00:00+07:00",
+    "end": "2022-03-27T10:00:00+07:00",
+    "location": "Quảng trường TV TQB",
+    "registerDeadline": "2022-03-27T10:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2712",
+    "name": "Viettel Digital Talent – Chương trình tài năng hot nhất của Viettel chính thức trở lại",
+    "start": "2022-03-25T08:30:00+07:00",
+    "end": "2022-03-25T11:30:00+07:00",
+    "location": "Online Ms Teams",
+    "registerDeadline": "2022-03-25T11:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2708",
+    "name": "Hội thảo tuyển dụng kỹ sư nghiên cứu và phát triển lĩnh vực hàng không công ty Hanwha Aero Engines",
+    "start": "2022-03-22T15:00:00+07:00",
+    "end": "2022-03-22T17:00:00+07:00",
+    "location": "Online Ms Teams",
+    "registerDeadline": "2022-03-22T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2704",
+    "name": "[BKTech in Life] Số tháng 3.2022",
+    "start": "2022-03-18T20:00:00+07:00",
+    "end": "2022-03-18T21:30:00+07:00",
+    "location": "MS Teams",
+    "registerDeadline": "2022-03-18T21:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2696",
+    "name": "Chương trình Sinh hoạt chuyên đề \"Leader Talk: Women In Tech\"",
+    "start": "2022-03-07T14:00:00+07:00",
+    "end": "2022-03-07T18:00:00+07:00",
+    "location": "MS TEAMS",
+    "registerDeadline": "2022-03-07T18:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2681",
+    "name": "CUỘC THI COCA-COLA DISRUPT 2022",
+    "start": "2022-02-20T00:00:00+07:00",
+    "end": "2022-04-15T00:00:00+07:00",
+    "location": "Online",
+    "registerDeadline": "2022-04-15T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2419",
+    "name": "Hội thảo hướng nghiệp, giới thiệu việc làm trực tuyến của công ty LG Display Việt Nam Hải Phòng 2022",
+    "start": "2022-01-21T08:00:00+07:00",
+    "end": "2022-01-21T17:00:00+07:00",
+    "location": "Online - Ms Teams",
+    "registerDeadline": "2022-01-21T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2358",
+    "name": "Sinh hoạt công dân cuối khóa năm học 2021 - 2022",
+    "start": "2022-01-14T09:00:00+07:00",
+    "end": "2022-01-14T16:00:00+07:00",
+    "location": "MS Teams",
+    "registerDeadline": "2022-01-14T16:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2331",
+    "name": "Hội thảo hướng nghiệp, giới thiệu việc làm trực tuyến của Tập đoàn Crystal International",
+    "start": "2022-01-06T15:00:00+07:00",
+    "end": "2022-01-06T17:00:00+07:00",
+    "location": "Online Ms Teams",
+    "registerDeadline": "2022-01-06T17:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2315",
+    "name": "Kiểm tra quy chế kỳ 20211",
+    "start": "2021-12-21T00:00:00+07:00",
+    "end": "2022-01-22T00:00:00+07:00",
+    "location": "",
+    "registerDeadline": "2022-01-22T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2243",
+    "name": "Hội thảo hướng nghiệp, giới thiệu việc làm trực tuyến của công ty LG Display Việt Nam Hải Phòng 2021",
+    "start": "2021-12-14T08:30:00+07:00",
+    "end": "2021-12-14T17:00:00+07:00",
+    "location": "Online Ms Teams",
+    "registerDeadline": "2021-12-14T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2181",
+    "name": "Định vị Tôi SVBK và Thế giới nghề nghiệp",
+    "start": "2021-11-19T09:00:00+07:00",
+    "end": "2021-11-19T11:00:00+07:00",
+    "location": "MS Team",
+    "registerDeadline": "2021-11-19T11:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2166",
+    "name": "GIẢI CHẠY \"10000 BƯỚC CHÂN VÌ SỨC KHỎE MỖI NGÀY\" LẦN THỨ HAI",
+    "start": "2021-11-08T00:00:00+07:00",
+    "end": "2021-12-31T00:00:00+07:00",
+    "location": "Nơi ở",
+    "registerDeadline": "2021-12-31T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2139",
+    "name": "Chương trình chia sẻ kinh nghiệm viết hồ sơ xin việc và lưu ý khi phỏng vấn với nhà tuyển dụng Nhật Bản",
+    "start": "2021-10-23T08:30:00+07:00",
+    "end": "2021-10-23T11:30:00+07:00",
+    "location": "Online Ms Teams",
+    "registerDeadline": "2021-10-23T11:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2133",
+    "name": "Lễ Khai giảng năm học 2021 - 2022",
+    "start": "2021-10-15T07:00:00+07:00",
+    "end": "2021-10-15T11:00:00+07:00",
+    "location": "MS Teams",
+    "registerDeadline": "2021-10-15T11:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2127",
+    "name": "Trò chuyện Bách khoa \"Áp lực đồng trang lứa\"",
+    "start": "2021-10-14T09:00:00+07:00",
+    "end": "2021-10-14T11:00:00+07:00",
+    "location": "MS TEAM",
+    "registerDeadline": "2021-10-14T11:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2104",
+    "name": "Kê khai thông tin tiêm chủng Vacxin ngừa Covid-19 của Sinh viên",
+    "start": "2021-09-07T00:00:00+07:00",
+    "end": "2021-11-20T00:00:00+07:00",
+    "location": "MS FORM",
+    "registerDeadline": "2021-11-20T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2093",
+    "name": "SHCD chuyên đề \"Tạo dựng mối quan hệ xã hội an toàn trên không gian mạng\"",
+    "start": "2021-08-28T14:00:00+07:00",
+    "end": "2021-08-28T17:00:00+07:00",
+    "location": "MS Teams",
+    "registerDeadline": "2021-08-28T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2079",
+    "name": "WEBINAR: TÌM HIỂU CHƯƠNG TRÌNH TECHCOMBANK FUTURE GEN TECH & DATA",
+    "start": "2021-08-18T15:00:00+07:00",
+    "end": "2021-08-18T17:00:00+07:00",
+    "location": "Online MS Teams",
+    "registerDeadline": "2021-08-18T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2076",
+    "name": "Tham gia \"Khóa học kỹ năng ứng tuyển cho các sinh viên\"",
+    "start": "2021-08-13T08:30:00+07:00",
+    "end": "2021-09-05T11:00:00+07:00",
+    "location": "Online Ms Teams",
+    "registerDeadline": "2021-09-05T11:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2080",
+    "name": "Đăng ký tham gia thử nghiệm hệ thống thi dạng trắc nghiệm Online",
+    "start": "2021-08-04T00:00:00+07:00",
+    "end": "2021-08-11T00:00:00+07:00",
+    "location": "",
+    "registerDeadline": "2021-08-11T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "2007",
+    "name": "SHCD chuyên đề: Vượt qua nghịch cảnh - Kiến tạo cân bằng",
+    "start": "2021-07-23T08:15:00+07:00",
+    "end": "2021-08-02T11:00:00+07:00",
+    "location": "MS Teams",
+    "registerDeadline": "2021-08-02T11:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1925",
+    "name": "Tham gia \"Cuộc thi tìm kiếm các giải pháp chuyển đổi số Quốc gia\"",
+    "start": "2021-07-18T08:00:00+07:00",
+    "end": "2021-09-20T00:00:00+07:00",
+    "location": "Tập đoàn Công nghiệp - Viễn thông Quân đội (Viettel)",
+    "registerDeadline": "2021-09-20T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1866",
+    "name": "Tham gia \"Cuộc thi khởi nghiệp vì môi trường ECO-n 2021\"",
+    "start": "2021-07-06T00:00:00+07:00",
+    "end": "2021-08-10T00:00:00+07:00",
+    "location": "ONLINE",
+    "registerDeadline": "2021-08-10T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1774",
+    "name": "Chương trình nhà quản lý tiềm năng - VPBank Genext 2021 và Webinar đặc biệt\" dành cho sinh viên năm cuối",
+    "start": "2021-06-23T19:30:00+07:00",
+    "end": "2021-06-23T20:30:00+07:00",
+    "location": "ONLINE",
+    "registerDeadline": "2021-06-24T20:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1732",
+    "name": "Tham gia Cuộc thi \"Sáng tạo Xanh 2021\"",
+    "start": "2021-06-09T00:00:00+07:00",
+    "end": "2021-06-21T23:59:00+07:00",
+    "location": "Online",
+    "registerDeadline": "2021-06-21T23:59:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1715",
+    "name": "Đánh giá và khảo sát mức độ nắm vững Quy định và Quy chế của SV kỳ 20202",
+    "start": "2021-06-05T00:00:00+07:00",
+    "end": "2021-07-06T00:00:00+07:00",
+    "location": "MS TEAMS",
+    "registerDeadline": "2021-07-06T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1706",
+    "name": "Hưởng ứng lời kêu gọi “Toàn dân đoàn kết, ra sức phòng, chống dịch bệnh Covid-19\"",
+    "start": "2021-06-03T00:00:00+07:00",
+    "end": "2021-07-31T00:00:00+07:00",
+    "location": "Mọi nơi",
+    "registerDeadline": "2021-07-31T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1682",
+    "name": "SHCD chuyên đề \"Lập kế hoạch và giải tỏa áp lực học tập\"",
+    "start": "2021-05-29T09:00:00+07:00",
+    "end": "2021-05-29T12:00:00+07:00",
+    "location": "MS TEAMS",
+    "registerDeadline": "2021-05-29T12:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1674",
+    "name": "Chương trình hội thảo hướng nghiệp online của Công ty Ford Việt Nam",
+    "start": "2021-05-27T15:00:00+07:00",
+    "end": "2021-05-27T16:30:00+07:00",
+    "location": "MS Teams - Live Facebook",
+    "registerDeadline": "2021-05-27T16:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1668",
+    "name": "Tham gia SỐNG XANH ONLINE 2021 chủ đề \"Bảo vệ môi trường\"",
+    "start": "2021-05-14T00:00:00+07:00",
+    "end": "2021-05-23T23:59:00+07:00",
+    "location": "Sự kiện: https://fb.me/e/1hPlawZS2",
+    "registerDeadline": "2021-05-23T23:59:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1665",
+    "name": "Thực hiện quyền và trách nhiệm công dân khi tham gia bầu cử  đại biểu Quốc hội khóa XV và đại biểu Hội đồng nhân dân các cấp nhiệm kỳ 2021 - 2026",
+    "start": "2021-05-14T00:00:00+07:00",
+    "end": "2021-05-24T00:00:00+07:00",
+    "location": "Địa phương",
+    "registerDeadline": "2021-05-31T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1644",
+    "name": "SHCD chuyên đề: \"Kỹ năng làm việc, sáng tạo khởi nghiệp” dành cho sinh viên năm cuối",
+    "start": "2021-05-07T13:30:00+07:00",
+    "end": "2021-05-07T16:30:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2021-05-07T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1650",
+    "name": "Khai báo thông tin Y tế tháng 5/2021",
+    "start": "2021-05-04T00:00:00+07:00",
+    "end": "2021-05-20T00:00:00+07:00",
+    "location": "Online",
+    "registerDeadline": "2021-05-20T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1634",
+    "name": "Hội thảo tuyển dụng của Công ty LG Display Việt Nam Hải Phòng năm 2021",
+    "start": "2021-04-27T08:30:00+07:00",
+    "end": "2021-04-27T17:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2021-04-27T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1635",
+    "name": "Cuộc thi tìm hiểu một số kiến thức pháp luật đối với sinh viên (Kỳ 20202)",
+    "start": "2021-04-23T00:00:00+07:00",
+    "end": "2021-05-30T16:00:00+07:00",
+    "location": "Online",
+    "registerDeadline": "2021-05-30T16:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1632",
+    "name": "Cài đặt và sử dụng ứng dụng VssID – Bảo hiểm xã hội số",
+    "start": "2021-04-21T00:00:00+07:00",
+    "end": "2021-05-07T23:59:00+07:00",
+    "location": "Online",
+    "registerDeadline": "2021-05-07T23:59:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1614",
+    "name": "Job Fair 2021 - Ngày hội việc làm, hướng nghiệp tại Trường ĐH Bách khoa Hà Nội",
+    "start": "2021-04-18T07:30:00+07:00",
+    "end": "2021-04-18T17:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2021-04-18T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1598",
+    "name": "Chương trình chuyên đề \"Phái đẹp là phái mạnh\" dành riêng cho các bạn nữ",
+    "start": "2021-04-10T07:30:00+07:00",
+    "end": "2021-04-10T11:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2021-04-10T11:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1605",
+    "name": "Lễ chào cờ truyền thống cho sinh viên K65",
+    "start": "2021-04-09T00:00:00+07:00",
+    "end": "2021-04-30T00:00:00+07:00",
+    "location": "Đài tưởng niệm “Sinh viên xếp bút nghiên lên đường bảo vệ Tổ quốc” và Phòng Truyền thống",
+    "registerDeadline": "2021-04-30T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1591",
+    "name": "Hội thảo chương trình tuyển dụng giám đốc tương lai Crystal associate programme 2021 Tập đoàn Crystal International",
+    "start": "2021-04-06T08:00:00+07:00",
+    "end": "2021-04-08T17:00:00+07:00",
+    "location": "Phòng Hội thảo C2",
+    "registerDeadline": "2021-04-08T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1589",
+    "name": "Chương trình phổ biến Pháp luật chủ đề “Luật An ninh mạng với Sinh viên”",
+    "start": "2021-04-03T07:30:00+07:00",
+    "end": "2021-04-03T17:30:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2021-04-03T17:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1588",
+    "name": "Giải chạy online \"10000 bước chân vì sức khỏe mỗi ngày\" lần thứ nhất",
+    "start": "2021-03-29T00:00:00+07:00",
+    "end": "2021-04-07T23:59:00+07:00",
+    "location": "Online",
+    "registerDeadline": "2021-04-07T23:59:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1569",
+    "name": "Tham gia cổ vũ \"Cuộc thi Sáng tạo trẻ Bách khoa 2020\"",
+    "start": "2021-03-27T07:30:00+07:00",
+    "end": "2021-03-27T12:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2021-03-27T12:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1538",
+    "name": "Hội thảo “Thực tập sinh tiềm năng” tại Tập Đoàn Keyence",
+    "start": "2021-03-26T13:00:00+07:00",
+    "end": "2021-03-26T17:00:00+07:00",
+    "location": "Tập trung ở sảnh Thư viện Tạ Quang Bửu",
+    "registerDeadline": "2021-03-26T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1514",
+    "name": "Hội thảo trực tuyến \"Sống tại Nhật Bản\" kỳ 20202",
+    "start": "2021-03-20T20:00:00+07:00",
+    "end": "2021-03-20T22:30:00+07:00",
+    "location": "MS Teams",
+    "registerDeadline": "2021-03-20T22:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1422",
+    "name": "Tham gia chia sẻ kinh nghiệm học tập - Người hướng dẫn",
+    "start": "2021-02-19T00:00:00+07:00",
+    "end": "2021-02-25T00:00:00+07:00",
+    "location": "MS TEAMS",
+    "registerDeadline": "2021-02-25T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1414",
+    "name": "Sinh viên ĐH Bách khoa Hà Nội nâng cao nhận thức về phòng chống dịch Covid học kỳ 20202",
+    "start": "2021-02-08T00:00:00+07:00",
+    "end": "2021-02-28T23:59:00+07:00",
+    "location": "Online - MS Forms",
+    "registerDeadline": "2021-02-28T23:59:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1146",
+    "name": "Hội thảo tuyển dụng của Ngân hàng TM CP Quân đội MB",
+    "start": "2021-01-28T14:00:00+07:00",
+    "end": "2021-01-28T17:00:00+07:00",
+    "location": "Phòng Hội thảo C2",
+    "registerDeadline": "2021-01-28T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1283",
+    "name": "Tham gia Tọa đàm nâng cao hiệu quả thảo luận nhóm trong giảng dạy Lý luận chính trị 20201",
+    "start": "2021-01-27T08:30:00+07:00",
+    "end": "2021-01-27T11:00:00+07:00",
+    "location": "Phòng Hội thảo C2",
+    "registerDeadline": "2021-01-27T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1144",
+    "name": "Bài kiểm tra một số kiến thức pháp luật đối với sinh viên (Kỳ 20201)",
+    "start": "2021-01-25T00:00:00+07:00",
+    "end": "2021-02-05T23:59:00+07:00",
+    "location": "Online",
+    "registerDeadline": "2021-02-05T23:59:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1165",
+    "name": "Tham dự Lễ tốt nghiệp dành cho sinh viên đợt 2019.2B và 2019.3",
+    "start": "2021-01-23T08:00:00+07:00",
+    "end": "2021-01-23T17:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2021-01-23T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1116",
+    "name": "Hội thảo tuyển dụng Công ty Hanwha Aero Engines",
+    "start": "2021-01-22T14:00:00+07:00",
+    "end": "2021-01-22T17:00:00+07:00",
+    "location": "Phòng Hội thảo C2",
+    "registerDeadline": "2021-01-22T18:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1114",
+    "name": "Hội thảo tuyển dụng của Công ty LG Electronics Việt Nam Hải Phòng",
+    "start": "2021-01-20T08:00:00+07:00",
+    "end": "2021-01-20T11:30:00+07:00",
+    "location": "Phòng Hội thảo C2",
+    "registerDeadline": "2021-01-20T11:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1100",
+    "name": "SHCD chuyên đề “Xây dựng động lực học tập đúng đắn”",
+    "start": "2021-01-13T13:30:00+07:00",
+    "end": "2021-01-13T17:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2021-01-13T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1087",
+    "name": "Tham dự chương trình Festival Khởi nghiệp 2021",
+    "start": "2021-01-08T13:30:00+07:00",
+    "end": "2021-01-08T17:30:00+07:00",
+    "location": "Hội trường tầng 7, tòa nhà VCCI, số 9, Đào Duy Anh, Hà Nội",
+    "registerDeadline": "2021-01-08T17:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1086",
+    "name": "Tham gia cổ vũ Lễ tuyên dương học sinh THPT đoạt giải Olympic Quốc tế năm 2020",
+    "start": "2021-01-08T10:30:00+07:00",
+    "end": "2021-01-08T11:30:00+07:00",
+    "location": "Hội trường A, trụ sở Bộ Giáo dục & Đào tạo, số 35 Đại Cồ Việt, Quận Hai Bà Trưng, Hà Nội",
+    "registerDeadline": "2021-01-08T12:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1076",
+    "name": "Hướng dẫn ôn thi môn đại cương - Đăng ký tham gia hỗ trợ học tập 20201",
+    "start": "2021-01-05T08:00:00+07:00",
+    "end": "2021-01-08T01:00:00+07:00",
+    "location": "TC 412",
+    "registerDeadline": "2021-01-08T01:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1074",
+    "name": "Cung cấp thông tin hỗ trợ công tác Quản lý Sinh viên ngoại trú kỳ 20201",
+    "start": "2020-12-30T10:00:00+07:00",
+    "end": "2021-01-23T23:00:00+07:00",
+    "location": "App iCTSV",
+    "registerDeadline": "2021-01-23T23:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1065",
+    "name": "WORKSHOP \"TRÒ CHUYỆN CÙNG BÁNH GỪNG\"",
+    "start": "2020-12-28T14:00:00+07:00",
+    "end": "2020-12-28T16:00:00+07:00",
+    "location": "Phòng 303 Thư viện TQB",
+    "registerDeadline": "2020-12-28T16:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1057",
+    "name": "WORKSHOP \" ĐỨNG LÊN NÀO! HÀNH ĐỘNG NÀO \"",
+    "start": "2020-12-24T09:00:00+07:00",
+    "end": "2020-12-24T11:00:00+07:00",
+    "location": "Phòng 303 Thư viện TQB",
+    "registerDeadline": "2020-12-24T11:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1030",
+    "name": "Workshop SILEN’T",
+    "start": "2020-12-22T08:40:00+07:00",
+    "end": "2020-12-22T11:00:00+07:00",
+    "location": "Phòng 227 thư viện TQB",
+    "registerDeadline": "2020-12-22T11:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1022",
+    "name": "Thực hiện kiểm tra quy chế đối với sinh viên khóa 60, 61, 62, 63 và 64.",
+    "start": "2020-12-16T00:00:00+07:00",
+    "end": "2021-01-05T23:00:00+07:00",
+    "location": "Online",
+    "registerDeadline": "2021-01-05T23:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "1009",
+    "name": "BÌNH CHỌN ĐỘI THI BRICKONE TẠI CUỘC THI “HỌC SINH, SINH VIÊN VỚI Ý TƯỞNG KHỞI NGHIỆP NĂM 2020”",
+    "start": "2020-12-07T12:00:00+07:00",
+    "end": "2020-12-17T12:00:00+07:00",
+    "location": "Cổng khởi nghiệp http://dean1665.vn",
+    "registerDeadline": "2020-12-17T12:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "996",
+    "name": "Hội thảo hướng nghiệp của Công ty TNHH Nestlé Việt Nam.",
+    "start": "2020-11-28T14:30:00+07:00",
+    "end": "2020-11-28T15:30:00+07:00",
+    "location": "Phòng hội thảo C2",
+    "registerDeadline": "2020-11-28T15:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "995",
+    "name": "Hội thảo hướng nghiệp của Công ty TNHH Phát triển phần mềm Toshiba Việt Nam",
+    "start": "2020-11-28T10:00:00+07:00",
+    "end": "2020-11-28T11:30:00+07:00",
+    "location": "Phòng hội thảo C2",
+    "registerDeadline": "2020-11-28T11:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "994",
+    "name": "Hội thảo hướng nghiệp của Công ty TNHH Otani U.P.",
+    "start": "2020-11-28T08:30:00+07:00",
+    "end": "2020-11-28T10:00:00+07:00",
+    "location": "Phòng Hội thảo C2",
+    "registerDeadline": "2020-11-28T10:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "984",
+    "name": "Job Fair 2020 - Ngày hội việc làm, tuyển dụng tại Trường ĐH Bách khoa Hà Nội",
+    "start": "2020-11-28T07:45:00+07:00",
+    "end": "2020-11-28T17:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2020-11-28T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "990",
+    "name": "Chương trình School Tour 2020 BKHN",
+    "start": "2020-11-26T08:30:00+07:00",
+    "end": "2020-11-26T12:00:00+07:00",
+    "location": "Phòng 228 Thư viện Tạ Quang Bửu",
+    "registerDeadline": "2020-11-26T12:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "983",
+    "name": "Chương trình tham quan và kiến tập cho sinh viên tại Công ty FPT (Đợt 2)",
+    "start": "2020-11-25T07:00:00+07:00",
+    "end": "2020-11-25T11:30:00+07:00",
+    "location": "Tập trung tại Sảnh Thư viện Tạ Quang Bửu",
+    "registerDeadline": "2020-11-25T11:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "971",
+    "name": "Hội thảo tuyển dụng của Công ty LG Display Việt Nam Hải Phòng năm 2020",
+    "start": "2020-11-17T08:30:00+07:00",
+    "end": "2020-11-17T17:00:00+07:00",
+    "location": "Phòng Hội thảo C2",
+    "registerDeadline": "2020-11-17T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "963",
+    "name": "SHCD chuyên đề: “Hành trang lập nghiệp” dành cho sinh viên cuối khóa",
+    "start": "2020-11-14T14:00:00+07:00",
+    "end": "2020-11-14T16:30:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2020-11-14T16:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "960",
+    "name": "Cung cấp thông tin hỗ trợ công tác xếp hạng đại học",
+    "start": "2020-11-09T07:00:00+07:00",
+    "end": "2020-11-11T23:00:00+07:00",
+    "location": "Online",
+    "registerDeadline": "2020-11-11T23:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "952",
+    "name": "Tham gia sự kiện “Ngày thẻ Việt Nam” tại Sân Vận Động Bách khoa",
+    "start": "2020-11-07T09:00:00+07:00",
+    "end": "2020-11-08T21:30:00+07:00",
+    "location": "SVĐ Bách Khoa",
+    "registerDeadline": "2020-11-08T21:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "954",
+    "name": "Chương trình Japan Career Day 2020 Powered by SEKISHO",
+    "start": "2020-11-07T08:00:00+07:00",
+    "end": "2020-11-07T16:30:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2020-11-07T16:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "953",
+    "name": "Lễ hưởng ứng ngày Pháp luật Việt Nam và chương trình tuyên truyền \"Đã uống rượu, bia - Không lái xe\"",
+    "start": "2020-11-06T18:00:00+07:00",
+    "end": "2020-11-06T22:00:00+07:00",
+    "location": "Sảnh Thư viện Tạ Quang Bửu",
+    "registerDeadline": "2020-11-06T22:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "940",
+    "name": "Hội thảo tuyển dụng của công ty DAIZO TEC Nhật Bản",
+    "start": "2020-11-03T09:30:00+07:00",
+    "end": "2020-11-03T11:00:00+07:00",
+    "location": "Phòng Hội thảo C2",
+    "registerDeadline": "2020-11-03T11:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "937",
+    "name": "Hội thảo tuyển dụng công ty TNHH Yokowo Việt Nam",
+    "start": "2020-10-31T08:30:00+07:00",
+    "end": "2020-10-31T17:00:00+07:00",
+    "location": "Phòng Hội thảo C2",
+    "registerDeadline": "2020-10-31T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "942",
+    "name": "Tham dự sự kiện Lễ ký kết thành lập \"Mạng lưới hỗ trợ tìm kiếm việc làm và khởi nghiệp cho sinh viên Việt Nam\"",
+    "start": "2020-10-29T14:00:00+07:00",
+    "end": "2020-10-29T16:00:00+07:00",
+    "location": "Phòng Hội thảo C2",
+    "registerDeadline": "2020-10-29T16:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "935",
+    "name": "Sinh hoạt định hướng dành cho sinh viên ELiTECH K65",
+    "start": "2020-10-27T17:30:00+07:00",
+    "end": "2020-10-27T19:30:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2020-10-27T19:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "933",
+    "name": "Kiểm tra quy chế dành cho Sinh viên K65.",
+    "start": "2020-10-25T00:00:00+07:00",
+    "end": "2020-10-25T23:59:00+07:00",
+    "location": "Online",
+    "registerDeadline": "2020-10-25T23:59:00+07:00",
+    "options": []
+  },
+  {
+    "id": "926",
+    "name": "Sinh hoạt công dân cuối khóa học kỳ 20201",
+    "start": "2020-10-24T08:00:00+07:00",
+    "end": "2020-10-24T11:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2020-10-24T11:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "917",
+    "name": "Ngày hội tuyển dụng LG Electronics Việt Nam",
+    "start": "2020-10-23T08:00:00+07:00",
+    "end": "2020-10-23T12:00:00+07:00",
+    "location": "Phòng Hội thảo C2",
+    "registerDeadline": "2020-10-23T12:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "907",
+    "name": "Sinh hoạt công dân đầu khóa dành cho tân sinh viên K65",
+    "start": "2020-10-12T07:00:00+07:00",
+    "end": "2020-10-18T17:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2020-10-18T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "876",
+    "name": "Cuộc thi trực tuyến tìm hiểu về  “Mùa hè an toàn với Sinh viên”",
+    "start": "2020-08-04T09:00:00+07:00",
+    "end": "2020-08-20T16:00:00+07:00",
+    "location": "Online",
+    "registerDeadline": "2020-08-20T16:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "710",
+    "name": "Khai báo thông tin Y tế tháng 7/2020",
+    "start": "2020-07-27T00:00:00+07:00",
+    "end": "2020-08-01T00:00:00+07:00",
+    "location": "Online",
+    "registerDeadline": "2020-08-01T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "676",
+    "name": "Thành viên tham gia các Câu lạc bộ trong và ngoài trường",
+    "start": "2020-07-21T00:00:00+07:00",
+    "end": "2020-07-31T00:00:00+07:00",
+    "location": "Online",
+    "registerDeadline": "2020-07-31T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "642",
+    "name": "Đạt chứng chỉ ngoại ngữ tương đương Toeic Quốc tế 600 điểm trở lên 20192",
+    "start": "2020-07-16T00:00:00+07:00",
+    "end": "2020-07-31T00:00:00+07:00",
+    "location": "",
+    "registerDeadline": "2020-12-22T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "630",
+    "name": "Hỗ trợ Nhà trường xây dựng cơ sở dữ liệu phục vụ tuyển sinh",
+    "start": "2020-07-07T00:00:00+07:00",
+    "end": "2020-07-15T00:00:00+07:00",
+    "location": "Online",
+    "registerDeadline": "2020-07-15T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "610",
+    "name": "Hỗ trợ ôn thi môn Giải tích 3 cho sinh viên gặp khó khăn trong học tập",
+    "start": "2020-06-25T08:30:00+07:00",
+    "end": "2020-06-25T10:30:00+07:00",
+    "location": "D3-5 phòng 501",
+    "registerDeadline": "2020-06-25T10:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "609",
+    "name": "Hỗ trợ ôn thi môn Xác suất thống kê cho sinh viên gặp khó khăn trong học tập",
+    "start": "2020-06-24T08:30:00+07:00",
+    "end": "2020-06-24T10:30:00+07:00",
+    "location": "D3-5 phòng 501",
+    "registerDeadline": "2020-06-24T10:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "605",
+    "name": "Hỗ trợ ôn thi môn Giải tích 2 cho sinh viên gặp khó khăn trong học tập",
+    "start": "2020-06-22T08:30:00+07:00",
+    "end": "2020-06-22T10:30:00+07:00",
+    "location": "501 nhà D3-5",
+    "registerDeadline": "2020-06-22T10:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "597",
+    "name": "Chương trình sinh hoạt công dân chuyên đề Hướng nghiệp",
+    "start": "2020-06-19T14:30:00+07:00",
+    "end": "2020-06-19T17:30:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2020-06-19T17:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "598",
+    "name": "Lễ phát động Cuộc thi Sáng tạo trẻ Bách khoa 2020",
+    "start": "2020-06-18T08:30:00+07:00",
+    "end": "2020-06-18T10:00:00+07:00",
+    "location": "Hội thảo C2",
+    "registerDeadline": "2020-06-18T10:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "586",
+    "name": "Tọa đàm về cơ hội thực tập tại doanh nghiệp của Nhật Bản",
+    "start": "2020-06-16T08:30:00+07:00",
+    "end": "2020-06-16T11:00:00+07:00",
+    "location": "Phòng Hội thảo C2",
+    "registerDeadline": "2020-06-16T11:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "575",
+    "name": "Hội thảo tuyển dụng của Công ty LG Display Việt Nam Hải Phòng",
+    "start": "2020-06-09T08:30:00+07:00",
+    "end": "2020-06-09T17:00:00+07:00",
+    "location": "Phòng Hội thảo C2",
+    "registerDeadline": "2020-06-09T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "574",
+    "name": "Tham dự buổi báo cáo các công trình sinh viên nghiên cứu khoa học của sinh viên năm 2020",
+    "start": "2020-06-03T00:00:00+07:00",
+    "end": "2020-06-06T00:00:00+07:00",
+    "location": "Thư viện TQB",
+    "registerDeadline": "2020-06-06T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "572",
+    "name": "Khảo sát về việc tham gia thực tập tại doanh nghiệp của sinh viên",
+    "start": "2020-06-01T10:00:00+07:00",
+    "end": "2020-07-15T17:00:00+07:00",
+    "location": "Online",
+    "registerDeadline": "2020-07-15T17:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "573",
+    "name": "Khảo sát thực trạng kiến thức, thái độ, thực hành phòng chống dịch Covid-19 của sinh viên",
+    "start": "2020-06-01T00:00:00+07:00",
+    "end": "2020-06-07T00:00:00+07:00",
+    "location": "Online",
+    "registerDeadline": "2020-06-07T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "563",
+    "name": "Hội thảo tuyển dụng kỹ sư NC & PT (R&D) của Công ty Ace Antenna",
+    "start": "2020-05-29T08:30:00+07:00",
+    "end": "2020-05-29T11:00:00+07:00",
+    "location": "Phòng 227 – Thư viện Tạ Quang Bửu",
+    "registerDeadline": "2020-05-29T11:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "559",
+    "name": "Hội thảo tuyển dụng và chia sẻ kỹ năng “Hành trình phát triển bản thân” của công ty SAMSUNG Việt Nam",
+    "start": "2020-05-22T09:00:00+07:00",
+    "end": "2020-05-22T11:00:00+07:00",
+    "location": "Hội trường C2",
+    "registerDeadline": "2020-05-22T11:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "557",
+    "name": "Hội thảo tuyển dụng online và chia sẻ kỹ năng làm việc của Công ty Canon",
+    "start": "2020-05-21T09:30:00+07:00",
+    "end": "2020-05-21T11:30:00+07:00",
+    "location": "Online - TEAMS & FANPAGE",
+    "registerDeadline": "2020-05-21T11:30:00+07:00",
+    "options": []
+  },
+  {
+    "id": "556",
+    "name": "Cuộc thi trực tuyến với chủ đề “Bác Hồ với Bách Khoa”.",
+    "start": "2020-05-16T09:00:00+07:00",
+    "end": "2020-05-18T16:00:00+07:00",
+    "location": "Online",
+    "registerDeadline": "2020-05-18T16:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "541",
+    "name": "Khóa học ONLINE - Kỹ năng mềm trong phát triển nghề nghiệp dành cho sinh viên",
+    "start": "2020-05-08T09:00:00+07:00",
+    "end": "2020-05-08T11:00:00+07:00",
+    "location": "ONLINE - MS TEAMS",
+    "registerDeadline": "2020-05-08T11:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "526",
+    "name": "Hội thảo tuyển dụng online của Công ty Suntory Pepsico",
+    "start": "2020-04-14T14:00:00+07:00",
+    "end": "2020-04-20T00:00:00+07:00",
+    "location": "Online - TEAMS & FANPAGE",
+    "registerDeadline": "2020-04-20T00:00:00+07:00",
+    "options": []
+  },
+  {
+    "id": "513",
+    "name": "Hoàn thành khóa học ONLINE khởi sự doanh nghiệp với sinh viên khối kỹ thuật",
+    "start": "2020-03-17T14:00:00+07:00",
+    "end": "2020-03-31T19:00:00+07:00",
+    "location": "TEAMS (ONLINE)",
+    "registerDeadline": "2020-03-31T19:00:00+07:00",
+    "options": []
+  }
+]
