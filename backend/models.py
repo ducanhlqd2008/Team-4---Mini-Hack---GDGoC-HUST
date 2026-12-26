@@ -1,6 +1,6 @@
 from typing import Iterator, Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, model_validator
 
 # Where an activity's eligible criteria came from (see db.resolve_criteria).
 Eligibility = Literal["ictsv", "mapping", "unknown"]
@@ -43,6 +43,15 @@ class Rubric(BaseModel):
     semester: str
     totalMax: float
     categories: list[Category]
+    # Alternative levels of one task (e.g. "xuất sắc" / "tốt" / "hoàn thành"): at most one per set counts.
+    exclusive: list[list[str]] = []
+
+    @model_validator(mode="after")
+    def _known_exclusive(self):
+        known = {c.id for _, _, c in self.walk()}
+        if bad := {cid for s in self.exclusive for cid in s} - known:
+            raise ValueError(f"exclusive names unknown criteria {sorted(bad)}")
+        return self
 
     def walk(self) -> Iterator[tuple[Category, Group, Criterion]]:
         for cat in self.categories:

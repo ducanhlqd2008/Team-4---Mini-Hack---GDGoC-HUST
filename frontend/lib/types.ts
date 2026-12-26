@@ -14,7 +14,8 @@ export type Activity = {
 export type Criterion = { id: string; cId: number; name: string; points: number };
 export type Group = { id: string; name: string; max: number; criteria: Criterion[] };
 export type Category = { id: string; name: string; max: number; groups: Group[] };
-export type Rubric = { semester: string; totalMax: number; categories: Category[] };
+// exclusive: alternative levels of one task (e.g. V.3.g / V.3.h); at most one per set counts.
+export type Rubric = { semester: string; totalMax: number; categories: Category[]; exclusive?: string[][] };
 export type Pin = { activityId: string; criterionId: string };
 export type OptimizeRequest = { activityIds: string[]; pinned: Pin[]; manualCriteria: string[] };
 export type Assignment = { activityId: string | null; criterionId: string; points: number }; // null: marked by hand

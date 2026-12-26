@@ -111,6 +111,32 @@ SMALL = Rubric(
 )
 
 
+SMALL_X = SMALL.model_copy(update={"exclusive": [["a", "b"], ["d", "e"]]})
+
+
+def test_exclusive_levels_count_once():
+    # Previous term "xuất sắc" (6) and "giỏi" (4) are alternative levels: only the best counts.
+    r = optimize([], [], RUBRIC, manual=["V.3.g", "V.3.h"])
+    assert r.total == 6
+    assert {(a.criterionId, a.points) for a in r.assignments} == {("V.3.g", 6)}
+
+
+def test_exclusive_levels_with_activities():
+    # Two activities at two levels of one support task: only the better level counts.
+    r = run([act("A", "V.2.b"), act("B", "V.2.c")])
+    assert r.total == 4 and placed(r) == {("A", "V.2.b")}
+
+
+def test_exclusive_set_does_not_block_other_criteria():
+    r = run([act("A", "V.2.a"), act("B", "V.2.b")])
+    assert r.total == 10
+
+
+def test_exclusive_unknown_criterion_rejected():
+    with pytest.raises(ValueError):
+        SMALL.model_validate({**SMALL.model_dump(), "exclusive": [["a", "zzz"]]})
+
+
 def brute(acts, rubric, manual=()):
     best = 0.0
     for combo in itertools.product(*[[None] + a.criteriaIds for a in acts]):
@@ -118,7 +144,7 @@ def brute(acts, rubric, manual=()):
     return best
 
 
-@pytest.mark.parametrize("rubric", [SMALL, RUBRIC], ids=["small", "2026.1"])
+@pytest.mark.parametrize("rubric", [SMALL, SMALL_X, RUBRIC], ids=["small", "small-exclusive", "2026.1"])
 def test_matches_brute_force(rubric):
     rng = random.Random(42)
     pool = [c.id for _, _, c in rubric.walk()]

@@ -1,7 +1,8 @@
 """Pure ĐRL optimizer: no database, no AI.
 
 Rules: an activity counts toward at most one of its eligible criteria; a criterion counts once,
-for its full points, however many activities sit on it; group = min(sum of achieved criteria, max);
+for its full points, however many activities sit on it; in each exclusive set (alternative levels of
+one task) only the best criterion counts; group = min(sum of achieved criteria, max);
 category = min(sum of groups, max); total = min(sum of categories, totalMax).
 """
 from collections.abc import Iterable
@@ -14,9 +15,20 @@ from models import Activity, Assignment, CategoryResult, GroupResult, OptimizeRe
 EPS = 1e-6
 
 
+def counted(achieved: Iterable[str], rubric: Rubric) -> set[str]:
+    """Achieved criteria that count: in each exclusive set keep only the highest-point one (rubric order on ties)."""
+    achieved = set(achieved)
+    points = {c.id: c.points for _, _, c in rubric.walk()}
+    order = {c.id: i for i, (_, _, c) in enumerate(rubric.walk())}
+    for s in rubric.exclusive:
+        hit = sorted(achieved & set(s), key=lambda cid: (-points[cid], order[cid]))
+        achieved -= set(hit[1:])
+    return achieved
+
+
 def score(achieved: Iterable[str], rubric: Rubric) -> tuple[float, dict[str, float], dict[str, float]]:
     """Total, per-group and per-category scores for a set of achieved criterion ids."""
-    achieved = set(achieved)
+    achieved = counted(achieved, rubric)
     groups: dict[str, float] = {}
     cats: dict[str, float] = {}
     for cat in rubric.categories:
@@ -48,6 +60,7 @@ def optimize(
     manual_set = set(manual)
     if bad := manual_set - index.keys():
         raise ValueError(f"unknown criteria {sorted(bad)}")
+    manual_set = counted(manual_set, rubric)  # two levels of one task ticked by hand: keep the best
 
     # Sorted everywhere: the same input always builds the same model, so it gives the same output.
     ids = sorted((set(activity_ids) | pin.keys()) & by_id.keys())
@@ -63,6 +76,7 @@ def optimize(
     X, Z, G, K = 0, n_x, n_x + n_z, n_x + n_z + n_g  # variable offsets
     n = K + n_k
 
+    in_set = {cid for s in rubric.exclusive for cid in s}
     chosen: list[tuple[str, str]] = []
     if n_x or n_z:
         rows, lo, hi = [], [], []
@@ -80,6 +94,12 @@ def optimize(
                 coefs = {X + i: -1 for i, (_, c) in enumerate(pairs) if c == cid}
                 coefs[Z + j] = 1
                 row(coefs, -np.inf, 0)
+        for s in rubric.exclusive:  # alternative levels of one task: at most one achieved
+            members = [Z + j for j, cid in enumerate(cids) if cid in s]
+            # A level ticked by hand guarantees the set, but a better level backed by an activity may replace it.
+            least = 1 if manual_set & set(s) else 0
+            if len(members) > 1 or least:
+                row({i: 1 for i in members}, least, 1)
         for gi, g in enumerate(groups):  # group score <= sum of its achieved criteria
             coefs = {Z + j: -index[cid][2].points for j, cid in enumerate(cids) if index[cid][1].id == g.id}
             coefs[G + gi] = 1
@@ -93,7 +113,7 @@ def optimize(
 
         lower = np.r_[
             [1.0 if aid in pin else 0.0 for aid, _ in pairs],
-            [1.0 if cid in manual_set else 0.0 for cid in cids],
+            [1.0 if cid in manual_set and cid not in in_set else 0.0 for cid in cids],
             np.zeros(n_g + n_k),
         ]
         upper = np.r_[np.ones(n_x + n_z), [g.max for g in groups], [c.max for c in cats]]
@@ -111,7 +131,8 @@ def optimize(
         x = (r2 if r2.success else r1).x
         chosen = [pair for pair, v in zip(pairs, x[:n_x]) if v > 0.5]
 
-    achieved = {cid for _, cid in chosen} | manual_set
+    achieved = counted({cid for _, cid in chosen} | manual_set, rubric)
+    manual_set &= achieved  # a hand-ticked level replaced by a better one is not listed
     total, group_scores, cat_scores = score(achieved, rubric)
 
     # Spread the counted points over the entries (criterion once, trimmed by the caps) so they sum to the total.
@@ -122,7 +143,7 @@ def optimize(
     order = {cid: i for i, cid in enumerate(index)}  # rubric order; manual entry before activities
     for aid, cid in sorted(entries, key=lambda e: (order[e[1]], e[0] is not None, e[0] or "")):
         cat, g, c = index[cid]
-        p = 0.0 if cid in seen else min(c.points, g_left[g.id], k_left[cat.id], t_left)
+        p = 0.0 if cid in seen or cid not in achieved else min(c.points, g_left[g.id], k_left[cat.id], t_left)
         seen.add(cid)
         g_left[g.id] -= p
         k_left[cat.id] -= p
