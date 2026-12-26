@@ -50,3 +50,10 @@ def test_demo_catalog_fits_one_page():
     assert len(acts) == 10 and all(a["criteriaIds"] for a in acts)
     assert set(client.get("/student").json()["completedActivityIds"]) <= {a["id"] for a in acts}
     assert len(client.get("/criteria").json()["manual"]) == 14
+
+
+def test_plan_endpoint():
+    body = client.post("/plan", json={"completedActivityIds": ["16078"], "upcomingActivityIds": ["15958", "x"]}).json()
+    assert body["currentTotal"] == 3 and body["bestTotal"] == body["currentTotal"] + body["totalGain"]
+    assert {c["activityId"] for c in body["upcomingChecks"]} == {"15958"}
+    assert client.post("/plan", json={"completedActivityIds": [], "manualCriteria": ["nope"]}).status_code == 400

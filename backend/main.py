@@ -6,7 +6,8 @@ from fastapi.middleware.cors import CORSMiddleware
 import db
 import effort
 import optimizer
-from models import Activity, OptimizeRequest, OptimizeResult, Rubric, Student, Suggestion
+import planner
+from models import Activity, OptimizeRequest, OptimizeResult, Rubric, ScenarioPlan, ScenarioRequest, Student, Suggestion
 
 app = FastAPI()
 
@@ -61,5 +62,16 @@ def optimize(req: OptimizeRequest):
 def suggestions(req: OptimizeRequest):
     try:
         return effort.suggest(req.activityIds, list(db.get_activities()), db.get_rubric(), req.pinned, req.manualCriteria)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+
+
+@app.post("/plan", response_model=ScenarioPlan)
+def plan(req: ScenarioRequest):
+    try:
+        return planner.plan(
+            req.completedActivityIds, req.upcomingActivityIds, list(db.get_activities()), db.get_rubric(),
+            req.pinned, req.manualCriteria, max_new=req.maxNew, weights=req.weights, include_expired=req.includeExpired,
+        )
     except ValueError as e:
         raise HTTPException(400, str(e))

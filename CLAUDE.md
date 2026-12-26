@@ -114,7 +114,7 @@ Only one step calls AI: `POST /suggestions`, in `backend/effort.py`.
 3. Gemini returns `{effort: 1-5, reason}`, checked by Pydantic.
 4. Suggestions are ranked by gain / effort. If Gemini is not configured or hits the free-tier rate limit, times out or returns bad JSON, effort is `null` and the UI shows "Chưa đánh giá".
 
-`/optimize`, `/activities`, `/criteria` and `/student` never call AI. AI never calculates points and never picks a criterion.
+`/optimize`, `/plan`, `/activities`, `/criteria` and `/student` never call AI. AI never calculates points and never picks a criterion.
 
 ## Structure
 
@@ -124,9 +124,10 @@ backend/
   db.py            Firestore client, cached reads, DEMO_MODE; the only place that maps source field names
   models.py        Pydantic models
   optimizer.py     pure function: no database, no AI
+  planner.py       /plan: upcoming activities, duplicates, moves, priority (keyword heuristics, no AI)
   effort.py        Gemini call and suggestion ranking
   data/            activities.json, criteria-<semester>.json, activities-<semester>.json, student.json (mock)
-  tests/           test_api.py, test_optimizer.py, test_effort.py
+  tests/           test_api.py, test_optimizer.py, test_planner.py, test_effort.py
   key.json         NEVER commit
 frontend/
   app/page.tsx     the only page
@@ -180,6 +181,7 @@ Hosted data may use other field names. Map them in `db.py` only. Never rename or
 | GET | `/student` | `Student` (mock) |
 | POST | `/optimize` | `OptimizeResult` |
 | POST | `/suggestions` | `Suggestion[]` |
+| POST | `/plan` | `ScenarioPlan`: each upcoming activity checked (duplicate, expired, moves, priority) and the best plan |
 
 ## Optimizer rules
 
@@ -228,9 +230,6 @@ Points and max values live only in `criteria-<semester>.json`.
    cd frontend && NEXT_PUBLIC_API_URL=/api npm run build && cd .. && firebase deploy --only hosting
    ```
 5. Nice-to-have: filter activities by criteria that still need points.
-6. Discussed, needs team approval before building (screens 3–4 of "Luồng chính"):
-   - Tell the student *why* an activity is in `unused` (duplicate of which activity, or group full).
-   - In `/suggestions`, list the old activities that must move to another criterion to make room (`moves`).
-   - A "Dự kiến" (planned) list: optimize done + planned activities and suggest what to do next.
+6. Screens 3–4 of "Luồng chính": the backend is done in `POST /plan` (why an upcoming activity adds nothing, `moves`, planned list). No UI calls it yet. Its ranking weights (points .45, deadline .25, online .15, duration .15) are the PR author's defaults, not agreed by the team.
 
 Decided: the effort model is Gemini (free tier). Still open: are section targets (e.g. TC5 target 15 of 20) set by the student or fixed?

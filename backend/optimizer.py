@@ -5,7 +5,7 @@ for its full points, however many activities sit on it; in each exclusive set (a
 one task) only the best criterion counts; group = min(sum of achieved criteria, max);
 category = min(sum of groups, max); total = min(sum of categories, totalMax).
 """
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 
 import numpy as np
 from scipy.optimize import Bounds, LinearConstraint, milp
@@ -50,8 +50,13 @@ def optimize(
     rubric: Rubric,
     pinned: Iterable[Pin] = (),
     manual: Iterable[str] = (),
+    cost: Mapping[str, float] | None = None,
+    limit: tuple[Iterable[str], int] | None = None,
 ) -> OptimizeResult:
     """Exact best total (MILP). Pinned activities keep their criterion; manual criteria count as achieved.
+
+    cost: stage-2 price per activity id (default 1 each), used to break ties between equal totals.
+    limit: (ids, k) uses at most k of those activities.
 
     Raises ValueError for a pin or manual mark that names an unknown activity or criterion."""
     index = {c.id: (cat, g, c) for cat, g, c in rubric.walk()}
@@ -95,6 +100,9 @@ def optimize(
 
         for aid in ids:  # an activity counts toward at most one criterion
             row({X + i: 1 for i, (a, _) in enumerate(pairs) if a == aid}, 0, 1)
+        if limit:
+            some = set(limit[0])
+            row({X + i: 1 for i, (a, _) in enumerate(pairs) if a in some}, 0, max(0, limit[1]))
         for j, cid in enumerate(cids):  # a criterion is achieved only if an activity sits on it (or by hand)
             if cid not in manual_set:
                 coefs = {X + i: -1 for i, (_, c) in enumerate(pairs) if c == cid}
@@ -128,12 +136,15 @@ def optimize(
         cons = [LinearConstraint(np.array(rows), lo, hi)]
         total_row = np.r_[np.zeros(K), np.ones(n_k)]
 
-        # Stage 1: best total. Stage 2: fewest activities that still reach it.
+        # Stage 1: best total. Stage 2: cheapest set of activities (default: fewest) that still reaches it.
         r1 = milp(-total_row, constraints=cons, integrality=integrality, bounds=bounds)
         if not r1.success:
             raise RuntimeError(f"optimizer failed: {r1.message}")
         cons.append(LinearConstraint(total_row, -r1.fun - EPS, np.inf))
-        r2 = milp(np.r_[np.ones(n_x), np.zeros(n - n_x)], constraints=cons, integrality=integrality, bounds=bounds)
+        price = [cost.get(a, 1.0) for a, _ in pairs] if cost else np.ones(n_x)
+        # Custom costs carry small tie-break bonuses; the default 1e-4 gap would ignore them.
+        opts = {"mip_rel_gap": 0} if cost else None
+        r2 = milp(np.r_[price, np.zeros(n - n_x)], constraints=cons, integrality=integrality, bounds=bounds, options=opts)
         x = (r2 if r2.success else r1).x
         chosen = [pair for pair, v in zip(pairs, x[:n_x]) if v > 0.5]
 
