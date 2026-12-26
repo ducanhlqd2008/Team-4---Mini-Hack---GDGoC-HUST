@@ -31,12 +31,13 @@ Settled with the team. Do not change them without asking.
 | Criteria | Placeholder values (`"isPlaceholder": true`) |
 | Firestore mapping in `db.py` | Not verified: no record has been inspected |
 | Qwen effort | Code and fallback done; never called with a real key |
-| Deploy | Not done |
+| Deploy | Config ready (`firebase.json`, `backend/Dockerfile`, static export); not deployed yet |
 
 **Open blockers (need the team, not code):**
 1. The official HUST ĐRL framework (sections, criteria, caps) to replace `criteria.json`.
-2. A mapping from activity (or activity type) to criterion and points. Until it exists every total is 0.
+2. Criterion options per activity. iCTSV already publishes them in each activity's description (e.g. "Tiêu chí: Tham gia hoạt động, sự kiện liên quan đến NCKH, học thuật, chuyên môn (Tối đa: 3 điểm)"), but the current `activities.json` dropped the description. Re-extract them and match the criterion name to `criteria.json` in code (no AI). Until then every total is 0.
 3. A Firestore record to finish the field mapping in `db.py`.
+4. The evidence deadline (hạn nộp minh chứng) for each activity, from the same iCTSV description.
 
 ## Workflow
 
@@ -52,7 +53,7 @@ Rules for agents:
 - Ask only when blocked, or when a real iCTSV field or ĐRL rule is unknown. **Never invent ĐRL rules or point values.**
 - Make small choices yourself and mention them in the report.
 - If a fix fails twice, stop and explain the problem.
-- Never run the `vercel` CLI or `npm audit fix` (it downgrades eslint).
+- Never run `firebase deploy`, `gcloud run deploy` or `npm audit fix` (it downgrades eslint). Deploying is a team decision.
 
 ## Checks
 
@@ -81,11 +82,11 @@ Before calling a change done: `pytest`, `npm run test` and `npm run build` pass,
 | Frontend | Next.js (App Router), TypeScript, Tailwind |
 | Backend | FastAPI, Python 3.12 |
 | Database | Firestore on Firebase, read-only |
-| Google tech | Firebase / Cloud Firestore (activity catalog). No other Google service is used yet. |
+| Google tech | Cloud Firestore (activity catalog), Firebase Hosting (frontend), Cloud Run (backend) |
 | Optimizer | `scipy.optimize.milp` (HiGHS) |
 | AI | Qwen through an OpenAI-compatible API, effort estimates only |
 | Tests | pytest (backend), Vitest (frontend) |
-| Deploy | Vercel, two projects: `frontend/` and `backend/` |
+| Deploy | Frontend: Firebase Hosting (static export in `frontend/out`). Backend: Cloud Run (`backend/Dockerfile`). Hosting rewrites `/api/**` to Cloud Run, so both share one domain. |
 
 No Docker, no Postgres, no Supabase, no Firebase emulator, no login system. (The proposal named PostgreSQL/Supabase; the team replaced it with Firestore.)
 
@@ -130,13 +131,14 @@ frontend/
   lib/api.ts       every backend call goes here
   lib/types.ts     mirrors backend/models.py; update both together
   lib/search.ts    diacritic-insensitive search
-docs/              architecture PDF
+docs/              architecture (.md source, .pdf generated)
+firebase.json      Hosting config and /api rewrite to Cloud Run
 ```
 
 ## Environment variables
 
 Backend:
-- `FIREBASE_KEY`: service account JSON as a string. If unset, `backend/key.json` is read.
+- `FIREBASE_KEY`: service account JSON as a string. If unset, `backend/key.json` is read; if that is missing too (Cloud Run), the service's own service account is used.
 - `DEMO_MODE`: `true` reads `backend/data/*.json` and never contacts Firestore.
 - `QWEN_API_KEY`, `QWEN_BASE_URL`, `QWEN_MODEL`: optional. Without them effort shows "Chưa đánh giá".
 - `CORS_ORIGINS`: comma-separated; defaults to `*`.
@@ -203,13 +205,17 @@ Caps live only in `criteria.json`. While `"isPlaceholder": true`, the UI shows "
 ## Next steps
 
 1. Replace `criteria.json` with the official framework and set `isPlaceholder` to `false`.
-2. Add criterion options to activities from the team's mapping.
+2. Re-extract criterion options and the evidence deadline from iCTSV descriptions; add `evidenceDeadline` to `Activity` and a list of upcoming deadlines in the UI.
 3. Inspect one Firestore record and finish `db.py`.
-4. Deploy both projects through the Vercel dashboard; check that scipy fits the Python bundle limit.
+4. Deploy (needs the Firebase project on the Blaze plan, required by Cloud Run):
+   ```bash
+   gcloud run deploy edu-dua-di-api --source backend --region asia-southeast1 --allow-unauthenticated --set-env-vars DEMO_MODE=true
+   cd frontend && NEXT_PUBLIC_API_URL=/api npm run build && cd .. && firebase deploy --only hosting
+   ```
 5. Nice-to-have: filter activities by criteria that still need points.
 6. Discussed, needs team approval before building (screens 3–4 of "Luồng chính"):
    - Tell the student *why* an activity is in `unused` (duplicate of which activity, or section full).
    - In `/suggestions`, list the old activities that must move to another criterion to make room (`moves`).
    - A "Dự kiến" (planned) list: optimize done + planned activities and suggest what to do next.
 
-Still open: are section targets (e.g. TC5 target 15 of 20) set by the student or fixed?
+Still open: switch the effort model from Qwen to Gemini (Flash-Lite or Gemma) to use Google AI? Are section targets (e.g. TC5 target 15 of 20) set by the student or fixed?

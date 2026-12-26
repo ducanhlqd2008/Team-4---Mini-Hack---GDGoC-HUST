@@ -2,9 +2,9 @@
 
 **Công cụ tối ưu hoá điểm rèn luyện cho sinh viên Đại học Bách khoa Hà Nội**
 
-Đội "Edu đưa đi" – MiniHack 2026 · Phiên bản 1.1 · Ngày 26/12/2026
+Đội "Edu đưa đi" – MiniHack 2026 · Phiên bản 1.2 · Ngày 26/12/2026
 
-> Thay đổi so với 1.0: sửa quy tắc tính điểm (mỗi tiêu chí chỉ nhận một hoạt động), thêm mục 2.2 (dữ liệu lưu ở đâu), 2.3 (AI được gọi ở bước nào) và mục 15 (các quyết định đã chốt).
+> Thay đổi so với 1.0: sửa quy tắc tính điểm (mỗi tiêu chí chỉ nhận một hoạt động); thêm mục 2.2 (dữ liệu lưu ở đâu), 2.3 (AI được gọi ở bước nào), 15 (các quyết định đã chốt); chuyển triển khai từ Vercel sang Firebase Hosting và Cloud Run; tiêu chí và hạn minh chứng lấy từ mô tả hoạt động trên iCTSV.
 
 ## 1. Giới thiệu
 
@@ -32,10 +32,10 @@ Hệ thống gồm hai dự án độc lập: giao diện người dùng (fronte
 Trình duyệt (điện thoại / máy tính)
    │
    ▼
-Frontend: Next.js, TypeScript (lib/api.ts)
-   │  HTTP/JSON
+Firebase Hosting: frontend Next.js tĩnh (lib/api.ts)
+   │  /api/** (HTTP/JSON, cùng tên miền)
    ▼
-Backend: FastAPI, Python (optimizer MILP)
+Cloud Run: backend FastAPI, Python (optimizer MILP)
    ├──► Firestore (chỉ đọc)
    ├──► Tệp JSON (khi DEMO_MODE)
    └──► API Qwen (chỉ ước lượng công sức, chỉ ở /suggestions)
@@ -48,11 +48,11 @@ Backend: FastAPI, Python (optimizer MILP)
 | Frontend | Next.js (App Router), TypeScript, Tailwind CSS |
 | Backend | FastAPI, Python 3.12 |
 | Cơ sở dữ liệu | Cloud Firestore (Firebase), chỉ đọc |
-| Công nghệ Google | Firebase / Cloud Firestore để lưu danh sách hoạt động iCTSV. Hiện chưa dùng dịch vụ Google nào khác. |
+| Công nghệ Google | Cloud Firestore (danh sách hoạt động), Firebase Hosting (frontend), Cloud Run (backend) |
 | Bộ tối ưu | `scipy.optimize.milp` (bộ giải HiGHS) |
 | Trí tuệ nhân tạo | Qwen qua API tương thích chuẩn OpenAI, chỉ dùng để ước lượng công sức |
 | Kiểm thử | pytest (backend), Vitest (frontend) |
-| Triển khai | Vercel, gồm hai dự án riêng: `frontend/` và `backend/` |
+| Triển khai | Frontend trên Firebase Hosting, backend trên Cloud Run; Hosting chuyển `/api/**` sang Cloud Run |
 
 Proposal ban đầu ghi PostgreSQL/Supabase. Đội đã chuyển sang Firestore; hệ thống không dùng PostgreSQL, Supabase hay Docker.
 
@@ -60,7 +60,7 @@ Proposal ban đầu ghi PostgreSQL/Supabase. Đội đã chuyển sang Firestore
 
 | Dữ liệu | Nơi lưu | Ai ghi |
 |---|---|---|
-| Hoạt động iCTSV (tên, thời gian, địa điểm, hạn đăng ký, các tiêu chí có thể nhận) | Firestore, bộ sưu tập `activities`; bản sao `backend/data/activities.json` cho chế độ trình diễn | Đội nhập ngoài ứng dụng. Ứng dụng chỉ đọc. |
+| Hoạt động iCTSV (tên, thời gian, địa điểm, hạn đăng ký, hạn nộp minh chứng, các tiêu chí và số điểm do iCTSV công bố) | Firestore, bộ sưu tập `activities`; bản sao `backend/data/activities.json` cho chế độ trình diễn | Đội nhập ngoài ứng dụng. Ứng dụng chỉ đọc. |
 | Khung ĐRL (mục, tiêu chí, điểm trần) | Chỉ trong `backend/data/criteria.json`, không lưu trên Firestore | Đội nhập tay |
 | Sinh viên mẫu | `backend/data/student.json` | Đội nhập tay |
 | Các hoạt động sinh viên chọn | Chỉ trong trình duyệt (trạng thái của frontend), gửi kèm mỗi yêu cầu | Sinh viên |
@@ -185,7 +185,11 @@ Với tập hoạt động đã chọn, hệ thống xét các hoạt động c�
 
 ## 11. Triển khai
 
-Triển khai trên Vercel dưới dạng hai dự án: `frontend/` và `backend/`. Biến môi trường khai báo trên bảng điều khiển Vercel; tệp khoá và `.env` không bao giờ được đưa vào kho mã nguồn. Khi chạy cục bộ: `DEMO_MODE=true uvicorn main:app --reload` trong `backend/`, và `npm run dev` trong `frontend/`.
+- **Frontend:** Next.js xuất trang tĩnh (`output: "export"`) ra `frontend/out`, phục vụ bằng Firebase Hosting.
+- **Backend:** FastAPI đóng gói bằng `backend/Dockerfile`, chạy trên Cloud Run (vùng `asia-southeast1`). Trên Cloud Run, backend dùng tài khoản dịch vụ của chính dịch vụ để đọc Firestore, không cần tệp khoá.
+- **Kết nối:** `firebase.json` chuyển mọi yêu cầu `/api/**` sang Cloud Run, nên frontend và backend dùng chung một tên miền và không phải xử lý CORS. Backend tự bỏ tiền tố `/api`.
+- **Điều kiện:** dự án Firebase phải ở gói Blaze (bắt buộc khi dùng Cloud Run); hạn mức miễn phí đủ cho bản demo.
+- Tệp khoá và `.env` không bao giờ được đưa vào kho mã nguồn. Khi chạy cục bộ: `DEMO_MODE=true uvicorn main:app --reload` trong `backend/`, và `npm run dev` trong `frontend/`.
 
 ## 12. Kiểm thử
 
@@ -207,10 +211,10 @@ Triển khai trên Vercel dưới dạng hai dự án: `frontend/` và `backend/
 
 ## 14. Hạn chế hiện tại và hướng phát triển
 
-1. **Thiếu liên kết hoạt động – tiêu chí.** Cả 408 hoạt động chưa có lựa chọn tiêu chí, nên tổng điểm tối ưu hiện bằng 0. Cần bảng ánh xạ từ hoạt động (hoặc loại hoạt động) sang tiêu chí và số điểm.
+1. **Chưa lấy tiêu chí từ iCTSV.** iCTSV đã ghi tiêu chí và số điểm trong mô tả của từng hoạt động (ví dụ "Tiêu chí: Tham gia hoạt động, sự kiện liên quan đến NCKH, học thuật, chuyên môn (Tối đa: 3 điểm)"), nhưng bản `activities.json` hiện tại đã bỏ phần mô tả, nên tổng điểm đang bằng 0. Cần lấy lại phần này cùng hạn nộp minh chứng, rồi đối chiếu tên tiêu chí với `criteria.json` bằng code, không dùng AI.
 2. **Khung tiêu chí là dữ liệu mẫu.** `criteria.json` sẽ được thay khi có khung ĐRL chính thức.
 3. **Ánh xạ Firestore chưa được xác minh.** Cần kiểm tra một bản ghi thực tế để hoàn thiện `db.py`.
-4. **Kích thước gói triển khai.** scipy và firebase-admin có thể vượt giới hạn hàm Python trên Vercel.
+4. **Hạn nộp minh chứng.** Sẽ thêm trường `evidenceDeadline` và danh sách các hạn gần nhất trên giao diện.
 5. **Đã thảo luận, chờ đội duyệt** (màn 3–4 trong "Luồng chính"): giải thích vì sao một hoạt động không được tính (trùng với hoạt động nào, hay mục đã đầy); chỉ ra hoạt động cũ cần chuyển để nhường chỗ; danh sách "Dự kiến" để xem nên làm gì tiếp; lọc hoạt động theo tiêu chí còn thiếu điểm.
 
 ## 15. Các quyết định đã chốt
@@ -220,4 +224,4 @@ Triển khai trên Vercel dưới dạng hai dự án: `frontend/` và `backend/
 3. Các tiêu chí trong một mục (1.1, 1.2, 1.3) cộng dồn đến trần của mục.
 4. Chỉ chọn hoạt động có trong danh sách iCTSV; không cho nhập hoạt động ngoài.
 
-Còn mở: mục tiêu điểm của từng mục (ví dụ TC5 mục tiêu 15/20) do sinh viên đặt hay cố định?
+Còn mở: có chuyển mô hình ước lượng công sức từ Qwen sang Gemini (Flash-Lite hoặc Gemma) không? Mục tiêu điểm của từng mục (ví dụ TC5 mục tiêu 15/20) do sinh viên đặt hay cố định?
