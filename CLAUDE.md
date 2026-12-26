@@ -8,7 +8,7 @@ Web app for students at Hanoi University of Science and Technology (HUST). It as
 
 MiniHack 2026, team "Edu đưa đi". Guiding rule: "Don't build everything. Build one thing that works well."
 
-**Core feature:** pick completed activities → press "Xếp điểm" → see the best total, the criterion chosen for each activity, and which sections are full.
+**Core feature:** pick completed activities → press "Xếp điểm" → see the best total, the criterion chosen for each activity, and which groups and categories are full.
 
 Architecture document (Vietnamese): `docs/kien-truc-he-thong.md` is the source; `docs/kien-truc-he-thong.pdf` is generated from it. Update both together.
 
@@ -17,8 +17,8 @@ Architecture document (Vietnamese): `docs/kien-truc-he-thong.md` is the source; 
 Settled with the team. Do not change them without asking.
 
 1. **A criterion holds at most one activity.** If activities A and B both go to criterion 1.1, only one counts; the other is a duplicate and earns nothing. This duplicate is the main pain point the app solves.
-2. **An activity counts for at most one criterion**, chosen from its own `options` (an activity often fits 3–4 criteria).
-3. **Criteria in one section add up**, up to the section cap (e.g. 1.1 + 1.2 + 1.3 ≤ cap of section 1). Total ≤ 100.
+2. **An activity counts for at most one criterion**, chosen from its eligible `criteriaIds` (an activity often fits 3–4 criteria).
+3. **Criteria add up inside a group, groups inside a category**, each capped at its `max` (e.g. III.1.a + III.1.b ≤ max of III.1). Total ≤ 100.
 4. **Only iCTSV activities.** Students pick from the iCTSV catalog; there is no way to add a custom activity. Unknown ids are ignored and returned in `unused`.
 
 ## Status
@@ -27,15 +27,15 @@ Settled with the team. Do not change them without asking.
 |---|---|
 | Backend routes, optimizer, tests | Done |
 | Frontend page, search, before/after, suggestions | Done |
-| Activities | 408 public CTSV activities in `backend/data/activities.json`, **with no criterion options** |
-| Criteria | Placeholder values (`"isPlaceholder": true`) |
+| Activities | 408 public CTSV activities in `backend/data/activities.json`, plus the 173 semester activities missing from it (added by title). 197 have eligible criteria from `activities-2026-1.json` |
+| Criteria | Official HUST rubric 2026.1 in `backend/data/criteria-2026-1.json`: 5 categories, 13 groups, 58 criteria |
 | Firestore mapping in `db.py` | Not verified: no record has been inspected |
 | Gemini effort | Code and fallback done; never called with a real key |
 | Deploy | Config ready (`firebase.json`, `backend/Dockerfile`, static export); not deployed yet |
 
 **Open blockers (need the team, not code):**
-1. The official HUST ĐRL framework (sections, criteria, caps) to replace `criteria.json`.
-2. Criterion options per activity. iCTSV already publishes them in each activity's description (e.g. "Tiêu chí: Tham gia hoạt động, sự kiện liên quan đến NCKH, học thuật, chuyên môn (Tối đa: 3 điểm)"), but the current `activities.json` dropped the description. Re-extract them and match the criterion name to `criteria.json` in code (no AI). Until then every total is 0.
+1. Verify group V.1 max on iCTSV (6 in our data, one source says 10).
+2. Activities outside the 2026.1 mapping are `unknown`: the student picks the criterion. Live iCTSV `CriteriaLst` is used when a record has it.
 3. A Firestore record to finish the field mapping in `db.py`.
 4. The evidence deadline (hạn nộp minh chứng) for each activity, from the same iCTSV description.
 
@@ -94,8 +94,9 @@ No Docker, no Postgres, no Supabase, no Firebase emulator, no login system. (The
 
 | Data | Stored in | Written by |
 |---|---|---|
-| iCTSV activities (name, time, place, deadline, criterion options) | Firestore collection `activities`; copy in `backend/data/activities.json` for `DEMO_MODE` | Team, outside the app. The app only reads. |
-| ĐRL framework (sections, criteria, caps) | `backend/data/criteria.json` only, never Firestore | Team, by hand |
+| iCTSV activities (name, time, place, deadline) | Firestore collection `activities`; copy in `backend/data/activities.json` for `DEMO_MODE` | Team, outside the app. The app only reads. |
+| Eligible criteria per activity | Live iCTSV `CriteriaLst`, else `backend/data/activities-<semester>.json` (AId → criteria) | Team, by hand |
+| ĐRL rubric (categories, groups, criteria, points, max) | `backend/data/criteria-<semester>.json` only, never Firestore | Team, by hand |
 | Mock student | `backend/data/student.json` | Team, by hand |
 | A student's picks | Browser state only (frontend), sent with each request | Student |
 | Backend cache | Process memory (`functools.cache` in `db.py`) | Backend |
@@ -122,7 +123,7 @@ backend/
   models.py        Pydantic models
   optimizer.py     pure function: no database, no AI
   effort.py        Gemini call and suggestion ranking
-  data/            activities.json, criteria.json, student.json (mock)
+  data/            activities.json, criteria-<semester>.json, activities-<semester>.json, student.json (mock)
   tests/           test_api.py, test_optimizer.py, test_effort.py
   key.json         NEVER commit
 frontend/
@@ -150,15 +151,17 @@ Frontend:
 ## Data model
 
 ```
-Activity    { id, name, start, end, location, registerDeadline, options: Option[] }
+Activity    { id, name, start, end, location, registerDeadline, criteriaIds, eligibility: ictsv|mapping|unknown, unmappedCIds }
 Option      { criterionId, points }
-Criterion   { id, sectionId, name, cap }
-Section     { id, name, cap }
+Rubric      { semester, totalMax, categories: Category[] }
+Category    { id, name, max, groups: Group[] }
+Group       { id, name, max, criteria: Criterion[] }
+Criterion   { id, cId, name, points }       id = our code ("III.1.b"), cId = iCTSV CId
 Student     { id, name, completedActivityIds, ownAssignments, ownTotal }   mock only
 
-OptimizeRequest  { activityIds: string[] }
-Assignment       { activityId, criterionId, points }
-OptimizeResult   { total, assignments, sections: { id, name, earned, cap }[], unused: string[] }
+OptimizeRequest  { activityIds, pinned: { activityId, criterionId }[], manualCriteria: string[] }
+Assignment       { activityId (null = marked by hand), criterionId, points }
+OptimizeResult   { total, assignments, categories: { id, name, earned, max, groups: {...}[] }[], unused }
 Suggestion       { activityId, gain, effort: 1-5 | null, reason | null }
 ```
 
@@ -170,22 +173,24 @@ Hosted data may use other field names. Map them in `db.py` only. Never rename or
 |---|---|---|
 | GET | `/health` | `{ ok, source: "firestore" or "demo" }` |
 | GET | `/activities` | `Activity[]` |
-| GET | `/criteria` | `{ sections, criteria, isPlaceholder }` |
+| GET | `/criteria` | `Rubric` for the current semester (`SEMESTER`, default 2026.1) |
 | GET | `/student` | `Student` (mock) |
 | POST | `/optimize` | `OptimizeResult` |
 | POST | `/suggestions` | `Suggestion[]` |
 
 ## Optimizer rules
 
-- Each activity counts for **at most one** criterion, chosen from its own `options`.
-- Each criterion holds **at most one** activity (no stacking inside a criterion). Its points = that activity's option points, ≤ criterion `cap`.
-- Criteria in a section add up: section points ≤ section `cap`; total ≤ 100.
+- Each activity counts for **at most one** of its eligible criteria.
+- Each criterion counts **once**, for its full `points`, however many activities sit on it.
+- group = min(Σ achieved criteria, group.max); category = min(Σ groups, category.max); total = min(Σ categories, 100).
+- Pinned activities keep the student's criterion; manual criteria (GPA, certificates, awards) count without an activity.
+- Eligibility order: live iCTSV `CriteriaLst[].CId` → semester mapping on AId → `unknown` (student picks). Never guessed. CIds outside the rubric are kept as `unmappedCIds`.
 - Ties: fewer activities wins. Same input, same output.
-- Method: binary variable per (activity, option), continuous variable per criterion. Constraints: Σ per activity ≤ 1, Σ per criterion ≤ 1. Stage 1 maximizes the capped total; stage 2 keeps that total and minimizes activities used.
+- Method: binary per (activity, eligible criterion), binary per criterion achieved, continuous per group and category. Stage 1 maximizes the capped total; stage 2 keeps it and minimizes activities used.
 - Any change must keep the brute-force comparison test passing.
 - AI never calculates points and never picks a criterion.
 
-Caps live only in `criteria.json`. While `"isPlaceholder": true`, the UI shows "Dữ liệu tiêu chí mẫu".
+Points and max values live only in `criteria-<semester>.json`.
 
 ## Design
 
@@ -205,7 +210,7 @@ Caps live only in `criteria.json`. While `"isPlaceholder": true`, the UI shows "
 
 ## Next steps
 
-1. Replace `criteria.json` with the official framework and set `isPlaceholder` to `false`.
+1. Verify group V.1 max (6 vs 10) on iCTSV.
 2. Re-extract criterion options and the evidence deadline from iCTSV descriptions; add `evidenceDeadline` to `Activity` and a list of upcoming deadlines in the UI.
 3. Inspect one Firestore record and finish `db.py`.
 4. Deploy (needs the Firebase project on the Blaze plan, required by Cloud Run):
@@ -215,7 +220,7 @@ Caps live only in `criteria.json`. While `"isPlaceholder": true`, the UI shows "
    ```
 5. Nice-to-have: filter activities by criteria that still need points.
 6. Discussed, needs team approval before building (screens 3–4 of "Luồng chính"):
-   - Tell the student *why* an activity is in `unused` (duplicate of which activity, or section full).
+   - Tell the student *why* an activity is in `unused` (duplicate of which activity, or group full).
    - In `/suggestions`, list the old activities that must move to another criterion to make room (`moves`).
    - A "Dự kiến" (planned) list: optimize done + planned activities and suggest what to do next.
 
