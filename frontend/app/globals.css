@@ -1,1 +1,308 @@
 @import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  background: #dceffc;
+  font-family: var(--font-inter);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+}
+
+.winter-page {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(180deg, #cceafa 0%, #e6f4fc 48%, #fff9ec 100%);
+}
+
+.winter-page::before {
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+  inset: 0;
+  opacity: 0.6;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.95) 0 1px, transparent 1.8px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.85) 0 1.5px, transparent 2.5px);
+  background-size: 48px 58px, 93px 109px;
+  background-position: 11px 7px, 37px 29px;
+}
+
+.workflow-bar {
+  position: fixed;
+  z-index: 30;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom));
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 0%, rgba(198, 228, 247, 0.88) 45%);
+}
+
+.workflow-bar > div {
+  pointer-events: auto;
+}
+
+@layer base {
+  button,
+  input,
+  select {
+    font: inherit;
+  }
+}
+
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #7f1d1d;
+  outline-offset: 2px;
+}
+
+::selection {
+  background: #fee2e2;
+  color: #450a0a;
+}
+
+/* Pixel style: square corners, thick dark borders, hard offset shadows. */
+.font-pixel {
+  font-family: var(--font-pixel), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.px-card {
+  background: #fff;
+  border: 3px solid #1f2937;
+  box-shadow: 6px 6px 0 #1f2937, 12px 12px 0 rgba(31, 41, 55, 0.12);
+}
+
+.px-box {
+  border: 2px solid #1f2937;
+  box-shadow: 3px 3px 0 #1f2937;
+}
+
+.px-code {
+  display: inline-grid;
+  min-width: 2.6rem;
+  height: 2.6rem;
+  place-items: center;
+  padding: 0 0.4rem;
+  font-family: var(--font-pixel), ui-monospace, monospace;
+  font-size: 1.4rem;
+  background: #fff8ed;
+  border: 2px solid #1f2937;
+  box-shadow: 4px 4px 0 #d62830;
+}
+
+
+.px-tag {
+  padding: 0 0.5rem;
+  font-family: var(--font-pixel), ui-monospace, monospace;
+  font-size: 1.3rem;
+  line-height: 1.7rem;
+  border: 2px solid #1f2937;
+  box-shadow: 3px 3px 0 #1f2937;
+}
+
+.px-title {
+  text-shadow: 3px 3px 0 #0b4f2b33;
+}
+
+.px-header {
+  color: #fff;
+  background: #d62830;
+  border: 3px solid #1f2937;
+  box-shadow: 6px 6px 0 #1f2937;
+}
+
+.px-tab-on {
+  color: #b91f29;
+  background: #ffe1e1;
+  border: 2px solid #1f2937;
+  box-shadow: 3px 3px 0 #1f2937;
+}
+
+/* String of Christmas lights hanging under the header. */
+.px-lights {
+  height: 14px;
+  margin: 0 12px;
+  background:
+    linear-gradient(#1f2937, #1f2937) top / 100% 2px no-repeat,
+    linear-gradient(90deg, transparent 0 22px, #ef4444 22px 32px, transparent 32px 58px, #facc15 58px 68px, transparent 68px 94px, #22c55e 94px 104px, transparent 104px 130px, #38bdf8 130px 140px, transparent 140px 144px) 0 2px / 144px 10px repeat-x;
+}
+
+.px-bar {
+  position: relative;
+  background: #d62830;
+  border: 3px solid #1f2937;
+  box-shadow: 6px 6px 0 #1f2937;
+}
+
+.px-bar::before {
+  /* candy-cane stripe along the top edge */
+  position: absolute;
+  top: 3px;
+  right: 0;
+  left: 0;
+  height: 6px;
+  content: "";
+  background: repeating-linear-gradient(90deg, #fff 0 12px, #17864c 12px 24px, #fff 24px 36px, transparent 36px 48px);
+}
+
+.px-tree {
+  position: fixed;
+  z-index: 0;
+  bottom: 6px;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.px-check {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  appearance: none;
+  cursor: pointer;
+  background: #fff;
+  border: 2px solid #1f2937;
+  box-shadow: 2px 2px 0 #1f2937;
+}
+
+.px-check:checked {
+  /* pixel check mark on red */
+  background: #d62830 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M6 1h1v2H6zM5 3h1v1H5zM4 4h1v1H4zM1 3h1v1H1zM2 4h1v1H2zM3 5h1v1H3z'/%3E%3C/svg%3E") center / 14px 14px no-repeat;
+}
+
+.px-check:focus-visible {
+  outline: 2px solid #7f1d1d;
+  outline-offset: 2px;
+}
+
+/* Falling snow: the dot layers above drift down; each layer moves a whole number of tiles per loop, so it never jumps. */
+.winter-page::before {
+  animation: snow-small 40s linear infinite;
+}
+
+.winter-page::after {
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+  inset: 0;
+  opacity: 0.8;
+  background-image:
+    radial-gradient(circle, #fff 0 2.5px, transparent 3.5px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.9) 0 2px, transparent 3px);
+  background-size: 170px 190px, 230px 250px;
+  background-position: 20px 40px, 120px 0;
+  animation: snow-big 22s linear infinite;
+}
+
+@keyframes snow-small {
+  from { background-position: 11px 7px, 37px 29px; }
+  to { background-position: 59px 587px, -56px 1119px; }
+}
+
+@keyframes snow-big {
+  from { background-position: 20px 40px, 120px 0; }
+  to { background-position: 190px 990px, -110px 1000px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .winter-page::before,
+  .winter-page::after {
+    animation: none;
+  }
+}
+
+/* Dark mode: a night sky. Unlayered, so these beat the Tailwind utilities they override. */
+html.dark {
+  color-scheme: dark;
+  background: #0b1424;
+}
+
+html.dark body,
+html.dark footer,
+html.dark .bg-\[\#fff8ed\] {
+  color: #e5e7eb;
+  background-color: #0b1424;
+  border-color: #1f2a3d;
+}
+
+html.dark .winter-page {
+  background: linear-gradient(180deg, #0b1630 0%, #12203a 55%, #1b2130 100%);
+}
+
+html.dark .workflow-bar {
+  background: linear-gradient(180deg, transparent 0%, rgba(11, 20, 36, 0.9) 45%);
+}
+
+html.dark .px-card,
+html.dark .bg-white,
+html.dark .px-check {
+  background-color: #182235;
+}
+
+html.dark .px-card,
+html.dark .px-box,
+html.dark .px-code,
+html.dark .px-tag,
+html.dark .px-check,
+html.dark .border-gray-900,
+html.dark .border-gray-700 {
+  border-color: #94a3b8;
+}
+
+html.dark .px-card {
+  box-shadow: 6px 6px 0 #020617, 12px 12px 0 rgba(2, 6, 23, 0.35);
+}
+
+html.dark .px-box,
+html.dark .px-tag {
+  box-shadow: 3px 3px 0 #020617;
+}
+
+html.dark .px-code {
+  background: #243049;
+}
+
+html.dark .px-check:checked {
+  background-color: #d62830;
+}
+
+html.dark .px-title {
+  text-shadow: 3px 3px 0 #02061799;
+}
+
+html.dark .bg-\[\#eef6fc\] { background-color: #1e3a5f; }
+html.dark .bg-\[\#f6fde9\],
+html.dark .bg-\[\#e2f3df\] { background-color: #14321f; }
+html.dark .bg-gray-100 { background-color: #243049; }
+html.dark .bg-red-50 { background-color: #3b1219; }
+
+html.dark .text-gray-900,
+html.dark .text-gray-800 { color: #f1f5f9; }
+html.dark .text-gray-700,
+html.dark .text-gray-600 { color: #cbd5e1; }
+html.dark .text-gray-500,
+html.dark .text-gray-400 { color: #94a3b8; }
+html.dark .text-\[\#17864c\] { color: #4ade80; }
+html.dark .text-red-800,
+html.dark .text-red-900,
+html.dark .text-\[\#a91e24\],
+html.dark .text-\[\#b91f29\],
+html.dark .text-\[\#c8202b\] { color: #fca5a5; }
+
+html.dark .border-gray-500,
+html.dark .border-gray-200,
+html.dark .border-gray-100 { border-color: #334155; }
+html.dark .border-red-200,
+html.dark .border-red-800 { border-color: #7f1d1d; }
+
+html.dark ::selection {
+  background: #7f1d1d;
+  color: #fff;
+}

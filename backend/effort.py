@@ -1,4 +1,4 @@
-"""Qwen effort estimates (1-5). AI never calculates points or picks a criterion."""
+"""Gemini effort estimates (1-5). AI never calculates points or picks a criterion."""
 import json
 import os
 from concurrent.futures import ThreadPoolExecutor
@@ -9,7 +9,12 @@ import httpx
 from pydantic import BaseModel, Field, ValidationError
 
 import optimizer
-from models import Activity, Criterion, Section, Suggestion
+from models import Activity, Pin, Rubric, Suggestion
+
+# Gemini's OpenAI-compatible endpoint; free tier key from Google AI Studio.
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+# "-latest" alias so the default keeps working when Google retires a model version.
+DEFAULT_MODEL = "gemini-flash-lite-latest"
 
 PROMPT = (
     "Bạn ước lượng công sức để một sinh viên tham gia hoạt động sau, thang 1 (rất nhẹ) đến 5 (rất nặng). "
@@ -24,15 +29,15 @@ class Effort(BaseModel):
 
 @cache
 def _estimate(name: str, start: str | None, end: str | None, location: str) -> Effort | None:
-    key = os.getenv("QWEN_API_KEY")
+    key = os.getenv("GEMINI_API_KEY")
     if not key:
         return None
     try:
         r = httpx.post(
-            f"{os.getenv('QWEN_BASE_URL', '').rstrip('/')}/chat/completions",
+            GEMINI_URL,
             headers={"Authorization": f"Bearer {key}"},
             json={
-                "model": os.getenv("QWEN_MODEL"),
+                "model": os.getenv("GEMINI_MODEL") or DEFAULT_MODEL,
                 "messages": [
                     {"role": "system", "content": PROMPT},
                     {"role": "user", "content": json.dumps({"name": name, "start": start, "end": end, "location": location}, ensure_ascii=False)},
@@ -61,30 +66,34 @@ def _open(a: Activity, now: datetime) -> bool:
 def suggest(
     selected: list[str],
     activities: list[Activity],
-    criteria: list[Criterion],
-    sections: list[Section],
+    rubric: Rubric,
+    pinned: list[Pin] = (),
+    manual: list[str] = (),
     estimate=estimate,
     now: datetime | None = None,
     limit: int = 10,
 ) -> list[Suggestion]:
-    """Open activities ranked by points that still fit under the caps, per unit of effort."""
+    """Open activities ranked by points they would still add under the caps, per unit of effort."""
     now = now or datetime.now(timezone.utc)
-    base = optimizer.optimize(selected, activities, criteria, sections).total
-    chosen = set(selected)
+    pinned, manual = list(pinned), list(manual)
+    base = optimizer.optimize(selected, activities, rubric, pinned, manual).total
+    chosen = set(selected) | {p.activityId for p in pinned}
     gains = []
     for a in activities:
-        if a.id in chosen or not a.options or not _open(a, now):
+        if a.id in chosen or not a.criteriaIds or not _open(a, now):
             continue
-        gain = optimizer.optimize(selected + [a.id], activities, criteria, sections).total - base
+        r = optimizer.optimize(selected + [a.id], activities, rubric, pinned, manual)
+        gain = r.total - base
         if gain > 1e-6:
-            gains.append((round(gain, 6), a))
+            cid = next((x.criterionId for x in r.assignments if x.activityId == a.id), None)
+            gains.append((round(gain, 6), a, cid))
     gains.sort(key=lambda g: (-g[0], g[1].id))
     top = gains[:limit]
     with ThreadPoolExecutor(max_workers=5) as pool:
         efforts = list(pool.map(lambda g: estimate(g[1]), top))
     out = [
-        Suggestion(activityId=a.id, gain=g, effort=e.effort if e else None, reason=e.reason if e else None)
-        for (g, a), e in zip(top, efforts)
+        Suggestion(activityId=a.id, gain=g, criterionId=cid, effort=e.effort if e else None, reason=e.reason if e else None)
+        for (g, a, cid), e in zip(top, efforts)
     ]
     # Rated ones by gain per effort first; unrated ("Chưa đánh giá") after, by gain.
     return sorted(out, key=lambda s: (s.effort is None, -(s.gain / s.effort) if s.effort else -s.gain, s.activityId))

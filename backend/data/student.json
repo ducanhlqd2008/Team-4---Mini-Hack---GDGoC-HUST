@@ -1,6 +1,44 @@
 {
   "id": "demo",
   "name": "Sinh viên mẫu",
-  "completedActivityIds": ["16125", "16071", "16079", "16063", "16089"],
-  "ownAssignments": []
+  "completedActivityIds": [
+    "15931",
+    "15877",
+    "15958",
+    "15876",
+    "15881",
+    "15873"
+  ],
+  "ownAssignments": [
+    {
+      "activityId": "15931",
+      "criterionId": "I.1.a",
+      "points": 6.0
+    },
+    {
+      "activityId": "15877",
+      "criterionId": "I.1.b",
+      "points": 6.0
+    },
+    {
+      "activityId": "15958",
+      "criterionId": "I.1.b",
+      "points": 6.0
+    },
+    {
+      "activityId": "15876",
+      "criterionId": "III.1.a",
+      "points": 3.0
+    },
+    {
+      "activityId": "15881",
+      "criterionId": "II.1.b",
+      "points": 3.0
+    },
+    {
+      "activityId": "15873",
+      "criterionId": "III.2.b",
+      "points": 3.0
+    }
+  ]
 }
