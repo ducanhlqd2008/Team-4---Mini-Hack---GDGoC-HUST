@@ -1,1 +1,65 @@
 @import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  background: #dceffc;
+  font-family: var(--font-inter);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+}
+
+.winter-page {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(180deg, #cceafa 0%, #e6f4fc 48%, #fff9ec 100%);
+}
+
+.winter-page::before {
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+  inset: 0;
+  opacity: 0.6;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.95) 0 1px, transparent 1.8px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.85) 0 1.5px, transparent 2.5px);
+  background-size: 48px 58px, 93px 109px;
+  background-position: 11px 7px, 37px 29px;
+}
+
+.workflow-bar {
+  position: fixed;
+  z-index: 30;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom));
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 0%, rgba(198, 228, 247, 0.88) 45%);
+}
+
+.workflow-bar > div {
+  pointer-events: auto;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #7f1d1d;
+  outline-offset: 2px;
+}
+
+::selection {
+  background: #fee2e2;
+  color: #450a0a;
+}
