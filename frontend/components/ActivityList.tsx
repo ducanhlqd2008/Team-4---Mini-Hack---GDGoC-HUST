@@ -2,16 +2,21 @@
 
 import { useDeferredValue, useMemo, useState } from "react";
 import { fold } from "@/lib/search";
-import type { Activity } from "@/lib/types";
+import type { Activity, Criterion } from "@/lib/types";
 
 type Props = {
   activities: Activity[];
   selected: Set<string>;
   onToggle: (id: string) => void;
   onClear: () => void;
+  criteria: Criterion[];
+  pins: Record<string, string>;
+  onPin: (activityId: string, criterionId: string) => void;
 };
 
-export default function ActivityList({ activities, selected, onToggle, onClear }: Props) {
+const label = (c: Criterion) => `${c.id} · ${c.name.length > 60 ? `${c.name.slice(0, 60)}…` : c.name} (${c.points}đ)`;
+
+export default function ActivityList({ activities, selected, onToggle, onClear, criteria, pins, onPin }: Props) {
   const [query, setQuery] = useState("");
   const deferred = useDeferredValue(query);
   const indexed = useMemo(() => activities.map((a) => [a, fold(`${a.name} ${a.location}`)] as const), [activities]);
@@ -52,6 +57,25 @@ export default function ActivityList({ activities, selected, onToggle, onClear }
                   </span>
                 </span>
               </label>
+              {selected.has(a.id) && (
+                <div className="mb-2 ml-7 space-y-1 text-sm">
+                  {a.eligibility === "unknown" && <p className="text-red-800">Chưa rõ tiêu chí: chọn tiêu chí để tính điểm.</p>}
+                  <select
+                    value={pins[a.id] ?? ""}
+                    onChange={(e) => onPin(a.id, e.target.value)}
+                    aria-label={`Tiêu chí cho ${a.name}`}
+                    className="w-full border px-2 py-1"
+                  >
+                    <option value="">{a.eligibility === "unknown" ? "Chọn tiêu chí" : "Tự động (xếp tối ưu)"}</option>
+                    {(a.eligibility === "unknown" ? criteria : criteria.filter((c) => a.criteriaIds.includes(c.id))).map((c) => (
+                      <option key={c.id} value={c.id}>{label(c)}</option>
+                    ))}
+                  </select>
+                  {a.unmappedCIds.length > 0 && (
+                    <p className="text-gray-600">Mã tiêu chí ngoài khung điểm: {a.unmappedCIds.join(", ")}</p>
+                  )}
+                </div>
+              )}
             </li>
           ))}
         </ul>

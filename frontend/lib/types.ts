@@ -1,5 +1,5 @@
 // Mirrors backend/models.py
-export type Option = { criterionId: string; points: number };
+export type Eligibility = "ictsv" | "mapping" | "unknown";
 export type Activity = {
   id: string;
   name: string;
@@ -7,18 +7,23 @@ export type Activity = {
   end: string | null;
   location: string;
   registerDeadline: string | null;
-  options: Option[];
+  criteriaIds: string[];
+  eligibility: Eligibility;
+  unmappedCIds: number[]; // iCTSV CIds outside this rubric (another rubric or penalties)
 };
-export type Section = { id: string; name: string; cap: number };
-export type Criterion = { id: string; sectionId: string; name: string; cap: number };
-export type CriteriaResponse = { sections: Section[]; criteria: Criterion[]; isPlaceholder: boolean };
-export type OptimizeRequest = { activityIds: string[] };
-export type Assignment = { activityId: string; criterionId: string; points: number };
-export type SectionResult = { id: string; name: string; earned: number; cap: number };
+export type Criterion = { id: string; cId: number; name: string; points: number };
+export type Group = { id: string; name: string; max: number; criteria: Criterion[] };
+export type Category = { id: string; name: string; max: number; groups: Group[] };
+export type Rubric = { semester: string; totalMax: number; categories: Category[] };
+export type Pin = { activityId: string; criterionId: string };
+export type OptimizeRequest = { activityIds: string[]; pinned: Pin[]; manualCriteria: string[] };
+export type Assignment = { activityId: string | null; criterionId: string; points: number }; // null: marked by hand
+export type GroupResult = { id: string; name: string; earned: number; max: number };
+export type CategoryResult = GroupResult & { groups: GroupResult[] };
 export type OptimizeResult = {
   total: number;
   assignments: Assignment[];
-  sections: SectionResult[];
+  categories: CategoryResult[];
   unused: string[];
 };
 export type Student = {

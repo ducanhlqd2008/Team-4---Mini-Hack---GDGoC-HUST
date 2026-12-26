@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import { getSuggestions } from "@/lib/api";
-import type { Activity, Suggestion } from "@/lib/types";
+import type { Activity, OptimizeRequest, Suggestion } from "@/lib/types";
 
-type Props = { selected: string[]; activities: Activity[] };
+type Props = { request: OptimizeRequest; activities: Activity[] };
 
-export default function Suggestions({ selected, activities }: Props) {
+export default function Suggestions({ request, activities }: Props) {
   const [items, setItems] = useState<Suggestion[] | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
@@ -16,7 +16,7 @@ export default function Suggestions({ selected, activities }: Props) {
     setBusy(true);
     setError(false);
     try {
-      setItems(await getSuggestions(selected));
+      setItems(await getSuggestions(request));
     } catch {
       setError(true);
     } finally {
