@@ -57,3 +57,11 @@ class OptimizeResult(BaseModel):
     assignments: list[Assignment]
     sections: list[SectionResult]
     unused: list[str]
+
+
+class Student(BaseModel):
+    id: str
+    name: str
+    completedActivityIds: list[str]
+    ownAssignments: list[Assignment] = []
+    ownTotal: float = 0

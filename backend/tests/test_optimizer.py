@@ -76,3 +76,11 @@ def test_matches_brute_force():
         r = run(acts)
         assert r.total == brute(acts), acts
         assert abs(sum(a.points for a in r.assignments) - r.total) < 1e-6
+
+
+def test_evaluate_own_assignment_respects_caps():
+    from models import Assignment
+    from optimizer import evaluate
+
+    own = [Assignment(activityId="A", criterionId="C1", points=8), Assignment(activityId="B", criterionId="C1", points=8)]
+    assert evaluate(own, CRITERIA, SECTIONS) == 10

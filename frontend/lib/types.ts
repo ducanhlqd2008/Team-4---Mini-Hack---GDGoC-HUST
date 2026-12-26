@@ -21,3 +21,10 @@ export type OptimizeResult = {
   sections: SectionResult[];
   unused: string[];
 };
+export type Student = {
+  id: string;
+  name: string;
+  completedActivityIds: string[];
+  ownAssignments: Assignment[];
+  ownTotal: number;
+};

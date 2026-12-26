@@ -3,7 +3,7 @@ import os
 from functools import cache
 from pathlib import Path
 
-from models import Activity, CriteriaResponse
+from models import Activity, CriteriaResponse, Student
 
 DATA = Path(__file__).parent / "data"
 
@@ -40,3 +40,8 @@ def get_activities() -> tuple[Activity, ...]:
 @cache
 def get_criteria() -> CriteriaResponse:
     return CriteriaResponse(**_load("criteria.json"))
+
+
+# Mock student only: never real student data.
+def get_student() -> Student:
+    return Student(**_load("student.json"))

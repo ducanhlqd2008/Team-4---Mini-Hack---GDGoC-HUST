@@ -16,3 +16,8 @@ def test_routes_in_demo_mode():
     assert len(crit["sections"]) == 5 and len(crit["criteria"]) == 10
     res = client.post("/optimize", json={"activityIds": ["16125", "x"]}).json()
     assert res["total"] == 0 and "x" in res["unused"]
+
+
+def test_student_is_mock():
+    s = client.get("/student").json()
+    assert s["id"] == "demo" and s["ownTotal"] == 0

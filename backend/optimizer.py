@@ -93,3 +93,9 @@ def optimize(
         sections=[SectionResult(id=s.id, name=s.name, earned=round(earned[s.id], 6), cap=s.cap) for s in sections],
         unused=[i for i in activity_ids if i not in used],
     )
+
+
+def evaluate(assignments: list[Assignment], criteria: list[Criterion], sections: list[Section]) -> float:
+    """Total of a student's own assignment under the same caps."""
+    known = {c.id for c in criteria}
+    return score([(a.activityId, a.criterionId, a.points) for a in assignments if a.criterionId in known], criteria, sections)[0]

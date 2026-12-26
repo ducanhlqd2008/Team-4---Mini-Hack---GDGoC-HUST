@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 import db
 import optimizer
-from models import Activity, CriteriaResponse, OptimizeRequest, OptimizeResult
+from models import Activity, CriteriaResponse, OptimizeRequest, OptimizeResult, Student
 
 app = FastAPI()
 app.add_middleware(
@@ -29,6 +29,13 @@ def activities():
 @app.get("/criteria", response_model=CriteriaResponse)
 def criteria():
     return db.get_criteria()
+
+
+@app.get("/student", response_model=Student)
+def student():
+    s, c = db.get_student(), db.get_criteria()
+    s.ownTotal = optimizer.evaluate(s.ownAssignments, c.criteria, c.sections)
+    return s
 
 
 @app.post("/optimize", response_model=OptimizeResult)
