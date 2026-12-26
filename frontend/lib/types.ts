@@ -28,3 +28,4 @@ export type Student = {
   ownAssignments: Assignment[];
   ownTotal: number;
 };
+export type Suggestion = { activityId: string; gain: number; effort: number | null; reason: string | null };

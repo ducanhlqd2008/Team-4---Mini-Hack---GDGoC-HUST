@@ -1,4 +1,4 @@
-import type { Activity, CriteriaResponse, OptimizeResult, Student } from "./types";
+import type { Activity, CriteriaResponse, OptimizeResult, Student, Suggestion } from "./types";
 
 const BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
@@ -16,3 +16,5 @@ export const getCriteria = () => request<CriteriaResponse>("/criteria");
 export const optimize = (activityIds: string[]) =>
   request<OptimizeResult>("/optimize", { method: "POST", body: JSON.stringify({ activityIds }) });
 export const getStudent = () => request<Student>("/student");
+export const getSuggestions = (activityIds: string[]) =>
+  request<Suggestion[]>("/suggestions", { method: "POST", body: JSON.stringify({ activityIds }) });

@@ -4,8 +4,9 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 import db
+import effort
 import optimizer
-from models import Activity, CriteriaResponse, OptimizeRequest, OptimizeResult, Student
+from models import Activity, CriteriaResponse, OptimizeRequest, OptimizeResult, Student, Suggestion
 
 app = FastAPI()
 app.add_middleware(
@@ -42,3 +43,9 @@ def student():
 def optimize(req: OptimizeRequest):
     c = db.get_criteria()
     return optimizer.optimize(req.activityIds, list(db.get_activities()), c.criteria, c.sections)
+
+
+@app.post("/suggestions", response_model=list[Suggestion])
+def suggestions(req: OptimizeRequest):
+    c = db.get_criteria()
+    return effort.suggest(req.activityIds, list(db.get_activities()), c.criteria, c.sections)

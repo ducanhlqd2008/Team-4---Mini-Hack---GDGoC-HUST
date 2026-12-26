@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import ActivityList from "@/components/ActivityList";
 import ResultPanel from "@/components/ResultPanel";
+import Suggestions from "@/components/Suggestions";
 import { getActivities, getCriteria, getStudent, optimize } from "@/lib/api";
 import type { Activity, Criterion, OptimizeResult, Student } from "@/lib/types";
 
@@ -54,6 +55,7 @@ export default function Home() {
       {isPlaceholder && <p className="text-sm">Dữ liệu tiêu chí mẫu</p>}
       {error && <p role="alert" className="text-red-800">{error}</p>}
       {result && activities && <ResultPanel result={result} activities={activities} criteria={criteria} before={student?.ownTotal ?? null} />}
+      {result && activities && <Suggestions selected={[...selected]} activities={activities} />}
       <button
         onClick={run}
         disabled={busy || selected.size === 0}

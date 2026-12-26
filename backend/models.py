@@ -65,3 +65,10 @@ class Student(BaseModel):
     completedActivityIds: list[str]
     ownAssignments: list[Assignment] = []
     ownTotal: float = 0
+
+
+class Suggestion(BaseModel):
+    activityId: str
+    gain: float
+    effort: int | None = None
+    reason: str | None = None
