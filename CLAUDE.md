@@ -98,7 +98,8 @@ No Docker, no Postgres, no Supabase, no Firebase emulator, no login system. (The
 | iCTSV activities (name, time, place, deadline) | Firestore collection `activities`; copy in `backend/data/activities.json` for `DEMO_MODE` | Team, outside the app. The app only reads. |
 | Eligible criteria per activity | Live iCTSV `CriteriaLst`, else `backend/data/activities-<semester>.json` (AId → criteria) | Team, by hand |
 | ĐRL rubric (categories, groups, criteria, points, max) | `backend/data/criteria-<semester>.json` only, never Firestore | Team, by hand |
-| Mock student | `backend/data/student.json` | Team, by hand |
+| Mock student | `backend/data/student.json` (own placement puts two activities on I.1.b: 21 → 31 after optimizing) | Team, by hand |
+| Demo activity list | `backend/data/demo.json` (10 ids) | Team, by hand |
 | A student's picks | Browser state only (frontend), sent with each request | Student |
 | Backend cache | Process memory (`functools.cache` in `db.py`) | Backend |
 
@@ -141,7 +142,8 @@ firebase.json      Hosting config and /api rewrite to Cloud Run
 
 Backend:
 - `FIREBASE_KEY`: service account JSON as a string. If unset, `backend/key.json` is read; if that is missing too (Cloud Run), the service's own service account is used.
-- `DEMO_MODE`: `true` reads `backend/data/*.json` and never contacts Firestore.
+- `DEMO_MODE`: `true` reads `backend/data/*.json` and never contacts Firestore. It shows only the 10 activities in `data/demo.json` (one page; the mock student did 6, 4 are open for suggestions).
+- `DEMO_FULL_CATALOG`: `true` shows the whole catalog in demo mode.
 - `GEMINI_API_KEY`: optional, free from https://aistudio.google.com/apikey. Without it effort shows "Chưa đánh giá".
 - `GEMINI_MODEL`: optional, defaults to `gemini-flash-lite-latest`.
 - `CORS_ORIGINS`: comma-separated; defaults to `*`.
@@ -154,7 +156,7 @@ Frontend:
 ```
 Activity    { id, name, start, end, location, registerDeadline, criteriaIds, eligibility: ictsv|mapping|unknown, unmappedCIds }
 Option      { criterionId, points }
-Rubric      { semester, totalMax, categories: Category[], exclusive: string[][], grades: { min, name }[] }   exclusive = alternative levels, at most one counts
+Rubric      { semester, totalMax, categories: Category[], exclusive: string[][], grades: { min, name }[], manual: string[] }   exclusive = alternative levels, at most one counts; manual = criteria with no iCTSV activity, ticked by the student
 Category    { id, name, max, groups: Group[] }
 Group       { id, name, max, criteria: Criterion[] }
 Criterion   { id, cId, name, points }       id = our code ("III.1.b"), cId = iCTSV CId

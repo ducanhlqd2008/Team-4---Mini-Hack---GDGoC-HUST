@@ -107,6 +107,10 @@ def get_activities() -> tuple[Activity, ...]:
         for aid, (title, ids) in mapping.items()
         if aid not in seen
     ]
+    if demo_mode() and os.getenv("DEMO_FULL_CATALOG", "").lower() != "true":
+        # The demo shows a short, hand-picked list (data/demo.json) so it fits one page.
+        keep = set(_load("demo.json")["activityIds"])
+        out = [a for a in out if a.id in keep]
     # Activities with known criteria first; stable sort keeps the catalog order (newest first) inside each part.
     return tuple(sorted(out, key=lambda a: a.eligibility == "unknown"))
 

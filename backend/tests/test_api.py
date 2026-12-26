@@ -39,4 +39,14 @@ def test_api_prefix_from_firebase_hosting():
 
 def test_student_is_mock():
     s = client.get("/student").json()
-    assert s["id"] == "demo" and s["ownTotal"] == 0
+    assert s["id"] == "demo"
+    # The mock student's own placement puts two activities on I.1.b; the optimizer does better.
+    best = client.post("/optimize", json={"activityIds": s["completedActivityIds"]}).json()["total"]
+    assert 0 < s["ownTotal"] < best
+
+
+def test_demo_catalog_fits_one_page():
+    acts = client.get("/activities").json()
+    assert len(acts) == 10 and all(a["criteriaIds"] for a in acts)
+    assert set(client.get("/student").json()["completedActivityIds"]) <= {a["id"] for a in acts}
+    assert len(client.get("/criteria").json()["manual"]) == 14

@@ -51,12 +51,14 @@ class Rubric(BaseModel):
     # Alternative levels of one task (e.g. "xuất sắc" / "tốt" / "hoàn thành"): at most one per set counts.
     exclusive: list[list[str]] = []
     grades: list[Grade] = []  # xếp loại rèn luyện, any order; empty = no grade shown
+    # Criteria no iCTSV activity maps to (GPA, certificates, awards): the student ticks them. Empty = all.
+    manual: list[str] = []
 
     @model_validator(mode="after")
     def _known_exclusive(self):
         known = {c.id for _, _, c in self.walk()}
-        if bad := {cid for s in self.exclusive for cid in s} - known:
-            raise ValueError(f"exclusive names unknown criteria {sorted(bad)}")
+        if bad := ({cid for s in self.exclusive for cid in s} | set(self.manual)) - known:
+            raise ValueError(f"exclusive or manual names unknown criteria {sorted(bad)}")
         return self
 
     def walk(self) -> Iterator[tuple[Category, Group, Criterion]]:

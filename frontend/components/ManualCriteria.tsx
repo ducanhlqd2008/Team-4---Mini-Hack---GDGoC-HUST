@@ -6,7 +6,13 @@ type Props = { rubric: Rubric; marked: Set<string>; onToggle: (criterionId: stri
 // Alternative levels of one task (rubric.exclusive) count once; ticking one unticks the others (see toggleManual).
 export default function ManualCriteria({ rubric, marked, onToggle, category }: Props) {
   const exclusive = new Set((rubric.exclusive ?? []).flat());
-  const cats = rubric.categories.filter((c) => !category || c.id === category);
+  // Only criteria with no iCTSV activity (rubric.manual); all of them if the rubric does not say.
+  const manual = new Set(rubric.manual?.length ? rubric.manual : rubric.categories.flatMap((c) => c.groups.flatMap((g) => g.criteria.map((x) => x.id))));
+  const cats = rubric.categories
+    .filter((c) => !category || c.id === category)
+    .map((c) => ({ ...c, groups: c.groups.map((g) => ({ ...g, criteria: g.criteria.filter((x) => manual.has(x.id)) })).filter((g) => g.criteria.length > 0) }))
+    .filter((c) => c.groups.length > 0);
+  if (cats.length === 0) return null;
   return (
     <details className="rounded-lg border-2 border-gray-900 bg-white/95 p-4 shadow-[5px_5px_0_#1f2937] sm:p-5">
       <summary className="cursor-pointer text-lg font-semibold">
