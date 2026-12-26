@@ -32,8 +32,27 @@ def test_no_activity_used_twice():
 
 
 def test_criterion_cap():
-    r = run([act("A", ("C1", 8)), act("B", ("C1", 8))])
+    r = run([act("A", ("C1", 12))])
     assert r.total == 10
+
+
+def test_one_activity_per_criterion():
+    # A and B both fit only C1: only one of them counts, the other is a duplicate.
+    r = run([act("A", ("C1", 8)), act("B", ("C1", 8))])
+    assert r.total == 8 and len(r.assignments) == 1
+    assert len(r.unused) == 1
+
+
+def test_activity_moves_to_free_criterion():
+    # A fits C1 or C2, B fits only C1: B takes C1, A moves to C2, nothing is wasted.
+    r = run([act("A", ("C1", 5), ("C2", 5)), act("B", ("C1", 5))])
+    assert r.total == 10
+    assert {(a.activityId, a.criterionId) for a in r.assignments} == {("A", "C2"), ("B", "C1")}
+
+
+def test_criteria_in_one_section_add_up_to_section_cap():
+    r = run([act("A", ("C1", 10)), act("B", ("C2", 8))])
+    assert r.total == 18
 
 
 def test_section_cap():
@@ -82,5 +101,8 @@ def test_evaluate_own_assignment_respects_caps():
     from models import Assignment
     from optimizer import evaluate
 
+    # Two activities on the same criterion: only one counts.
     own = [Assignment(activityId="A", criterionId="C1", points=8), Assignment(activityId="B", criterionId="C1", points=8)]
+    assert evaluate(own, CRITERIA, SECTIONS) == 8
+    own = [Assignment(activityId="A", criterionId="C1", points=12)]
     assert evaluate(own, CRITERIA, SECTIONS) == 10

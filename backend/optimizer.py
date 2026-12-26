@@ -11,11 +11,14 @@ EPS = 1e-6
 def score(choices: list[tuple[str, str, float]], criteria: list[Criterion], sections: list[Section]):
     """Capped totals for (activityId, criterionId, points) choices.
 
+    A criterion holds at most one activity: when several choices share a criterion only the
+    best one counts (the others are duplicates). Criteria in a section add up to the section cap.
+
     Returns (total, per-criterion capped points, per-section earned)."""
     crit = {c.id: c for c in criteria}
     raw: dict[str, float] = {}
     for _, cid, pts in choices:
-        raw[cid] = raw.get(cid, 0) + pts
+        raw[cid] = max(raw.get(cid, 0), pts)
     capped = {cid: min(v, crit[cid].cap) for cid, v in raw.items()}
     earned = {s.id: 0.0 for s in sections}
     for cid, v in capped.items():
@@ -50,7 +53,9 @@ def optimize(
 
         for aid in ids:  # each activity counts for at most one criterion
             row({i: 1 for i, (a, _) in enumerate(pairs) if a == aid}, 0, 1)
-        for j, cid in enumerate(cids):  # y_c <= sum of chosen points for c
+        for cid in cids:  # each criterion holds at most one activity
+            row({i: 1 for i, (_, o) in enumerate(pairs) if o.criterionId == cid}, 0, 1)
+        for j, cid in enumerate(cids):  # y_c <= points of the one activity chosen for c
             coefs = {i: -o.points for i, (_, o) in enumerate(pairs) if o.criterionId == cid}
             coefs[n_x + j] = 1
             row(coefs, -np.inf, 0)
@@ -73,7 +78,8 @@ def optimize(
 
     total, capped, earned = score(chosen, criteria, sections)
 
-    # Split each criterion's counted points across its activities so assignments sum to the total.
+    # Give each chosen activity its criterion's counted points, trimmed by section and total caps,
+    # so assignments sum to the total.
     left = dict(capped)
     sec_left = dict(earned)
     total_left = total

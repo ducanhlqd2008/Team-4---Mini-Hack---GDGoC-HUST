@@ -40,12 +40,12 @@ def test_timeout_means_not_rated(monkeypatch):
     assert effort.estimate(act("B", 1)) is None
 
 
-def test_rank_counts_only_points_under_caps():
+def test_gain_counts_one_activity_per_criterion():
     acts = [act("have", 8), act("big", 10), act("small", 2), act("closed", 10, "2026-01-01T00:00:00+07:00")]
     efforts = {"big": effort.Effort(effort=5, reason=""), "small": effort.Effort(effort=1, reason="")}
     out = effort.suggest(["have"], acts, CRITERIA, SECTIONS, estimate=lambda a: efforts.get(a.id), now=NOW)
-    # Criterion cap 10, already 8: both add only 2 points; the lighter one wins.
-    assert [(s.activityId, s.gain) for s in out] == [("small", 2), ("big", 2)]
+    # C1 already holds "have" (8). "big" replaces it: +2. "small" is a duplicate: +0, not suggested.
+    assert [(s.activityId, s.gain) for s in out] == [("big", 2)]
 
 
 def test_unrated_ranked_after_rated():
