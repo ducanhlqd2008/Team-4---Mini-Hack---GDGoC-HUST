@@ -58,7 +58,7 @@ export default function Home() {
       {activities === null && !error ? (
         <p>Đang tải...</p>
       ) : (
-        activities && <ActivityList activities={activities} selected={selected} onToggle={toggle} />
+        activities && <ActivityList activities={activities} selected={selected} onToggle={toggle} onClear={() => setSelected(new Set())} />
       )}
     </main>
   );
