@@ -34,7 +34,7 @@ Settled with the team. Do not change them without asking.
 | Deploy | Config ready (`firebase.json`, `backend/Dockerfile`, static export); not deployed yet |
 
 **Open blockers (need the team, not code):**
-1. Verify group V.1 max on iCTSV (6 in our data, one source says 10).
+1. Verify group V.1 max on iCTSV (6 in our data and in the team checklist sheet, one source says 10). Confirm the exclusive sets, and whether a student who is cán bộ in two places may count two V.1 levels.
 2. Activities outside the 2026.1 mapping are `unknown`: the student picks the criterion. Live iCTSV `CriteriaLst` is used when a record has it.
 3. A Firestore record to finish the field mapping in `db.py`.
 4. The evidence deadline (hạn nộp minh chứng) for each activity, from the same iCTSV description.
@@ -153,7 +153,7 @@ Frontend:
 ```
 Activity    { id, name, start, end, location, registerDeadline, criteriaIds, eligibility: ictsv|mapping|unknown, unmappedCIds }
 Option      { criterionId, points }
-Rubric      { semester, totalMax, categories: Category[] }
+Rubric      { semester, totalMax, categories: Category[], exclusive: string[][] }   exclusive = alternative levels, at most one counts
 Category    { id, name, max, groups: Group[] }
 Group       { id, name, max, criteria: Criterion[] }
 Criterion   { id, cId, name, points }       id = our code ("III.1.b"), cId = iCTSV CId
@@ -182,6 +182,7 @@ Hosted data may use other field names. Map them in `db.py` only. Never rename or
 
 - Each activity counts for **at most one** of its eligible criteria.
 - Each criterion counts **once**, for its full `points`, however many activities sit on it.
+- **Alternative levels of one task count once** (the best one): each set in the rubric's `exclusive` (2026.1: V.1.a/b/c, V.2.b/c, V.3.g/h). A level ticked by hand may be replaced by a better level backed by an activity.
 - group = min(Σ achieved criteria, group.max); category = min(Σ groups, category.max); total = min(Σ categories, 100).
 - Pinned activities keep the student's criterion; manual criteria (GPA, certificates, awards) count without an activity.
 - Eligibility order: live iCTSV `CriteriaLst[].CId` → semester mapping on AId → `unknown` (student picks). Never guessed. CIds outside the rubric are kept as `unmappedCIds`.

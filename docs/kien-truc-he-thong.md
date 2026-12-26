@@ -138,28 +138,26 @@ Một trang duy nhất, ưu tiên thiết bị di động, tổng điểm là th
 
 ### 7.1. Các ràng buộc nghiệp vụ
 
-1. Mỗi hoạt động được tính cho tối đa **một** tiêu chí, chọn trong danh sách tiêu chí của chính hoạt động đó.
-2. Mỗi tiêu chí nhận tối đa **một** hoạt động. Hai hoạt động cùng vào một tiêu chí thì chỉ một được tính; hoạt động còn lại bị trùng.
-3. Điểm của tiêu chí bằng điểm của hoạt động được xếp vào, không vượt quá mức tối đa của tiêu chí.
-4. Các tiêu chí trong một mục được cộng dồn, nhưng không vượt quá mức tối đa của mục (ví dụ 1.1 + 1.2 + 1.3 ≤ trần mục 1).
-5. Tổng điểm không vượt quá 100.
+Khung ĐRL có ba tầng: **mục** (I–V) → **nhóm** (ví dụ III.1) → **tiêu chí** (ví dụ III.1.b, có số điểm cố định).
+
+1. Mỗi hoạt động được tính cho tối đa **một** tiêu chí, chọn trong các tiêu chí iCTSV công bố cho hoạt động đó.
+2. Mỗi tiêu chí chỉ được tính **một lần**, đủ số điểm của nó. Hai hoạt động cùng vào một tiêu chí thì hoạt động thứ hai bị trùng, không được thêm điểm.
+3. **Mức thay thế của cùng một nhiệm vụ** chỉ tính một mức, mức cao nhất: V.1.a/b/c (cán bộ hoàn thành xuất sắc/tốt/hoàn thành), V.2.b/c (hỗ trợ hoạt động hoàn thành tốt/hoàn thành), V.3.g/h (kỳ trước xuất sắc/giỏi). Các bộ này khai báo ở trường `exclusive` trong `criteria-<kỳ>.json`.
+4. Điểm nhóm = min(tổng tiêu chí đạt, trần nhóm); điểm mục = min(tổng các nhóm, trần mục); tổng = min(tổng các mục, 100).
+5. Hoạt động được sinh viên ghim vào một tiêu chí thì giữ nguyên; tiêu chí không cần hoạt động (GPA, chứng chỉ, khen thưởng) do sinh viên tự đánh dấu.
 6. Khi nhiều phương án cùng tổng điểm, chọn phương án dùng ít hoạt động hơn; cùng đầu vào luôn cho cùng kết quả.
 
-Ví dụ: hoạt động A có thể vào tiêu chí 1.1 hoặc 1.2, hoạt động B chỉ vào được 1.1. Nếu xếp cả hai vào 1.1 thì B bị trùng. Bộ tối ưu xếp B vào 1.1 và chuyển A sang 1.2, nên cả hai đều được tính.
+Ví dụ: hoạt động A vào được III.1.a hoặc III.1.b, hoạt động B chỉ vào được III.1.a. Bộ tối ưu xếp B vào III.1.a và chuyển A sang III.1.b, nên cả hai đều được tính.
 
 ### 7.2. Mô hình quy hoạch tuyến tính nguyên hỗn hợp (MILP)
 
-Với mỗi cặp (hoạt động *a*, lựa chọn *o*), hệ thống tạo một biến nhị phân x<sub>a,o</sub> ∈ {0, 1}, bằng 1 nếu hoạt động *a* được tính vào tiêu chí của lựa chọn *o*. Với mỗi tiêu chí *c*, một biến liên tục y<sub>c</sub> là số điểm thực tế được ghi nhận. Mô hình gồm:
+- Biến nhị phân x<sub>a,c</sub> = 1 nếu hoạt động *a* được tính vào tiêu chí *c*; biến nhị phân z<sub>c</sub> = 1 nếu tiêu chí *c* đạt; biến liên tục cho điểm từng nhóm và từng mục.
+- Σ<sub>c</sub> x<sub>a,c</sub> ≤ 1 với mọi hoạt động *a*;
+- z<sub>c</sub> ≤ Σ<sub>a</sub> x<sub>a,c</sub> (tiêu chí chỉ đạt khi có hoạt động, trừ tiêu chí tự đánh dấu);
+- Σ<sub>c ∈ bộ</sub> z<sub>c</sub> ≤ 1 với mỗi bộ mức thay thế;
+- điểm nhóm ≤ Σ điểm<sub>c</sub>·z<sub>c</sub> và ≤ trần nhóm; điểm mục ≤ Σ điểm nhóm và ≤ trần mục; Σ điểm mục ≤ 100.
 
-- Σ<sub>o</sub> x<sub>a,o</sub> ≤ 1 với mọi hoạt động *a* (một hoạt động, một tiêu chí);
-- Σ<sub>a</sub> x<sub>a,o</sub> ≤ 1 trên các lựa chọn thuộc tiêu chí *c*, với mọi tiêu chí *c* (một tiêu chí, một hoạt động);
-- 0 ≤ y<sub>c</sub> ≤ cap<sub>c</sub> và y<sub>c</sub> ≤ Σ điểm<sub>a,o</sub>·x<sub>a,o</sub> trên các lựa chọn thuộc tiêu chí *c*;
-- Σ<sub>c ∈ s</sub> y<sub>c</sub> ≤ cap<sub>s</sub> với mọi mục *s*;
-- Σ<sub>c</sub> y<sub>c</sub> ≤ 100.
-
-Bài toán được giải theo hai giai đoạn. **Giai đoạn 1** cực đại hoá Σ y<sub>c</sub> để tìm tổng điểm lớn nhất T. **Giai đoạn 2** giữ tổng điểm không nhỏ hơn T và cực tiểu hoá số hoạt động được dùng, nên tiêu chí phụ không bao giờ làm giảm tổng điểm. Danh sách mã hoạt động được sắp xếp trước khi lập mô hình để kết quả không phụ thuộc thứ tự đầu vào.
-
-Sau khi giải, mỗi hoạt động được chọn nhận điểm của tiêu chí của nó, cắt bớt theo trần mục và trần 100, để tổng các dòng phân bổ đúng bằng tổng điểm hiển thị.
+**Giai đoạn 1** cực đại hoá tổng điểm T. **Giai đoạn 2** giữ tổng điểm ≥ T và cực tiểu hoá số hoạt động được dùng. Mã hoạt động được sắp xếp trước khi lập mô hình để kết quả không phụ thuộc thứ tự đầu vào.
 
 ### 7.3. Kiểm chứng
 
