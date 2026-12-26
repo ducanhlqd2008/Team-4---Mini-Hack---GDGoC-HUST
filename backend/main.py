@@ -9,6 +9,16 @@ import optimizer
 from models import Activity, CriteriaResponse, OptimizeRequest, OptimizeResult, Student, Suggestion
 
 app = FastAPI()
+
+
+# Firebase Hosting forwards /api/** to Cloud Run with the prefix kept; strip it so routes stay at the root.
+@app.middleware("http")
+async def strip_api_prefix(request, call_next):
+    path = request.scope["path"]
+    if path == "/api" or path.startswith("/api/"):
+        request.scope["path"] = path[4:] or "/"
+    return await call_next(request)
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=os.getenv("CORS_ORIGINS", "*").split(","),

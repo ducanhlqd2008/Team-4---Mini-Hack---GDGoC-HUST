@@ -18,6 +18,12 @@ def test_routes_in_demo_mode():
     assert res["total"] == 0 and "x" in res["unused"]
 
 
+def test_api_prefix_from_firebase_hosting():
+    assert client.get("/api/health").json() == {"ok": True, "source": "demo"}
+    res = client.post("/api/optimize", json={"activityIds": ["x"]})
+    assert res.status_code == 200 and res.json()["unused"] == ["x"]
+
+
 def test_student_is_mock():
     s = client.get("/student").json()
     assert s["id"] == "demo" and s["ownTotal"] == 0

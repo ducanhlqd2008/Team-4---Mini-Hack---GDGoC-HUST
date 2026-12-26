@@ -22,7 +22,13 @@ def _firestore():
     from firebase_admin import credentials, firestore
 
     raw = os.getenv("FIREBASE_KEY")
-    cred = credentials.Certificate(json.loads(raw) if raw else str(Path(__file__).parent / "key.json"))
+    key = Path(__file__).parent / "key.json"
+    if raw:
+        cred = credentials.Certificate(json.loads(raw))
+    elif key.exists():
+        cred = credentials.Certificate(str(key))
+    else:
+        cred = credentials.ApplicationDefault()  # Cloud Run: the service account, no key file
     return firestore.client(firebase_admin.initialize_app(cred))
 
 
