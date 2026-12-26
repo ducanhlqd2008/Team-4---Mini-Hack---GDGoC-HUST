@@ -1,4 +1,4 @@
-"""Qwen effort estimates (1-5). AI never calculates points or picks a criterion."""
+"""Gemini effort estimates (1-5). AI never calculates points or picks a criterion."""
 import json
 import os
 from concurrent.futures import ThreadPoolExecutor
@@ -10,6 +10,11 @@ from pydantic import BaseModel, Field, ValidationError
 
 import optimizer
 from models import Activity, Criterion, Section, Suggestion
+
+# Gemini's OpenAI-compatible endpoint; free tier key from Google AI Studio.
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+# "-latest" alias so the default keeps working when Google retires a model version.
+DEFAULT_MODEL = "gemini-flash-lite-latest"
 
 PROMPT = (
     "Bạn ước lượng công sức để một sinh viên tham gia hoạt động sau, thang 1 (rất nhẹ) đến 5 (rất nặng). "
@@ -24,15 +29,15 @@ class Effort(BaseModel):
 
 @cache
 def _estimate(name: str, start: str | None, end: str | None, location: str) -> Effort | None:
-    key = os.getenv("QWEN_API_KEY")
+    key = os.getenv("GEMINI_API_KEY")
     if not key:
         return None
     try:
         r = httpx.post(
-            f"{os.getenv('QWEN_BASE_URL', '').rstrip('/')}/chat/completions",
+            GEMINI_URL,
             headers={"Authorization": f"Bearer {key}"},
             json={
-                "model": os.getenv("QWEN_MODEL"),
+                "model": os.getenv("GEMINI_MODEL") or DEFAULT_MODEL,
                 "messages": [
                     {"role": "system", "content": PROMPT},
                     {"role": "user", "content": json.dumps({"name": name, "start": start, "end": end, "location": location}, ensure_ascii=False)},

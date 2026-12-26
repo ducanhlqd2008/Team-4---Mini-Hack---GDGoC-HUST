@@ -15,13 +15,13 @@ def act(aid, pts, deadline="2026-12-31T00:00:00+07:00"):
 
 
 def test_no_api_key_means_not_rated(monkeypatch):
-    monkeypatch.delenv("QWEN_API_KEY", raising=False)
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     effort._estimate.cache_clear()
     assert effort.estimate(act("A", 1)) is None
 
 
 def test_invalid_output_means_not_rated(monkeypatch):
-    monkeypatch.setenv("QWEN_API_KEY", "k")
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
     effort._estimate.cache_clear()
     bad = httpx.Response(200, json={"choices": [{"message": {"content": '{"effort": 9, "reason": "x"}'}}]},
                          request=httpx.Request("POST", "http://x"))
@@ -30,7 +30,7 @@ def test_invalid_output_means_not_rated(monkeypatch):
 
 
 def test_timeout_means_not_rated(monkeypatch):
-    monkeypatch.setenv("QWEN_API_KEY", "k")
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
     effort._estimate.cache_clear()
 
     def boom(*a, **k):
@@ -52,3 +52,19 @@ def test_unrated_ranked_after_rated():
     acts = [act("a", 5), act("b", 3)]
     out = effort.suggest([], acts, CRITERIA, SECTIONS, estimate=lambda a: None if a.id == "a" else effort.Effort(effort=1, reason=""), now=NOW)
     assert [s.activityId for s in out] == ["b", "a"] and out[1].effort is None
+
+
+def test_valid_gemini_output_is_parsed(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    monkeypatch.delenv("GEMINI_MODEL", raising=False)
+    effort._estimate.cache_clear()
+    seen = {}
+
+    def fake_post(url, **kw):
+        seen.update(url=url, model=kw["json"]["model"], auth=kw["headers"]["Authorization"])
+        return httpx.Response(200, json={"choices": [{"message": {"content": '{"effort": 2, "reason": "Ngắn"}'}}]},
+                              request=httpx.Request("POST", url))
+
+    monkeypatch.setattr(effort.httpx, "post", fake_post)
+    assert effort.estimate(act("C", 1)) == effort.Effort(effort=2, reason="Ngắn")
+    assert seen == {"url": effort.GEMINI_URL, "model": effort.DEFAULT_MODEL, "auth": "Bearer k"}
