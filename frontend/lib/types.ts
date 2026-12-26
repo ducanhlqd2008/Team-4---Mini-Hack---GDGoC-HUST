@@ -3,6 +3,7 @@ export type Eligibility = "ictsv" | "mapping" | "unknown";
 export type Activity = {
   id: string;
   name: string;
+  description?: string | null;
   start: string | null;
   end: string | null;
   location: string;

@@ -13,6 +13,7 @@ Eligibility = Literal["ictsv", "mapping", "unknown"]
 class Activity(BaseModel):
     id: str
     name: str
+    description: str | None = None
     start: str | None = None
     end: str | None = None
     location: str = ""

@@ -11,7 +11,9 @@ client = TestClient(app)
 
 def test_routes_in_demo_mode():
     assert client.get("/health").json() == {"ok": True, "source": "demo"}
-    assert len(client.get("/activities").json()) > 0
+    activities = client.get("/activities").json()
+    assert len(activities) > 0
+    assert isinstance(activities[0]["description"], str)
     crit = client.get("/criteria").json()
     assert crit["semester"] == "2026.1" and len(crit["categories"]) == 5
     res = client.post("/optimize", json={"activityIds": ["16078", "x"]}).json()

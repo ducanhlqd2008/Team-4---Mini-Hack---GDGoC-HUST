@@ -95,7 +95,7 @@ No Docker, no Postgres, no Supabase, no Firebase emulator, no login system. (The
 
 | Data | Stored in | Written by |
 |---|---|---|
-| iCTSV activities (name, time, place, deadline) | Firestore collection `activities`; copy in `backend/data/activities.json` for `DEMO_MODE` | Team, outside the app. The app only reads. |
+| iCTSV activities (name, description, time, place, deadline) | Firestore collection `activities`; copy in `backend/data/activities.json` for `DEMO_MODE` | Team, outside the app. The app only reads. |
 | Eligible criteria per activity | Live iCTSV `CriteriaLst`, else `backend/data/activities-<semester>.json` (AId → criteria) | Team, by hand |
 | ĐRL rubric (categories, groups, criteria, points, max) | `backend/data/criteria-<semester>.json` only, never Firestore | Team, by hand |
 | Mock student | `backend/data/student.json` (own placement puts two activities on I.1.b: 21 → 31 after optimizing) | Team, by hand |
@@ -104,6 +104,8 @@ No Docker, no Postgres, no Supabase, no Firebase emulator, no login system. (The
 | Backend cache | Process memory (`functools.cache` in `db.py`) | Backend |
 
 No student data is stored on any server.
+
+Refresh the demo catalog with `cd backend && python import_ctsv_activities.py --dry-run`, then run without `--dry-run` to write `data/activities.json`. The importer uses the public iCTSV endpoint without an authorization token, normalizes its fields and HTML descriptions in `db.py`, and never writes to Firestore.
 
 ## Where AI is called
 
@@ -122,6 +124,7 @@ Only one step calls AI: `POST /suggestions`, in `backend/effort.py`.
 backend/
   main.py          app, CORS, routes only
   db.py            Firestore client, cached reads, DEMO_MODE; the only place that maps source field names
+  import_ctsv_activities.py   manual public iCTSV catalog import; writes only the demo JSON snapshot
   models.py        Pydantic models
   optimizer.py     pure function: no database, no AI
   planner.py       /plan: upcoming activities, duplicates, moves, priority (keyword heuristics, no AI)
@@ -155,7 +158,7 @@ Frontend:
 ## Data model
 
 ```
-Activity    { id, name, start, end, location, registerDeadline, criteriaIds, eligibility: ictsv|mapping|unknown, unmappedCIds }
+Activity    { id, name, description, start, end, location, registerDeadline, criteriaIds, eligibility: ictsv|mapping|unknown, unmappedCIds }
 Option      { criterionId, points }
 Rubric      { semester, totalMax, categories: Category[], exclusive: string[][], grades: { min, name }[], manual: string[] }   exclusive = alternative levels, at most one counts; manual = criteria with no iCTSV activity, ticked by the student
 Category    { id, name, max, groups: Group[] }
