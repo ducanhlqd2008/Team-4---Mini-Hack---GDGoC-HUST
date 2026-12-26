@@ -4,14 +4,6 @@ Bạn tick các hoạt động mình đã đi, bấm một nút, và chưa tới
 
 > Công cụ của sinh viên, không phải hệ thống chính thức của nhà trường.
 
-## Team
-
-| Name | School | Role |
-|---|---|---|
-| _(đội bổ sung)_ | Đại học Bách khoa Hà Nội | |
-| _(đội bổ sung)_ | Đại học Bách khoa Hà Nội | |
-| _(đội bổ sung)_ | Đại học Bách khoa Hà Nội | |
-
 ## Problem
 
 Task: kỳ nào cũng vậy, tụi mình phải tự theo dõi hoạt động, tự chọn tiêu chí rồi tự cộng điểm rèn luyện. Thông tin mỗi chỗ một ít nên rất hay thiếu điểm hoặc lỡ hạn.
@@ -68,9 +60,11 @@ cd backend && source .venv/bin/activate && set -a && source .env && set +a && uv
 cd frontend && npm run dev
 ```
 
-Test: `cd backend && pytest` (30 bài) và `cd frontend && npm run test && npm run build`.
+Test: `cd backend && pytest` (55 bài) và `cd frontend && npm run test && npm run build`.
 
-Live link: _(chưa triển khai)_
+Chạy backend bằng Docker (cách nhóm đang host): `cp .env.example .env`, rồi `docker compose --profile quick up -d`. Compose dựng backend từ nhánh `main` trên GitHub và mở một Cloudflare quick tunnel; địa chỉ `https://….trycloudflare.com` nằm trong log của container `quick-tunnel`.
+
+Live link: https://hackathon-a6297.web.app
 
 ## Tech Stack
 
@@ -79,9 +73,9 @@ Live link: _(chưa triển khai)_
 | Frontend | Next.js (App Router), TypeScript, Tailwind CSS, xuất thành trang tĩnh |
 | Backend | FastAPI, Python 3.12; tối ưu bằng MILP (`scipy.optimize.milp`, bộ giải HiGHS) |
 | Database | Cloud Firestore (chỉ đọc), kèm bản sao JSON cho chế độ demo |
-| Hosting | Firebase Hosting cho frontend, Cloud Run cho backend (Hosting chuyển `/api/**` sang Cloud Run) |
+| Hosting | Firebase Hosting cho frontend (trang tĩnh). Backend chạy bằng Docker Compose trên máy chủ riêng của nhóm, ra Internet qua Cloudflare Tunnel |
 
-Google technologies used: Cloud Firestore, Firebase Hosting, Cloud Run, Gemini API (Google AI Studio, gói miễn phí).
+Google technologies used: Cloud Firestore, Firebase Hosting, Gemini API (Google AI Studio, gói miễn phí). Đã có sẵn `backend/Dockerfile` để chạy trên Cloud Run, nhưng bản đang chạy chưa dùng Cloud Run.
 
 Tài liệu kiến trúc nằm ở [`docs/kien-truc-he-thong.md`](docs/kien-truc-he-thong.md), bản PDF ở [`docs/kien-truc-he-thong.pdf`](docs/kien-truc-he-thong.pdf).
 
@@ -90,8 +84,8 @@ Tài liệu kiến trúc nằm ở [`docs/kien-truc-he-thong.md`](docs/kien-truc
 | Tool | Used for |
 |---|---|
 | Claude Code (Claude Opus 5.5) | Dựng khung dự án; viết backend FastAPI, bộ tối ưu MILP, phần gợi ý và lời gọi Gemini; viết frontend và bộ kiểm thử; chuyển dữ liệu hoạt động iCTSV và khung tiêu chí sang định dạng của dự án; cấu hình xuất trang tĩnh; viết tài liệu kiến trúc, `CLAUDE.md` và README này |
-| Antigravity | _(đội bổ sung phần việc)_ |
-| ChatGPT | _(đội bổ sung phần việc)_ |
+| Antigravity | Phần lên kế hoạch cho hoạt động sắp tới (`POST /plan`): báo trùng tiêu chí, hết hạn, gợi ý chuyển tiêu chí và xếp ưu tiên; thêm tuỳ chọn chi phí và giới hạn số hoạt động cho bộ tối ưu |
+| ChatGPT | Làm lại giao diện chọn hoạt động, tổng điểm và lên kế hoạch: bộ lọc, phân trang, thanh tiến độ theo mục và tiêu chí |
 
 Cả nhóm đã đọc hết code và giải thích được khi giám khảo hỏi.
 
@@ -124,8 +118,21 @@ Còn hạn chế:
 - Lời gọi Gemini chưa chạy với khoá thật, và gói miễn phí có giới hạn số lượt gọi.
 - Phần đọc dữ liệu từ Firestore chưa được thử trên bản ghi thật.
 
+## References
+
+- Quy chế đánh giá kết quả rèn luyện của người học: Thông tư 16/2015/TT-BGDĐT của Bộ Giáo dục và Đào tạo (ngưỡng xếp loại trong `criteria-2026-1.json`).
+- Cổng Công tác sinh viên ĐHBK Hà Nội (iCTSV): https://ctsv.hust.edu.vn, nguồn danh sách hoạt động và khung tiêu chí 2026.1.
+- `scipy.optimize.milp`: https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html
+- Bộ giải HiGHS: https://highs.dev
+- Gemini API qua endpoint tương thích OpenAI: https://ai.google.dev/gemini-api/docs/openai
+- FastAPI: https://fastapi.tiangolo.com
+- Next.js static export: https://nextjs.org/docs/app/guides/static-exports
+- Firebase Hosting: https://firebase.google.com/docs/hosting
+- Cloudflare Quick Tunnels: https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/do-more-with-tunnels/trycloudflare/
+- Tài liệu kiến trúc của nhóm: [`docs/architecture.md`](docs/architecture.md), [`docs/kien-truc-he-thong.md`](docs/kien-truc-he-thong.md)
+
 ## What's Next
 
 - Lấy hạn nộp minh chứng từ iCTSV và hiện danh sách các hạn sắp tới.
 - Kiểm tra lại trần nhóm V.1.
-- Giải thích vì sao một hoạt động không được tính (trùng tiêu chí với hoạt động nào, hay nhóm đã đầy) và nên chuyển hoạt động nào để chừa chỗ cho hoạt động mới.
+- Làm giao diện cho `POST /plan` (backend đã xong): giải thích vì sao một hoạt động không được tính và nên chuyển hoạt động nào để chừa chỗ cho hoạt động mới.
