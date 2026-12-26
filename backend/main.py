@@ -1,12 +1,12 @@
 import os
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 import db
 import effort
 import optimizer
-from models import Activity, CriteriaResponse, OptimizeRequest, OptimizeResult, Student, Suggestion
+from models import Activity, OptimizeRequest, OptimizeResult, Rubric, Student, Suggestion
 
 app = FastAPI()
 
@@ -37,25 +37,29 @@ def activities():
     return db.get_activities()
 
 
-@app.get("/criteria", response_model=CriteriaResponse)
+@app.get("/criteria", response_model=Rubric)
 def criteria():
-    return db.get_criteria()
+    return db.get_rubric()
 
 
 @app.get("/student", response_model=Student)
 def student():
-    s, c = db.get_student(), db.get_criteria()
-    s.ownTotal = optimizer.evaluate(s.ownAssignments, c.criteria, c.sections)
+    s = db.get_student()
+    s.ownTotal = optimizer.evaluate(s.ownAssignments, db.get_rubric())
     return s
 
 
 @app.post("/optimize", response_model=OptimizeResult)
 def optimize(req: OptimizeRequest):
-    c = db.get_criteria()
-    return optimizer.optimize(req.activityIds, list(db.get_activities()), c.criteria, c.sections)
+    try:
+        return optimizer.optimize(req.activityIds, db.get_activities(), db.get_rubric(), req.pinned, req.manualCriteria)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
 
 
 @app.post("/suggestions", response_model=list[Suggestion])
 def suggestions(req: OptimizeRequest):
-    c = db.get_criteria()
-    return effort.suggest(req.activityIds, list(db.get_activities()), c.criteria, c.sections)
+    try:
+        return effort.suggest(req.activityIds, list(db.get_activities()), db.get_rubric(), req.pinned, req.manualCriteria)
+    except ValueError as e:
+        raise HTTPException(400, str(e))

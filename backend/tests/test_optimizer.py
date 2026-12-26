@@ -1,108 +1,132 @@
 import itertools
 import random
 
-from models import Activity, Criterion, Option, Section
-from optimizer import optimize, score
+import pytest
 
-SECTIONS = [Section(id="S1", name="s1", cap=20), Section(id="S2", name="s2", cap=15)]
-CRITERIA = [
-    Criterion(id="C1", sectionId="S1", name="c1", cap=10),
-    Criterion(id="C2", sectionId="S1", name="c2", cap=15),
-    Criterion(id="C3", sectionId="S2", name="c3", cap=15),
-]
+import db
+from models import Activity, Category, Criterion, Group, Pin, Rubric
+from optimizer import evaluate, optimize, score
 
-
-def act(aid, *opts):
-    return Activity(id=aid, name=aid, options=[Option(criterionId=c, points=p) for c, p in opts])
+RUBRIC = db.get_rubric("2026.1")
+ALL = [c.id for _, _, c in RUBRIC.walk()]
 
 
-def run(acts, sections=SECTIONS, criteria=CRITERIA):
-    return optimize([a.id for a in acts], acts, criteria, sections)
+def act(aid, *criteria):
+    return Activity(id=aid, name=aid, criteriaIds=list(criteria), eligibility="mapping")
 
 
-def test_empty_input():
-    r = optimize([], [], CRITERIA, SECTIONS)
+def run(acts, rubric=RUBRIC, **kw):
+    return optimize([a.id for a in acts], acts, rubric, **kw)
+
+
+def placed(r):
+    return {(a.activityId, a.criterionId) for a in r.assignments if a.points > 0}
+
+
+def test_all_criteria_achieved_is_100():
+    assert score(ALL, RUBRIC)[0] == 100
+    assert optimize([], [], RUBRIC, manual=ALL).total == 100
+
+
+def test_no_criteria_achieved_is_0():
+    assert score([], RUBRIC)[0] == 0
+    r = optimize([], [], RUBRIC)
     assert r.total == 0 and r.assignments == [] and r.unused == []
 
 
-def test_no_activity_used_twice():
-    acts = [act("A", ("C1", 5), ("C3", 5))]
-    r = run(acts)
-    assert r.total == 5 and len(r.assignments) == 1
-
-
-def test_criterion_cap():
-    r = run([act("A", ("C1", 12))])
-    assert r.total == 10
-
-
-def test_one_activity_per_criterion():
-    # A and B both fit only C1: only one of them counts, the other is a duplicate.
-    r = run([act("A", ("C1", 8)), act("B", ("C1", 8))])
-    assert r.total == 8 and len(r.assignments) == 1
-    assert len(r.unused) == 1
+def test_all_of_category_I_is_capped_at_25():
+    cat_i = [c.id for cat, _, c in RUBRIC.walk() if cat.id == "I"]
+    total, groups, cats = score(cat_i, RUBRIC)
+    assert (groups["I.1"], groups["I.2"], cats["I"], total) == (15, 15, 25, 25)
 
 
 def test_activity_moves_to_free_criterion():
-    # A fits C1 or C2, B fits only C1: B takes C1, A moves to C2, nothing is wasted.
-    r = run([act("A", ("C1", 5), ("C2", 5)), act("B", ("C1", 5))])
-    assert r.total == 10
-    assert {(a.activityId, a.criterionId) for a in r.assignments} == {("A", "C2"), ("B", "C1")}
+    r = run([act("X", "III.1.b", "III.2.e"), act("Y", "III.1.b")])
+    assert r.total == 6
+    assert placed(r) == {("X", "III.2.e"), ("Y", "III.1.b")}
 
 
-def test_criteria_in_one_section_add_up_to_section_cap():
-    r = run([act("A", ("C1", 10)), act("B", ("C2", 8))])
-    assert r.total == 18
+def test_criterion_counts_once():
+    r = run([act("A", "III.1.b"), act("B", "III.1.b")])
+    assert r.total == 3 and len(r.assignments) == 1 and len(r.unused) == 1
 
 
-def test_section_cap():
-    r = run([act("A", ("C1", 10)), act("B", ("C2", 15))])
-    assert r.total == 20
-    assert next(s for s in r.sections if s.id == "S1").earned == 20
+def test_pins_are_respected():
+    # Pinning X to III.1.b leaves Y with nothing new: 3 instead of 6.
+    r = run([act("X", "III.1.b", "III.2.e"), act("Y", "III.1.b")], pinned=[Pin(activityId="X", criterionId="III.1.b")])
+    assert r.total == 3 and ("X", "III.1.b") in placed(r)
 
 
-def test_total_cap_100():
-    sections = [Section(id=f"S{i}", name="s", cap=50) for i in range(3)]
-    criteria = [Criterion(id=f"C{i}", sectionId=f"S{i}", name="c", cap=50) for i in range(3)]
-    acts = [act(f"A{i}", (f"C{i}", 50)) for i in range(3)]
-    r = optimize([a.id for a in acts], acts, criteria, sections)
-    assert r.total == 100 and len(r.assignments) == 2
-    assert sum(a.points for a in r.assignments) == 100
+def test_unknown_activity_counts_only_when_pinned():
+    u = Activity(id="U", name="U", eligibility="unknown")
+    assert run([u]).total == 0
+    assert run([u], pinned=[Pin(activityId="U", criterionId="V.3.a")]).total == 15
+
+
+def test_manual_criteria_count_without_activity():
+    r = optimize([], [], RUBRIC, manual=["V.3.g", "II.3.c"])
+    assert r.total == 12
+    assert {(a.activityId, a.criterionId) for a in r.assignments} == {(None, "V.3.g"), (None, "II.3.c")}
+
+
+def test_unknown_pin_or_manual_raises():
+    with pytest.raises(ValueError):
+        run([act("A", "I.1.a")], pinned=[Pin(activityId="A", criterionId="Z.9")])
+    with pytest.raises(ValueError):
+        optimize([], [], RUBRIC, manual=["Z.9"])
 
 
 def test_ties_use_fewer_activities_and_are_deterministic():
-    acts = [act("A", ("C1", 5)), act("B", ("C1", 5)), act("C", ("C1", 10))]
+    acts = [act("A", "I.1.a"), act("B", "I.1.a", "I.1.b"), act("C", "I.1.b")]
     r = run(acts)
-    assert r.total == 10 and [a.activityId for a in r.assignments] == ["C"]
-    assert run(list(reversed(acts))) .assignments == r.assignments
+    assert r.total == 12 and len(r.assignments) == 2
+    assert run(list(reversed(acts))).assignments == r.assignments
 
 
-def brute(acts):
+def test_assignment_points_sum_to_total():
+    acts = [act(f"A{i}", c) for i, c in enumerate(["I.1.a", "I.1.b", "I.1.c", "I.2.a", "I.2.b"])]  # 6+6+4 -> 15, 12
+    r = run(acts)
+    assert r.total == 25 and abs(sum(a.points for a in r.assignments) - 25) < 1e-6
+
+
+def test_evaluate_own_assignment():
+    from models import Assignment
+
+    own = [Assignment(activityId="A", criterionId="III.1.b", points=3), Assignment(activityId="B", criterionId="III.1.b", points=3)]
+    assert evaluate(own, RUBRIC) == 3
+
+
+SMALL = Rubric(
+    semester="t",
+    totalMax=10,
+    categories=[
+        Category(id="K1", name="k1", max=8, groups=[
+            Group(id="G1", name="g1", max=5, criteria=[Criterion(id="a", cId=1, name="a", points=3), Criterion(id="b", cId=2, name="b", points=4)]),
+            Group(id="G2", name="g2", max=6, criteria=[Criterion(id="c", cId=3, name="c", points=6)]),
+        ]),
+        Category(id="K2", name="k2", max=6, groups=[
+            Group(id="G3", name="g3", max=6, criteria=[Criterion(id="d", cId=4, name="d", points=2), Criterion(id="e", cId=5, name="e", points=5)]),
+        ]),
+    ],
+)
+
+
+def brute(acts, rubric, manual=()):
     best = 0.0
-    for combo in itertools.product(*[[None] + a.options for a in acts]):
-        chosen = [(a.id, o.criterionId, o.points) for a, o in zip(acts, combo) if o]
-        best = max(best, score(chosen, CRITERIA, SECTIONS)[0])
+    for combo in itertools.product(*[[None] + a.criteriaIds for a in acts]):
+        best = max(best, score({c for c in combo if c} | set(manual), rubric)[0])
     return best
 
 
-def test_matches_brute_force():
+@pytest.mark.parametrize("rubric", [SMALL, RUBRIC], ids=["small", "2026.1"])
+def test_matches_brute_force(rubric):
     rng = random.Random(42)
+    pool = [c.id for _, _, c in rubric.walk()]
+    if rubric is RUBRIC:
+        pool = [c for c in pool if c.startswith(("III", "V"))]  # dense overlaps so caps bind
     for _ in range(60):
-        acts = [
-            act(f"A{i}", *[(rng.choice(["C1", "C2", "C3"]), rng.randint(1, 12)) for _ in range(rng.randint(0, 3))])
-            for i in range(rng.randint(1, 6))
-        ]
-        r = run(acts)
-        assert r.total == brute(acts), acts
+        acts = [act(f"A{i}", *rng.sample(pool, rng.randint(0, 3))) for i in range(rng.randint(1, 6))]
+        manual = rng.sample(pool, rng.randint(0, 2))
+        r = run(acts, rubric, manual=manual)
+        assert r.total == brute(acts, rubric, manual), (acts, manual)
         assert abs(sum(a.points for a in r.assignments) - r.total) < 1e-6
-
-
-def test_evaluate_own_assignment_respects_caps():
-    from models import Assignment
-    from optimizer import evaluate
-
-    # Two activities on the same criterion: only one counts.
-    own = [Assignment(activityId="A", criterionId="C1", points=8), Assignment(activityId="B", criterionId="C1", points=8)]
-    assert evaluate(own, CRITERIA, SECTIONS) == 8
-    own = [Assignment(activityId="A", criterionId="C1", points=12)]
-    assert evaluate(own, CRITERIA, SECTIONS) == 10

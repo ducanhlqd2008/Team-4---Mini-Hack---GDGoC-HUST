@@ -1,48 +1,70 @@
-"""Pure ĐRL optimizer: no database, no AI."""
+"""Pure ĐRL optimizer: no database, no AI.
+
+Rules: an activity counts toward at most one of its eligible criteria; a criterion counts once,
+for its full points, however many activities sit on it; group = min(sum of achieved criteria, max);
+category = min(sum of groups, max); total = min(sum of categories, totalMax).
+"""
+from collections.abc import Iterable
+
 import numpy as np
 from scipy.optimize import Bounds, LinearConstraint, milp
 
-from models import Activity, Assignment, Criterion, OptimizeResult, Section, SectionResult
+from models import Activity, Assignment, CategoryResult, GroupResult, OptimizeResult, Pin, Rubric
 
-TOTAL_CAP = 100.0
 EPS = 1e-6
 
 
-def score(choices: list[tuple[str, str, float]], criteria: list[Criterion], sections: list[Section]):
-    """Capped totals for (activityId, criterionId, points) choices.
-
-    A criterion holds at most one activity: when several choices share a criterion only the
-    best one counts (the others are duplicates). Criteria in a section add up to the section cap.
-
-    Returns (total, per-criterion capped points, per-section earned)."""
-    crit = {c.id: c for c in criteria}
-    raw: dict[str, float] = {}
-    for _, cid, pts in choices:
-        raw[cid] = max(raw.get(cid, 0), pts)
-    capped = {cid: min(v, crit[cid].cap) for cid, v in raw.items()}
-    earned = {s.id: 0.0 for s in sections}
-    for cid, v in capped.items():
-        earned[crit[cid].sectionId] += v
-    earned = {s.id: min(earned[s.id], s.cap) for s in sections}
-    return min(sum(earned.values()), TOTAL_CAP), capped, earned
+def score(achieved: Iterable[str], rubric: Rubric) -> tuple[float, dict[str, float], dict[str, float]]:
+    """Total, per-group and per-category scores for a set of achieved criterion ids."""
+    achieved = set(achieved)
+    groups: dict[str, float] = {}
+    cats: dict[str, float] = {}
+    for cat in rubric.categories:
+        for g in cat.groups:
+            groups[g.id] = min(sum(c.points for c in g.criteria if c.id in achieved), g.max)
+        cats[cat.id] = min(sum(groups[g.id] for g in cat.groups), cat.max)
+    return min(sum(cats.values()), rubric.totalMax), groups, cats
 
 
 def optimize(
-    activity_ids: list[str], activities: list[Activity], criteria: list[Criterion], sections: list[Section]
+    activity_ids: list[str],
+    activities: Iterable[Activity],
+    rubric: Rubric,
+    pinned: Iterable[Pin] = (),
+    manual: Iterable[str] = (),
 ) -> OptimizeResult:
+    """Exact best total (MILP). Pinned activities keep their criterion; manual criteria count as achieved.
+
+    Raises ValueError for a pin or manual mark that names an unknown activity or criterion."""
+    index = {c.id: (cat, g, c) for cat, g, c in rubric.walk()}
     by_id = {a.id: a for a in activities}
-    crit = {c.id: c for c in criteria}
-    sec_idx = {s.id: i for i, s in enumerate(sections)}
-    ids = sorted(set(activity_ids) & by_id.keys())  # sorted: same input set -> same model -> same output
+    pin: dict[str, str] = {}
+    for p in pinned:
+        if p.criterionId not in index:
+            raise ValueError(f"unknown criterion {p.criterionId}")
+        if p.activityId not in by_id:
+            raise ValueError(f"unknown activity {p.activityId}")
+        pin[p.activityId] = p.criterionId
+    manual_set = set(manual)
+    if bad := manual_set - index.keys():
+        raise ValueError(f"unknown criteria {sorted(bad)}")
 
-    # Pairs (activity, option) with a known criterion.
-    pairs = [(aid, o) for aid in ids for o in by_id[aid].options if o.criterionId in crit and o.points > 0]
-    cids = sorted({o.criterionId for _, o in pairs})
-    n_x, n_y = len(pairs), len(cids)
-    n = n_x + n_y
+    # Sorted everywhere: the same input always builds the same model, so it gives the same output.
+    ids = sorted((set(activity_ids) | pin.keys()) & by_id.keys())
+    pairs = [
+        (aid, cid)
+        for aid in ids
+        for cid in ([pin[aid]] if aid in pin else sorted(set(by_id[aid].criteriaIds) & index.keys()))
+    ]
+    cids = sorted({cid for _, cid in pairs} | manual_set)
+    groups = [g for cat in rubric.categories for g in cat.groups]
+    cats = rubric.categories
+    n_x, n_z, n_g, n_k = len(pairs), len(cids), len(groups), len(cats)
+    X, Z, G, K = 0, n_x, n_x + n_z, n_x + n_z + n_g  # variable offsets
+    n = K + n_k
 
-    chosen: list[tuple[str, str, float]] = []
-    if n_x:
+    chosen: list[tuple[str, str]] = []
+    if n_x or n_z:
         rows, lo, hi = [], [], []
 
         def row(coefs: dict[int, float], lower: float, upper: float):
@@ -51,57 +73,81 @@ def optimize(
                 r[i] = v
             rows.append(r), lo.append(lower), hi.append(upper)
 
-        for aid in ids:  # each activity counts for at most one criterion
-            row({i: 1 for i, (a, _) in enumerate(pairs) if a == aid}, 0, 1)
-        for cid in cids:  # each criterion holds at most one activity
-            row({i: 1 for i, (_, o) in enumerate(pairs) if o.criterionId == cid}, 0, 1)
-        for j, cid in enumerate(cids):  # y_c <= points of the one activity chosen for c
-            coefs = {i: -o.points for i, (_, o) in enumerate(pairs) if o.criterionId == cid}
-            coefs[n_x + j] = 1
+        for aid in ids:  # an activity counts toward at most one criterion
+            row({X + i: 1 for i, (a, _) in enumerate(pairs) if a == aid}, 0, 1)
+        for j, cid in enumerate(cids):  # a criterion is achieved only if an activity sits on it (or by hand)
+            if cid not in manual_set:
+                coefs = {X + i: -1 for i, (_, c) in enumerate(pairs) if c == cid}
+                coefs[Z + j] = 1
+                row(coefs, -np.inf, 0)
+        for gi, g in enumerate(groups):  # group score <= sum of its achieved criteria
+            coefs = {Z + j: -index[cid][2].points for j, cid in enumerate(cids) if index[cid][1].id == g.id}
+            coefs[G + gi] = 1
             row(coefs, -np.inf, 0)
-        for s in sections:  # section cap
-            row({n_x + j: 1 for j, cid in enumerate(cids) if crit[cid].sectionId == s.id}, 0, s.cap)
-        row({n_x + j: 1 for j in range(n_y)}, 0, TOTAL_CAP)  # total cap
+        for ki, cat in enumerate(cats):  # category score <= sum of its groups
+            members = {g.id for g in cat.groups}
+            coefs = {G + gi: -1 for gi, g in enumerate(groups) if g.id in members}
+            coefs[K + ki] = 1
+            row(coefs, -np.inf, 0)
+        row({K + ki: 1 for ki in range(n_k)}, 0, rubric.totalMax)  # total cap
 
-        integrality = np.r_[np.ones(n_x), np.zeros(n_y)]
-        bounds = Bounds(np.zeros(n), np.r_[np.ones(n_x), [crit[c].cap for c in cids]])
-
-        # Stage 1: best total.
+        lower = np.r_[
+            [1.0 if aid in pin else 0.0 for aid, _ in pairs],
+            [1.0 if cid in manual_set else 0.0 for cid in cids],
+            np.zeros(n_g + n_k),
+        ]
+        upper = np.r_[np.ones(n_x + n_z), [g.max for g in groups], [c.max for c in cats]]
+        integrality = np.r_[np.ones(n_x + n_z), np.zeros(n_g + n_k)]
+        bounds = Bounds(lower, upper)
         cons = [LinearConstraint(np.array(rows), lo, hi)]
-        r1 = milp(np.r_[np.zeros(n_x), -np.ones(n_y)], constraints=cons, integrality=integrality, bounds=bounds)
-        best = -r1.fun
-        # Stage 2: fewest activities that still reach the best total.
-        cons.append(LinearConstraint(np.r_[np.zeros(n_x), np.ones(n_y)], best - EPS, np.inf))
-        r2 = milp(np.r_[np.ones(n_x), np.zeros(n_y)], constraints=cons, integrality=integrality, bounds=bounds)
-        x = r2.x if r2.success else r1.x
-        chosen = [(a, o.criterionId, o.points) for (a, o), v in zip(pairs, x[:n_x]) if v > 0.5]
+        total_row = np.r_[np.zeros(K), np.ones(n_k)]
 
-    total, capped, earned = score(chosen, criteria, sections)
+        # Stage 1: best total. Stage 2: fewest activities that still reach it.
+        r1 = milp(-total_row, constraints=cons, integrality=integrality, bounds=bounds)
+        if not r1.success:
+            raise RuntimeError(f"optimizer failed: {r1.message}")
+        cons.append(LinearConstraint(total_row, -r1.fun - EPS, np.inf))
+        r2 = milp(np.r_[np.ones(n_x), np.zeros(n - n_x)], constraints=cons, integrality=integrality, bounds=bounds)
+        x = (r2 if r2.success else r1).x
+        chosen = [pair for pair, v in zip(pairs, x[:n_x]) if v > 0.5]
 
-    # Give each chosen activity its criterion's counted points, trimmed by section and total caps,
-    # so assignments sum to the total.
-    left = dict(capped)
-    sec_left = dict(earned)
-    total_left = total
+    achieved = {cid for _, cid in chosen} | manual_set
+    total, group_scores, cat_scores = score(achieved, rubric)
+
+    # Spread the counted points over the entries (criterion once, trimmed by the caps) so they sum to the total.
+    entries = [(None, cid) for cid in sorted(manual_set)] + chosen
+    g_left, k_left, t_left = dict(group_scores), dict(cat_scores), total
+    seen: set[str] = set()
     assignments = []
-    for aid, cid, pts in chosen:
-        sid = crit[cid].sectionId
-        p = min(pts, left[cid], sec_left[sid], total_left)
-        left[cid] -= p
-        sec_left[sid] -= p
-        total_left -= p
+    order = {cid: i for i, cid in enumerate(index)}  # rubric order; manual entry before activities
+    for aid, cid in sorted(entries, key=lambda e: (order[e[1]], e[0] is not None, e[0] or "")):
+        cat, g, c = index[cid]
+        p = 0.0 if cid in seen else min(c.points, g_left[g.id], k_left[cat.id], t_left)
+        seen.add(cid)
+        g_left[g.id] -= p
+        k_left[cat.id] -= p
+        t_left -= p
         assignments.append(Assignment(activityId=aid, criterionId=cid, points=round(p, 6)))
 
-    used = {a.activityId for a in assignments}
+    used = {aid for aid, _ in chosen}
     return OptimizeResult(
         total=round(total, 6),
         assignments=assignments,
-        sections=[SectionResult(id=s.id, name=s.name, earned=round(earned[s.id], 6), cap=s.cap) for s in sections],
+        categories=[
+            CategoryResult(
+                id=cat.id,
+                name=cat.name,
+                earned=round(cat_scores[cat.id], 6),
+                max=cat.max,
+                groups=[GroupResult(id=g.id, name=g.name, earned=round(group_scores[g.id], 6), max=g.max) for g in cat.groups],
+            )
+            for cat in rubric.categories
+        ],
         unused=[i for i in activity_ids if i not in used],
     )
 
 
-def evaluate(assignments: list[Assignment], criteria: list[Criterion], sections: list[Section]) -> float:
-    """Total of a student's own assignment under the same caps."""
-    known = {c.id for c in criteria}
-    return score([(a.activityId, a.criterionId, a.points) for a in assignments if a.criterionId in known], criteria, sections)[0]
+def evaluate(assignments: Iterable[Assignment], rubric: Rubric) -> float:
+    """Total of a student's own assignment under the same rules."""
+    known = {c.id for _, _, c in rubric.walk()}
+    return score({a.criterionId for a in assignments if a.criterionId in known}, rubric)[0]

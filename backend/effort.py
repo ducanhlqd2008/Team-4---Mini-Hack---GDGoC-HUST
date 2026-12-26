@@ -9,7 +9,7 @@ import httpx
 from pydantic import BaseModel, Field, ValidationError
 
 import optimizer
-from models import Activity, Criterion, Section, Suggestion
+from models import Activity, Pin, Rubric, Suggestion
 
 # Gemini's OpenAI-compatible endpoint; free tier key from Google AI Studio.
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
@@ -66,21 +66,23 @@ def _open(a: Activity, now: datetime) -> bool:
 def suggest(
     selected: list[str],
     activities: list[Activity],
-    criteria: list[Criterion],
-    sections: list[Section],
+    rubric: Rubric,
+    pinned: list[Pin] = (),
+    manual: list[str] = (),
     estimate=estimate,
     now: datetime | None = None,
     limit: int = 10,
 ) -> list[Suggestion]:
-    """Open activities ranked by points that still fit under the caps, per unit of effort."""
+    """Open activities ranked by points they would still add under the caps, per unit of effort."""
     now = now or datetime.now(timezone.utc)
-    base = optimizer.optimize(selected, activities, criteria, sections).total
-    chosen = set(selected)
+    pinned, manual = list(pinned), list(manual)
+    base = optimizer.optimize(selected, activities, rubric, pinned, manual).total
+    chosen = set(selected) | {p.activityId for p in pinned}
     gains = []
     for a in activities:
-        if a.id in chosen or not a.options or not _open(a, now):
+        if a.id in chosen or not a.criteriaIds or not _open(a, now):
             continue
-        gain = optimizer.optimize(selected + [a.id], activities, criteria, sections).total - base
+        gain = optimizer.optimize(selected + [a.id], activities, rubric, pinned, manual).total - base
         if gain > 1e-6:
             gains.append((round(gain, 6), a))
     gains.sort(key=lambda g: (-g[0], g[1].id))

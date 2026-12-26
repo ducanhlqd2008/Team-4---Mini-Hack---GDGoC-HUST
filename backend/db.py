@@ -3,9 +3,12 @@ import os
 from functools import cache
 from pathlib import Path
 
-from models import Activity, CriteriaResponse, Student
+from models import Activity, Rubric, Student
 
 DATA = Path(__file__).parent / "data"
+# Criteria are versioned static data keyed by semester: data/criteria-<semester>.json and
+# data/activities-<semester>.json (iCTSV AId -> eligible criteria). Never stored in Firestore.
+SEMESTER = os.getenv("SEMESTER", "2026.1")
 
 
 def demo_mode() -> bool:
@@ -32,20 +35,80 @@ def _firestore():
     return firestore.client(firebase_admin.initialize_app(cred))
 
 
+def _semester_file(kind: str, semester: str) -> str:
+    return f"{kind}-{semester.replace('.', '-')}.json"
+
+
+# TODO: verify group V.1 max on iCTSV: this data says 6, another source says 10.
+@cache
+def get_rubric(semester: str = SEMESTER) -> Rubric:
+    return Rubric(**_load(_semester_file("criteria", semester)))
+
+
+@cache
+def get_mapping(semester: str = SEMESTER) -> dict[str, tuple[str, list[str]]]:
+    """iCTSV AId -> (title, eligible criterion ids) for the semester."""
+    return {str(a["aId"]): (a["title"], a["criteriaIds"]) for a in _load(_semester_file("activities", semester))}
+
+
+def _criteria_lst(raw) -> list:
+    """iCTSV CriteriaLst as a list; iCTSV sometimes sends it as a JSON string or ""."""
+    if isinstance(raw, str):
+        try:
+            raw = json.loads(raw) if raw.strip() else []
+        except ValueError:
+            return []
+    return raw if isinstance(raw, list) else []
+
+
+def resolve_criteria(criteria_lst, aid: str, rubric: Rubric, mapping: dict) -> tuple[list[str], str, list[int]]:
+    """Eligible criteria for one activity: (criterion ids, source, unmapped CIds).
+
+    Order: a. live iCTSV CriteriaLst[].CId matched on cId; b. the semester mapping on aId;
+    c. "unknown" (the student picks). Never guessed. CIds outside the rubric are returned as unmapped."""
+    by_cid = {c.cId: c.id for _, _, c in rubric.walk()}
+    cids = []
+    for item in _criteria_lst(criteria_lst):
+        try:
+            cids.append(int(item["CId"]))
+        except (TypeError, KeyError, ValueError):
+            continue
+    live = sorted({by_cid[c] for c in cids if c in by_cid})
+    unmapped = sorted({c for c in cids if c not in by_cid})
+    if live:
+        return live, "ictsv", unmapped
+    if aid in mapping:
+        return list(mapping[aid][1]), "mapping", unmapped
+    return [], "unknown", unmapped
+
+
+_PLAIN_FIELDS = ("name", "start", "end", "location", "registerDeadline")
+
+
 # Cached for the process lifetime: a full load costs ~1 read per activity.
 @cache
 def get_activities() -> tuple[Activity, ...]:
     if demo_mode():
-        return tuple(Activity(**a) for a in _load("activities.json"))
-    # shortcut: assumes Firestore docs already match Activity; map real field names here in Phase 3.
-    docs = _firestore().collection("activities").stream()
-    return tuple(Activity(**{"id": d.id, **d.to_dict()}) for d in docs)
-
-
-# Caps live only in criteria.json, never in Firestore.
-@cache
-def get_criteria() -> CriteriaResponse:
-    return CriteriaResponse(**_load("criteria.json"))
+        raws = _load("activities.json")
+    else:
+        # shortcut: assumes Firestore docs use our field names; map real names here once a record is inspected.
+        raws = [{"id": d.id, **d.to_dict()} for d in _firestore().collection("activities").stream()]
+    rubric, mapping = get_rubric(), get_mapping()
+    out = []
+    for r in raws:
+        aid = str(r["id"])
+        ids, source, unmapped = resolve_criteria(r.get("CriteriaLst"), aid, rubric, mapping)
+        plain = {k: r[k] for k in _PLAIN_FIELDS if r.get(k) is not None}
+        out.append(Activity(id=aid, **plain, criteriaIds=ids, eligibility=source, unmappedCIds=unmapped))
+    # Semester activities missing from the catalog are added by their mapping title.
+    seen = {a.id for a in out}
+    out += [
+        Activity(id=aid, name=title.strip(), criteriaIds=list(ids), eligibility="mapping")
+        for aid, (title, ids) in mapping.items()
+        if aid not in seen
+    ]
+    # Activities with known criteria first; stable sort keeps the catalog order (newest first) inside each part.
+    return tuple(sorted(out, key=lambda a: a.eligibility == "unknown"))
 
 
 # Mock student only: never real student data.
