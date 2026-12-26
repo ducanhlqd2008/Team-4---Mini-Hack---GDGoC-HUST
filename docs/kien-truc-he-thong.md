@@ -2,9 +2,11 @@
 
 **Công cụ tối ưu hoá điểm rèn luyện cho sinh viên Đại học Bách khoa Hà Nội**
 
-Đội "Edu đưa đi" – MiniHack 2026 · Phiên bản 1.2 · Ngày 26/12/2026
+Đội "Edu đưa đi" – MiniHack 2026 · Phiên bản 1.3 · Ngày 26/12/2026
 
 > Thay đổi so với 1.0: sửa quy tắc tính điểm (mỗi tiêu chí chỉ nhận một hoạt động); thêm mục 2.2 (dữ liệu lưu ở đâu), 2.3 (AI được gọi ở bước nào), 15 (các quyết định đã chốt); chuyển triển khai từ Vercel sang Firebase Hosting và Cloud Run; tiêu chí và hạn minh chứng lấy từ mô tả hoạt động trên iCTSV.
+>
+> Thay đổi ở 1.3: thay Qwen bằng Gemini API (gói miễn phí) cho bước ước lượng công sức.
 
 ## 1. Giới thiệu
 
@@ -26,7 +28,7 @@ Hệ thống **không** phải là hệ thống chính thức của nhà trườ
 
 ## 2. Tổng quan kiến trúc
 
-Hệ thống gồm hai dự án độc lập: giao diện người dùng (frontend) và dịch vụ xử lý (backend), giao tiếp qua HTTP với định dạng JSON. Backend đọc dữ liệu hoạt động từ Firestore hoặc từ tệp JSON lưu sẵn (chế độ trình diễn), và chỉ gọi mô hình ngôn ngữ Qwen để ước lượng mức công sức.
+Hệ thống gồm hai dự án độc lập: giao diện người dùng (frontend) và dịch vụ xử lý (backend), giao tiếp qua HTTP với định dạng JSON. Backend đọc dữ liệu hoạt động từ Firestore hoặc từ tệp JSON lưu sẵn (chế độ trình diễn), và chỉ gọi mô hình ngôn ngữ Gemini để ước lượng mức công sức.
 
 ```
 Trình duyệt (điện thoại / máy tính)
@@ -38,7 +40,7 @@ Firebase Hosting: frontend Next.js tĩnh (lib/api.ts)
 Cloud Run: backend FastAPI, Python (optimizer MILP)
    ├──► Firestore (chỉ đọc)
    ├──► Tệp JSON (khi DEMO_MODE)
-   └──► API Qwen (chỉ ước lượng công sức, chỉ ở /suggestions)
+   └──► Gemini API (chỉ ước lượng công sức, chỉ ở /suggestions)
 ```
 
 ### 2.1. Công nghệ sử dụng
@@ -48,9 +50,9 @@ Cloud Run: backend FastAPI, Python (optimizer MILP)
 | Frontend | Next.js (App Router), TypeScript, Tailwind CSS |
 | Backend | FastAPI, Python 3.12 |
 | Cơ sở dữ liệu | Cloud Firestore (Firebase), chỉ đọc |
-| Công nghệ Google | Cloud Firestore (danh sách hoạt động), Firebase Hosting (frontend), Cloud Run (backend) |
+| Công nghệ Google | Cloud Firestore (danh sách hoạt động), Firebase Hosting (frontend), Cloud Run (backend), Gemini API (ước lượng công sức) |
 | Bộ tối ưu | `scipy.optimize.milp` (bộ giải HiGHS) |
-| Trí tuệ nhân tạo | Qwen qua API tương thích chuẩn OpenAI, chỉ dùng để ước lượng công sức |
+| Trí tuệ nhân tạo | Gemini API (gói miễn phí, khoá từ Google AI Studio) qua điểm cuối tương thích chuẩn OpenAI, chỉ dùng để ước lượng công sức; mô hình mặc định `gemini-flash-lite-latest` |
 | Kiểm thử | pytest (backend), Vitest (frontend) |
 | Triển khai | Frontend trên Firebase Hosting, backend trên Cloud Run; Hosting chuyển `/api/**` sang Cloud Run |
 
@@ -73,11 +75,11 @@ Không có dữ liệu nào của sinh viên được lưu trên máy chủ.
 AI chỉ được gọi ở **một** bước: chức năng gợi ý (`POST /suggestions`, tệp `effort.py`).
 
 1. Bộ tối ưu (không dùng AI) tính điểm tăng thêm của mọi hoạt động còn hạn đăng ký.
-2. Mười hoạt động có điểm tăng thêm cao nhất được gửi đến Qwen, mỗi hoạt động một lời gọi, thời gian chờ tối đa 10 giây, kết quả được lưu đệm.
-3. Qwen trả về `{effort: 1–5, reason}`, được kiểm tra bằng Pydantic.
+2. Mười hoạt động có điểm tăng thêm cao nhất được gửi đến Gemini, mỗi hoạt động một lời gọi, thời gian chờ tối đa 10 giây, kết quả được lưu đệm.
+3. Gemini trả về `{effort: 1–5, reason}`, được kiểm tra bằng Pydantic.
 4. Gợi ý được xếp hạng theo điểm tăng thêm chia cho công sức.
 
-Các tuyến `/optimize`, `/activities`, `/criteria`, `/student` không gọi AI. AI không tính điểm và không chọn tiêu chí. Khi chưa cấu hình khoá, quá thời gian chờ hoặc kết quả sai định dạng, giao diện hiển thị "Chưa đánh giá" và hệ thống vẫn hoạt động bình thường.
+Các tuyến `/optimize`, `/activities`, `/criteria`, `/student` không gọi AI. AI không tính điểm và không chọn tiêu chí. Khi chưa cấu hình khoá, vượt giới hạn của gói miễn phí, quá thời gian chờ hoặc kết quả sai định dạng, giao diện hiển thị "Chưa đánh giá" và hệ thống vẫn hoạt động bình thường.
 
 ## 3. Thành phần backend
 
@@ -87,7 +89,7 @@ Các tuyến `/optimize`, `/activities`, `/criteria`, `/student` không gọi AI
 | `db.py` | Kết nối Firestore, đọc dữ liệu và lưu đệm trong tiến trình; đọc tệp JSON khi bật `DEMO_MODE`. Nơi duy nhất ánh xạ tên trường từ nguồn dữ liệu sang mô hình nội bộ. |
 | `models.py` | Mô hình dữ liệu Pydantic, đồng thời là lớp kiểm tra dữ liệu vào và ra. |
 | `optimizer.py` | Hàm thuần tuý giải bài toán tối ưu; không truy cập cơ sở dữ liệu và không gọi AI. |
-| `effort.py` | Gọi Qwen để ước lượng công sức và xếp hạng các hoạt động gợi ý. |
+| `effort.py` | Gọi Gemini để ước lượng công sức và xếp hạng các hoạt động gợi ý. |
 | `data/` | `activities.json`, `criteria.json`, `student.json` (mẫu). |
 | `tests/` | Kiểm thử API, bộ tối ưu và chức năng gợi ý. |
 
@@ -179,7 +181,8 @@ Với tập hoạt động đã chọn, hệ thống xét các hoạt động c�
 |---|---|
 | `FIREBASE_KEY` | Nội dung tệp khoá tài khoản dịch vụ dưới dạng chuỗi JSON; nếu không đặt, đọc `backend/key.json`. |
 | `DEMO_MODE` | `true` để chạy bằng dữ liệu lưu sẵn. |
-| `QWEN_API_KEY`, `QWEN_BASE_URL`, `QWEN_MODEL` | Cấu hình gọi Qwen; không bắt buộc. |
+| `GEMINI_API_KEY` | Khoá Gemini API (miễn phí tại Google AI Studio); không bắt buộc. |
+| `GEMINI_MODEL` | Tên mô hình; mặc định `gemini-flash-lite-latest`. |
 | `CORS_ORIGINS` | Các nguồn được phép gọi API, phân tách bằng dấu phẩy; mặc định mọi nguồn. |
 | `NEXT_PUBLIC_API_URL` | Địa chỉ backend cho frontend; mặc định `http://localhost:8000`. |
 
@@ -224,4 +227,4 @@ Với tập hoạt động đã chọn, hệ thống xét các hoạt động c�
 3. Các tiêu chí trong một mục (1.1, 1.2, 1.3) cộng dồn đến trần của mục.
 4. Chỉ chọn hoạt động có trong danh sách iCTSV; không cho nhập hoạt động ngoài.
 
-Còn mở: có chuyển mô hình ước lượng công sức từ Qwen sang Gemini (Flash-Lite hoặc Gemma) không? Mục tiêu điểm của từng mục (ví dụ TC5 mục tiêu 15/20) do sinh viên đặt hay cố định?
+Đã chốt: mô hình ước lượng công sức là Gemini (gói miễn phí). Còn mở: mục tiêu điểm của từng mục (ví dụ TC5 mục tiêu 15/20) do sinh viên đặt hay cố định?

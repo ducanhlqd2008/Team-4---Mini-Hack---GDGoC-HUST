@@ -30,7 +30,7 @@ Settled with the team. Do not change them without asking.
 | Activities | 408 public CTSV activities in `backend/data/activities.json`, **with no criterion options** |
 | Criteria | Placeholder values (`"isPlaceholder": true`) |
 | Firestore mapping in `db.py` | Not verified: no record has been inspected |
-| Qwen effort | Code and fallback done; never called with a real key |
+| Gemini effort | Code and fallback done; never called with a real key |
 | Deploy | Config ready (`firebase.json`, `backend/Dockerfile`, static export); not deployed yet |
 
 **Open blockers (need the team, not code):**
@@ -82,9 +82,9 @@ Before calling a change done: `pytest`, `npm run test` and `npm run build` pass,
 | Frontend | Next.js (App Router), TypeScript, Tailwind |
 | Backend | FastAPI, Python 3.12 |
 | Database | Firestore on Firebase, read-only |
-| Google tech | Cloud Firestore (activity catalog), Firebase Hosting (frontend), Cloud Run (backend) |
+| Google tech | Cloud Firestore (activity catalog), Firebase Hosting (frontend), Cloud Run (backend), Gemini API (effort estimates) |
 | Optimizer | `scipy.optimize.milp` (HiGHS) |
-| AI | Qwen through an OpenAI-compatible API, effort estimates only |
+| AI | Gemini API free tier (Google AI Studio key) through its OpenAI-compatible endpoint, effort estimates only. Default model `gemini-flash-lite-latest` |
 | Tests | pytest (backend), Vitest (frontend) |
 | Deploy | Frontend: Firebase Hosting (static export in `frontend/out`). Backend: Cloud Run (`backend/Dockerfile`). Hosting rewrites `/api/**` to Cloud Run, so both share one domain. |
 
@@ -107,9 +107,9 @@ No student data is stored on any server.
 Only one step calls AI: `POST /suggestions`, in `backend/effort.py`.
 
 1. The optimizer (no AI) computes the gain of every open activity.
-2. The top 10 by gain go to Qwen, one call each, 10 s timeout, results cached in process.
-3. Qwen returns `{effort: 1-5, reason}`, checked by Pydantic.
-4. Suggestions are ranked by gain / effort. If Qwen is not configured, times out or returns bad JSON, effort is `null` and the UI shows "Chưa đánh giá".
+2. The top 10 by gain go to Gemini, one call each, 10 s timeout, results cached in process.
+3. Gemini returns `{effort: 1-5, reason}`, checked by Pydantic.
+4. Suggestions are ranked by gain / effort. If Gemini is not configured or hits the free-tier rate limit, times out or returns bad JSON, effort is `null` and the UI shows "Chưa đánh giá".
 
 `/optimize`, `/activities`, `/criteria` and `/student` never call AI. AI never calculates points and never picks a criterion.
 
@@ -121,7 +121,7 @@ backend/
   db.py            Firestore client, cached reads, DEMO_MODE; the only place that maps source field names
   models.py        Pydantic models
   optimizer.py     pure function: no database, no AI
-  effort.py        Qwen call and suggestion ranking
+  effort.py        Gemini call and suggestion ranking
   data/            activities.json, criteria.json, student.json (mock)
   tests/           test_api.py, test_optimizer.py, test_effort.py
   key.json         NEVER commit
@@ -140,7 +140,8 @@ firebase.json      Hosting config and /api rewrite to Cloud Run
 Backend:
 - `FIREBASE_KEY`: service account JSON as a string. If unset, `backend/key.json` is read; if that is missing too (Cloud Run), the service's own service account is used.
 - `DEMO_MODE`: `true` reads `backend/data/*.json` and never contacts Firestore.
-- `QWEN_API_KEY`, `QWEN_BASE_URL`, `QWEN_MODEL`: optional. Without them effort shows "Chưa đánh giá".
+- `GEMINI_API_KEY`: optional, free from https://aistudio.google.com/apikey. Without it effort shows "Chưa đánh giá".
+- `GEMINI_MODEL`: optional, defaults to `gemini-flash-lite-latest`.
 - `CORS_ORIGINS`: comma-separated; defaults to `*`.
 
 Frontend:
@@ -218,4 +219,4 @@ Caps live only in `criteria.json`. While `"isPlaceholder": true`, the UI shows "
    - In `/suggestions`, list the old activities that must move to another criterion to make room (`moves`).
    - A "Dự kiến" (planned) list: optimize done + planned activities and suggest what to do next.
 
-Still open: switch the effort model from Qwen to Gemini (Flash-Lite or Gemma) to use Google AI? Are section targets (e.g. TC5 target 15 of 20) set by the student or fixed?
+Decided: the effort model is Gemini (free tier). Still open: are section targets (e.g. TC5 target 15 of 20) set by the student or fixed?
