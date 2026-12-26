@@ -83,6 +83,14 @@ def test_ties_use_fewer_activities_and_are_deterministic():
     assert run(list(reversed(acts))).assignments == r.assignments
 
 
+def test_tie_goes_to_first_listed_criterion():
+    # I.1.a and I.2.b are both 6 points: alone, the activity stays on its first listed criterion.
+    assert placed(run([act("a", "I.1.a", "I.2.b")])) == {("a", "I.1.a")}
+    assert placed(run([act("a", "I.2.b", "I.1.a")])) == {("a", "I.2.b")}
+    # It moves only when the first one is taken.
+    assert placed(run([act("a", "I.1.a", "I.2.b"), act("b", "I.1.a")])) == {("a", "I.2.b"), ("b", "I.1.a")}
+
+
 def test_assignment_points_sum_to_total():
     acts = [act(f"A{i}", c) for i, c in enumerate(["I.1.a", "I.1.b", "I.1.c", "I.2.a", "I.2.b"])]  # 6+6+4 -> 15, 12
     r = run(acts)

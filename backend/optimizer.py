@@ -141,9 +141,16 @@ def optimize(
         if not r1.success:
             raise RuntimeError(f"optimizer failed: {r1.message}")
         cons.append(LinearConstraint(total_row, -r1.fun - EPS, np.inf))
-        price = [cost.get(a, 1.0) for a, _ in pairs] if cost else np.ones(n_x)
-        # Custom costs carry small tie-break bonuses; the default 1e-4 gap would ignore them.
-        opts = {"mip_rel_gap": 0} if cost else None
+        if cost:
+            price = [cost.get(a, 1.0) for a, _ in pairs]
+        else:
+            # Fewest activities; among equal plans, each activity on its earliest listed criterion (iCTSV order),
+            # so a tie does not send it to another group. All bonuses together stay under 0.1 < one activity.
+            rank = [0 if a in pin else by_id[a].criteriaIds.index(c) for a, c in pairs]
+            step = 0.1 / (n_x * (max(rank, default=0) + 1) + 1)
+            price = [1 + r * step for r in rank]
+        # Tie-break bonuses are tiny; the default 1e-4 gap would ignore them.
+        opts = {"mip_rel_gap": 0}
         r2 = milp(np.r_[price, np.zeros(n - n_x)], constraints=cons, integrality=integrality, bounds=bounds, options=opts)
         x = (r2 if r2.success else r1).x
         chosen = [pair for pair, v in zip(pairs, x[:n_x]) if v > 0.5]

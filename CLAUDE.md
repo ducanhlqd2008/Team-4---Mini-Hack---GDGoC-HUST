@@ -191,7 +191,7 @@ Hosted data may use other field names. Map them in `db.py` only. Never rename or
 - group = min(Σ achieved criteria, group.max); category = min(Σ groups, category.max); total = min(Σ categories, 100).
 - Pinned activities keep the student's criterion; manual criteria (GPA, certificates, awards) count without an activity.
 - Eligibility order: live iCTSV `CriteriaLst[].CId` → semester mapping on AId → `unknown` (student picks). Never guessed. CIds outside the rubric are kept as `unmappedCIds`.
-- Ties: fewer activities wins. Same input, same output.
+- Ties: fewer activities wins; then each activity stays on its earliest listed criterion (iCTSV order). Same input, same output.
 - Method: binary per (activity, eligible criterion), binary per criterion achieved, continuous per group and category. Stage 1 maximizes the capped total; stage 2 keeps it and minimizes activities used.
 - Any change must keep the brute-force comparison test passing.
 - AI never calculates points and never picks a criterion.
