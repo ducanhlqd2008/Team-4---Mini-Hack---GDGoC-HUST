@@ -2,12 +2,6 @@
   "hosting": {
     "public": "frontend/out",
     "cleanUrls": true,
-    "ignore": ["firebase.json", "**/.*"],
-    "rewrites": [
-      {
-        "source": "/api/**",
-        "run": { "serviceId": "edu-dua-di-api", "region": "asia-southeast1" }
-      }
-    ]
+    "ignore": ["firebase.json", "**/.*"]
   }
 }
