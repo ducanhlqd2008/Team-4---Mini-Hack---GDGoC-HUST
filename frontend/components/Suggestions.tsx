@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { getSuggestions, optimize } from "@/lib/api";
-import { categoryIndex, nextGrade } from "@/lib/rubric";
+import { groupLabel, nextGrade, upcomingDate } from "@/lib/rubric";
 import type { Activity, OptimizeRequest, Rubric, Suggestion } from "@/lib/types";
 
 // baseline: the total of the activities already done (the live result on the page), so it is not fetched again.
@@ -14,8 +14,8 @@ export default function Suggestions({ active, request, baseline, activities, rub
   const [forecast, setForecast] = useState<{ total: number; grade?: string | null } | null>(null);
   const [busy, setBusy] = useState(true);
   const [error, setError] = useState(false);
-  const names = useMemo(() => new Map(activities.map((a) => [a.id, a.name])), [activities]);
-  const catOf = useMemo(() => categoryIndex(rubric), [rubric]);
+  const byId = useMemo(() => new Map(activities.map((a) => [a.id, a])), [activities]);
+  const now = useMemo(() => new Date(), []);
   // Planned activities count as done for the forecast and for the next suggestions.
   const key = JSON.stringify({ ...request, activityIds: [...new Set([...request.activityIds, ...planned])].sort() });
 
@@ -57,7 +57,7 @@ export default function Suggestions({ active, request, baseline, activities, rub
 
   return (
     <section aria-labelledby="future-activities-title" className="space-y-5">
-      <div className="rounded-md border-2 border-gray-900 bg-white p-4 shadow-[3px_3px_0_#1f2937] sm:p-5">
+      <div className=" border-2 border-gray-900 bg-white p-4 shadow-[3px_3px_0_#1f2937] sm:p-5">
         <div className="grid items-center gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
           <div className="min-w-0">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#17864c]">
@@ -72,7 +72,7 @@ export default function Suggestions({ active, request, baseline, activities, rub
             </p>
           </div>
           {forecast && (
-            <div className="w-fit min-w-32 justify-self-start rounded-md border-2 border-[#c9252c] bg-white px-3 py-2 text-right text-[#a91e24] sm:justify-self-end">
+            <div className="w-fit min-w-32 justify-self-start border-2 border-[#c9252c] bg-white px-3 py-2 text-right text-[#a91e24] sm:justify-self-end">
               <p className="text-xs text-gray-500">Điểm dự kiến</p>
               <p className="text-2xl font-black tabular-nums">
                 {forecast.total}
@@ -91,28 +91,28 @@ export default function Suggestions({ active, request, baseline, activities, rub
       </div>
 
       {activities.every((a) => a.criteriaIds.length === 0) && (
-        <p className="rounded-md border-2 border-amber-500 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-950">
+        <p className=" border-2 border-amber-500 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-950">
           Danh mục hiện chưa có tiêu chí cho hoạt động, nên chưa thể dự báo hoạt động nào sẽ tăng điểm.
         </p>
       )}
       {error && (
-        <p role="alert" className="rounded-md border-2 border-red-800 bg-white px-4 py-3 text-sm text-red-900">
+        <p role="alert" className=" border-2 border-red-800 bg-white px-4 py-3 text-sm text-red-900">
           Không tải được dự báo hoạt động. Kiểm tra kết nối máy chủ rồi thử lại.
         </p>
       )}
 
       {planned.size > 0 && (
-        <div className="rounded-md border-2 border-gray-900 bg-white p-4 shadow-[3px_3px_0_#1f2937]">
+        <div className=" border-2 border-gray-900 bg-white p-4 shadow-[3px_3px_0_#1f2937]">
           <h3 className="font-semibold">Danh sách dự kiến</h3>
           <ul className="mt-2 divide-y divide-gray-100">
             {[...planned].map((id) => (
               <li key={id} className="flex items-start justify-between gap-3 py-3">
-                <span className="text-sm leading-5 text-gray-800">{names.get(id) ?? id}</span>
+                <span className="text-sm leading-5 text-gray-800">{byId.get(id)?.name ?? id}</span>
                 <button
                   type="button"
                   onClick={() => togglePlanned(id)}
                   className="shrink-0 text-sm font-medium text-red-800 underline-offset-2 hover:underline"
-                  aria-label={`Bỏ ${names.get(id) ?? id} khỏi danh sách dự kiến`}
+                  aria-label={`Bỏ ${byId.get(id)?.name ?? id} khỏi danh sách dự kiến`}
                 >
                   Bỏ
                 </button>
@@ -129,7 +129,7 @@ export default function Suggestions({ active, request, baseline, activities, rub
         </div>
         {busy && <p className="mt-3 text-sm text-gray-500" role="status">Đang cập nhật hoạt động phù hợp…</p>}
         {!busy && items?.length === 0 && (
-          <p className="mt-3 rounded-md border-2 border-dashed border-gray-500 bg-white px-4 py-6 text-center text-sm leading-6 text-gray-600">
+          <p className="mt-3 border-2 border-dashed border-gray-500 bg-white px-4 py-6 text-center text-sm leading-6 text-gray-600">
             Chưa có hoạt động đang mở làm tăng điểm với dữ liệu hiện tại.
           </p>
         )}
@@ -137,22 +137,27 @@ export default function Suggestions({ active, request, baseline, activities, rub
           <ul className="mt-3 space-y-2">
             {items.map((s) => {
               const isPlanned = planned.has(s.activityId);
-              const cat = s.criterionId ? catOf.get(s.criterionId) : undefined;
+              const a = byId.get(s.activityId);
+              const due = a ? upcomingDate(a, now) : null;
+              const info = [
+                due && `Hạn ${due.toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit" })}`,
+                a?.location,
+                s.criterionId && `Mục ${groupLabel(rubric, s.criterionId.split(".").slice(0, 2).join("."))}`,
+                s.effort ? `Công sức ${s.effort}/5` : "Công sức: Chưa đánh giá",
+              ].filter(Boolean);
               return (
-                <li key={s.activityId} className={`rounded-md border-2 border-gray-900 p-3 shadow-[2px_2px_0_#1f2937] ${isPlanned ? "bg-[#e2f3df]" : "bg-[#f6fde9]"}`}>
+                <li key={s.activityId} className={` border-2 border-gray-900 p-3 shadow-[3px_3px_0_#1f2937] ${isPlanned ? "bg-[#e2f3df]" : "bg-[#f6fde9]"}`}>
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-bold leading-5 text-gray-900">{names.get(s.activityId) ?? s.activityId}</p>
-                      {cat && <p className="mt-0.5 text-xs text-gray-600">{cat.name}{s.criterionId ? ` · ${s.criterionId}` : ""}</p>}
-                      {s.reason && <p className="mt-1 text-xs leading-5 text-gray-600">{s.reason}</p>}
-                      <p className="mt-1 text-xs text-gray-600">Công sức: {s.effort ? `${s.effort}/5 (AI ước lượng)` : "Chưa đánh giá"}</p>
+                      <p className="text-sm font-bold leading-5 text-gray-900" title={s.reason ?? undefined}>{a?.name ?? s.activityId}</p>
+                      {info.length > 0 && <p className="mt-0.5 text-xs text-gray-600">{info.join(" · ")}</p>}
                     </div>
                     <div className="flex shrink-0 items-center gap-2">
                       <span className="text-sm font-black text-[#17864c] tabular-nums">+{s.gain}đ</span>
                       <button
                         type="button"
                         onClick={() => togglePlanned(s.activityId)}
-                        className={`rounded-full border-2 px-3 py-1.5 text-xs font-bold transition ${isPlanned ? "border-gray-700 bg-white text-gray-800 hover:bg-red-50" : "border-[#17864c] bg-[#17864c] text-white hover:bg-[#116d3c]"}`}
+                        className={` border-2 px-3 py-1.5 text-xs font-bold transition ${isPlanned ? "border-gray-700 bg-white text-gray-800 hover:bg-red-50" : "border-[#17864c] bg-[#17864c] text-white hover:bg-[#116d3c]"}`}
                         aria-pressed={isPlanned}
                       >
                         {isPlanned ? "Đã thêm" : "Thêm"}
@@ -165,7 +170,7 @@ export default function Suggestions({ active, request, baseline, activities, rub
           </ul>
         )}
         <p className="mt-3 text-xs leading-5 text-gray-500">
-          Mức công sức và lý do do AI (Gemini) ước lượng, chỉ để tham khảo. Điểm và tiêu chí do thuật toán tính, không dùng AI. Tối đa 10 gợi ý.
+          Công sức do AI (Gemini) ước lượng, chỉ để tham khảo. Điểm và tiêu chí do thuật toán tính, không dùng AI. Tối đa 10 gợi ý.
         </p>
       </div>
     </section>

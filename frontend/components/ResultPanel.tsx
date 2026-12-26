@@ -22,7 +22,7 @@ export default function ResultPanel({ result, activities, criteria, before }: Pr
       {result.categories.map((cat, i) => {
         const full = cat.max > 0 && cat.earned >= cat.max;
         return (
-          <article key={cat.id} className="rounded-md border-2 border-gray-900 bg-white p-3 shadow-[3px_3px_0_#1f2937] sm:p-4">
+          <article key={cat.id} className=" border-2 border-gray-900 bg-white p-3 shadow-[4px_4px_0_#1f2937] sm:p-4">
             <div className="flex items-center justify-between gap-3">
               <h2 className="min-w-0 text-sm font-bold text-gray-900 sm:text-base">
                 {String(i + 1).padStart(2, "0")}. {cat.name}
@@ -30,7 +30,7 @@ export default function ResultPanel({ result, activities, criteria, before }: Pr
               <p className="shrink-0 text-sm font-bold tabular-nums text-gray-900">{cat.earned}/{cat.max}đ</p>
             </div>
             <div
-              className="mt-3 h-2.5 overflow-hidden rounded-full border border-gray-700 bg-gray-100"
+              className="mt-3 h-2.5 overflow-hidden border border-gray-700 bg-gray-100"
               role="progressbar"
               aria-label={`Tiến độ ${cat.name}`}
               aria-valuemin={0}
@@ -53,7 +53,7 @@ export default function ResultPanel({ result, activities, criteria, before }: Pr
                       </p>
                       <span className="shrink-0 text-xs font-medium tabular-nums text-gray-600">{g.earned}/{g.max}</span>
                     </div>
-                    <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-gray-100">
+                    <div className="mt-1.5 h-1 overflow-hidden bg-gray-100">
                       <div className="h-full bg-[#17864c]" style={{ width: `${pct(g.earned, g.max)}%` }} />
                     </div>
                     {counted
@@ -71,7 +71,7 @@ export default function ResultPanel({ result, activities, criteria, before }: Pr
         );
       })}
       {counted.length > 0 && (
-        <details className="rounded-md border-2 border-gray-900 bg-white px-4 py-3 shadow-[2px_2px_0_#1f2937]">
+        <details className=" border-2 border-gray-900 bg-white px-4 py-3 shadow-[3px_3px_0_#1f2937]">
           <summary className="cursor-pointer text-sm font-medium text-gray-700">Bảng phân bổ ({counted.length} dòng)</summary>
           <table className="mt-3 w-full table-fixed text-left text-xs tabular-nums">
             <thead>
@@ -90,7 +90,7 @@ export default function ResultPanel({ result, activities, criteria, before }: Pr
         </details>
       )}
       {result.unused.length > 0 && (
-        <details className="rounded-md border-2 border-gray-900 bg-white px-4 py-3 shadow-[2px_2px_0_#1f2937]">
+        <details className=" border-2 border-gray-900 bg-white px-4 py-3 shadow-[3px_3px_0_#1f2937]">
           <summary className="cursor-pointer text-sm font-medium text-gray-700">
             {result.unused.length} hoạt động không được tính (trùng tiêu chí, nhóm đã đầy hoặc chưa rõ tiêu chí)
           </summary>

@@ -47,9 +47,12 @@ body {
   pointer-events: auto;
 }
 
-button,
-input {
-  font: inherit;
+@layer base {
+  button,
+  input,
+  select {
+    font: inherit;
+  }
 }
 
 button:focus-visible,
@@ -62,4 +65,118 @@ summary:focus-visible {
 ::selection {
   background: #fee2e2;
   color: #450a0a;
+}
+
+/* Pixel style: square corners, thick dark borders, hard offset shadows. */
+.font-pixel {
+  font-family: var(--font-pixel), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.px-card {
+  background: #fff;
+  border: 3px solid #1f2937;
+  box-shadow: 6px 6px 0 #1f2937, 12px 12px 0 rgba(31, 41, 55, 0.12);
+}
+
+.px-box {
+  border: 2px solid #1f2937;
+  box-shadow: 3px 3px 0 #1f2937;
+}
+
+.px-code {
+  display: inline-grid;
+  min-width: 2.6rem;
+  height: 2.6rem;
+  place-items: center;
+  padding: 0 0.4rem;
+  font-family: var(--font-pixel), ui-monospace, monospace;
+  font-size: 1.4rem;
+  background: #fff8ed;
+  border: 2px solid #1f2937;
+  box-shadow: 4px 4px 0 #d62830;
+}
+
+
+.px-tag {
+  padding: 0 0.5rem;
+  font-family: var(--font-pixel), ui-monospace, monospace;
+  font-size: 1.3rem;
+  line-height: 1.7rem;
+  border: 2px solid #1f2937;
+  box-shadow: 3px 3px 0 #1f2937;
+}
+
+.px-title {
+  text-shadow: 3px 3px 0 #0b4f2b33;
+}
+
+.px-header {
+  color: #fff;
+  background: #d62830;
+  border: 3px solid #1f2937;
+  box-shadow: 6px 6px 0 #1f2937;
+}
+
+.px-tab-on {
+  color: #b91f29;
+  background: #ffe1e1;
+  border: 2px solid #1f2937;
+  box-shadow: 3px 3px 0 #1f2937;
+}
+
+/* String of Christmas lights hanging under the header. */
+.px-lights {
+  height: 14px;
+  margin: 0 12px;
+  background:
+    linear-gradient(#1f2937, #1f2937) top / 100% 2px no-repeat,
+    linear-gradient(90deg, transparent 0 22px, #ef4444 22px 32px, transparent 32px 58px, #facc15 58px 68px, transparent 68px 94px, #22c55e 94px 104px, transparent 104px 130px, #38bdf8 130px 140px, transparent 140px 144px) 0 2px / 144px 10px repeat-x;
+}
+
+.px-bar {
+  position: relative;
+  background: #d62830;
+  border: 3px solid #1f2937;
+  box-shadow: 6px 6px 0 #1f2937;
+}
+
+.px-bar::before {
+  /* candy-cane stripe along the top edge */
+  position: absolute;
+  top: 3px;
+  right: 0;
+  left: 0;
+  height: 6px;
+  content: "";
+  background: repeating-linear-gradient(90deg, #fff 0 12px, #17864c 12px 24px, #fff 24px 36px, transparent 36px 48px);
+}
+
+.px-tree {
+  position: fixed;
+  z-index: 0;
+  bottom: 6px;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.px-check {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  appearance: none;
+  cursor: pointer;
+  background: #fff;
+  border: 2px solid #1f2937;
+  box-shadow: 2px 2px 0 #1f2937;
+}
+
+.px-check:checked {
+  /* pixel check mark on red */
+  background: #d62830 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M6 1h1v2H6zM5 3h1v1H5zM4 4h1v1H4zM1 3h1v1H1zM2 4h1v1H2zM3 5h1v1H3z'/%3E%3C/svg%3E") center / 14px 14px no-repeat;
+}
+
+.px-check:focus-visible {
+  outline: 2px solid #7f1d1d;
+  outline-offset: 2px;
 }

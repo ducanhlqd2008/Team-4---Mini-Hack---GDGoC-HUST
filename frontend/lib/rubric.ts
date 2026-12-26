@@ -41,3 +41,16 @@ export const nextGrade = (total: number, rubric: Rubric): { name: string; need: 
   const above = (rubric.grades ?? []).filter((g) => g.min > total).sort((a, b) => a.min - b.min)[0];
   return above ? { name: above.name, need: Math.round((above.min - total) * 100) / 100 } : null;
 };
+
+// Display code of a group, e.g. "I.2" → "1.2" (category position + group number).
+export const groupLabel = (rubric: Rubric, groupId: string) => {
+  const [cat, n] = groupId.split(".");
+  return `${rubric.categories.findIndex((c) => c.id === cat) + 1}.${n}`;
+};
+
+// Activity still to come: its registration deadline (else end, else start) is not past. Undated = not upcoming.
+export const upcomingDate = (activity: Activity, now: Date): Date | null => {
+  const raw = activity.registerDeadline ?? activity.end ?? activity.start;
+  const d = raw ? new Date(raw) : null;
+  return d && !Number.isNaN(d.getTime()) && d >= now ? d : null;
+};

@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { activityCategories, allCriteria, buildRequest, categoryIndex, maxPoints, nextGrade, tabLabel, toggleManual } from "./rubric";
+import { activityCategories, allCriteria, buildRequest, categoryIndex, groupLabel, maxPoints, nextGrade, tabLabel, toggleManual, upcomingDate } from "./rubric";
 
 test("buildRequest sends pins of selected activities only", () => {
   const req = buildRequest(new Set(["a", "b"]), { a: "III.1.b", c: "I.1.a", b: "" }, new Set(["V.3.g"]));
@@ -41,4 +41,16 @@ test("ticking one exclusive level unticks the other", () => {
 test("next grade and the points it needs", () => {
   expect(nextGrade(73, RUBRIC)).toEqual({ name: "Tốt", need: 7 });
   expect(nextGrade(95, RUBRIC)).toBeNull();
+});
+
+test("groups are labelled by category position", () => {
+  expect(groupLabel(RUBRIC, "V.3")).toBe("2.3");
+});
+
+test("only only dated, not-yet-past activities are upcoming", () => {
+    const a = { id: "1", name: "", start: "2026-01-01", end: null, location: "", registerDeadline: "2026-12-31T00:00:00+07:00", criteriaIds: [], eligibility: "mapping" as const, unmappedCIds: [] };
+    const now = new Date("2026-12-26");
+    expect(upcomingDate(a, now)?.getDate()).toBe(31);
+    expect(upcomingDate({ ...a, registerDeadline: "2026-12-01" }, now)).toBeNull();
+  expect(upcomingDate({ ...a, registerDeadline: null, start: null }, now)).toBeNull();
 });
